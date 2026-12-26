@@ -1,0 +1,62 @@
+name: Markdown
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli2@0.25.0
+
+      - name: Check relative Markdown links
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+
+          link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+          errors = []
+
+          for dirpath, dirnames, filenames in os.walk("."):
+              dirnames[:] = [d for d in dirnames if d != ".git"]
+              for filename in filenames:
+                  if not filename.endswith(".md"):
+                      continue
+                  path = os.path.join(dirpath, filename)
+                  with open(path, encoding="utf-8") as handle:
+                      text = handle.read()
+                  for match in link_re.finditer(text):
+                      href = match.group(1).strip()
+                      if href.startswith(("http://", "https://", "mailto:", "#")):
+                          continue
+                      href = href.split("#", 1)[0].split("?", 1)[0]
+                      if not href:
+                          continue
+                      target = os.path.normpath(os.path.join(dirpath, href))
+                      if not os.path.exists(target):
+                          errors.append(f"{path}: missing relative link {href}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+
+          print("Relative Markdown links OK")
+          PY

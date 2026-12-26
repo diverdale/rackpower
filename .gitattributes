@@ -1,0 +1,41 @@
+# Default
+* text=auto
+
+# KiCad sources
+*.kicad_pro text
+*.kicad_sch text
+*.kicad_pcb text
+*.kicad_sym text
+*.kicad_mod text
+*.kicad_wks text
+*.kicad_dru text
+*.kicad_prl text
+
+# Fabrication and archives
+*.gbr binary
+*.gbrjob binary
+*.gtl binary
+*.gbl binary
+*.gts binary
+*.gbs binary
+*.gto binary
+*.gbo binary
+*.gtp binary
+*.gbp binary
+*.gm1 binary
+*.drl binary
+*.xln binary
+*.zip binary
+*.7z binary
+*.gz binary
+
+# Documents and media
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.step binary
+*.stp binary
+*.stl binary
