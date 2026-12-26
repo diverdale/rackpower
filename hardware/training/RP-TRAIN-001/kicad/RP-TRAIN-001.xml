@@ -1,0 +1,2418 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/rackpower-rp-train-001/repo-ready/hardware/training/RP-TRAIN-001/kicad/RP-TRAIN-001.kicad_sch</source>
+    <date>2026-12-26T13:06:18-0500</date>
+    <tool>Eeschema 9.0.2+dfsg-1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>RP-TRAIN-001 SMD Qualification PCB</title>
+        <company>RackPower Labs</company>
+        <rev>A</rev>
+        <date>2026-12-26</date>
+        <source>RP-TRAIN-001.kicad_sch</source>
+        <comment number="1" value="Sprint 000 - SMD Assembly Qualification"/>
+        <comment number="2" value="OSH Park 2-Layer 50x50mm FR4 ENIG"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="D1">
+      <value>GREEN</value>
+      <footprint>LED_SMD:LED_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">LTST-C170KGKT</field>
+        <field name="LCSC">C98221</field>
+        <field name="Footprint">LED_SMD:LED_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="LED" description=""/>
+      <property name="MPN" value="LTST-C170KGKT"/>
+      <property name="LCSC" value="C98221"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2809bdd9-84d2-5400-bfd5-8d50615eb11e</tstamps>
+    </comp>
+    <comp ref="H1">
+      <value>M2.5_NPTH</value>
+      <footprint>MountingHole:MountingHole_2.7mm_M2.5</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_2.7mm_M2.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="MH" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b076cf34-5645-5a8c-99ef-89134ada8039</tstamps>
+    </comp>
+    <comp ref="H2">
+      <value>M2.5_NPTH</value>
+      <footprint>MountingHole:MountingHole_2.7mm_M2.5</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_2.7mm_M2.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="MH" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8044e29f-ece9-5cca-8643-86beea046b12</tstamps>
+    </comp>
+    <comp ref="H3">
+      <value>M2.5_NPTH</value>
+      <footprint>MountingHole:MountingHole_2.7mm_M2.5</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_2.7mm_M2.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="MH" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d5950b52-4245-597c-ad43-d52a50c717fd</tstamps>
+    </comp>
+    <comp ref="H4">
+      <value>M2.5_NPTH</value>
+      <footprint>MountingHole:MountingHole_2.7mm_M2.5</footprint>
+      <fields>
+        <field name="Footprint">MountingHole:MountingHole_2.7mm_M2.5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="MH" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b1babb6e-ce76-5d9f-a642-7a74c8dd7b5e</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>TYPE-C-31-M-12</value>
+      <footprint>RP:USB_C_Receptacle_HRO_TYPE-C-31-M-12_2020</footprint>
+      <fields>
+        <field name="MPN">TYPE-C-31-M-12</field>
+        <field name="LCSC">C165948</field>
+        <field name="Footprint">RP:USB_C_Receptacle_HRO_TYPE-C-31-M-12_2020</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="USBC_16P" description=""/>
+      <property name="MPN" value="TYPE-C-31-M-12"/>
+      <property name="LCSC" value="C165948"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a3d9e6cd-a10e-5681-adfb-389801351436</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>DX07S024WJ3R400</value>
+      <footprint>Connector_USB:USB_C_Receptacle_JAE_DX07S024WJ3R400</footprint>
+      <fields>
+        <field name="MPN">DX07S024WJ3R400</field>
+        <field name="LCSC">C5159529</field>
+        <field name="Footprint">Connector_USB:USB_C_Receptacle_JAE_DX07S024WJ3R400</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="USBC_24P" description=""/>
+      <property name="MPN" value="DX07S024WJ3R400"/>
+      <property name="LCSC" value="C5159529"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b5c3426f-7fbc-5aaa-ad9f-dea681603ce3</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>SOIC8_HDR</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">B-2100S08P-A110</field>
+        <field name="LCSC">C124381</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="HDR_1x8" description=""/>
+      <property name="MPN" value="B-2100S08P-A110"/>
+      <property name="LCSC" value="C124381"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aeb59520-d6dc-5c60-ba9d-182a3d829428</tstamps>
+    </comp>
+    <comp ref="J4">
+      <value>TSSOP16_HDR</value>
+      <footprint>RP:PinHeader_2x08_P2.54mm_Vertical_Compact</footprint>
+      <fields>
+        <field name="MPN">HX PZ2.54-2x8P ZZ</field>
+        <field name="LCSC">C32713281</field>
+        <field name="Footprint">RP:PinHeader_2x08_P2.54mm_Vertical_Compact</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="HDR_2x8" description=""/>
+      <property name="MPN" value="HX PZ2.54-2x8P ZZ"/>
+      <property name="LCSC" value="C32713281"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>998a7d8b-81f5-5087-a783-7e2b65c61015</tstamps>
+    </comp>
+    <comp ref="J5">
+      <value>5V_LED_PWR</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</footprint>
+      <fields>
+        <field name="MPN">B-2100S08P-A110</field>
+        <field name="LCSC">C124381</field>
+        <field name="Footprint">Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="HDR_1x2" description=""/>
+      <property name="MPN" value="B-2100S08P-A110"/>
+      <property name="LCSC" value="C124381"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>91c83f63-c1f6-51b7-974b-2b6e9197b29d</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>MMBT3904</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="MPN">MMBT3904LT1G</field>
+        <field name="LCSC">C81464</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="Q_NPN" description=""/>
+      <property name="MPN" value="MMBT3904LT1G"/>
+      <property name="LCSC" value="C81464"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d07ee67-4b48-59de-b35d-49a05e0572be</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>1.0k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-071KL</field>
+        <field name="LCSC">C131398</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="RC1206FR-071KL"/>
+      <property name="LCSC" value="C131398"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd247b94-1aef-5380-aa34-9f0675c4b97e</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>1.0k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-071KL</field>
+        <field name="LCSC">C131398</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="RC1206FR-071KL"/>
+      <property name="LCSC" value="C131398"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1714a163-009a-5b36-8de6-9011c5039ed0</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>2.2k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">0805W8F2201T5E</field>
+        <field name="LCSC">C17520</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="0805W8F2201T5E"/>
+      <property name="LCSC" value="C17520"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e247d047-4dab-5b5f-b4bc-4c1270e62561</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>2.2k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">0805W8F2201T5E</field>
+        <field name="LCSC">C17520</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="0805W8F2201T5E"/>
+      <property name="LCSC" value="C17520"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>07c28cce-65ba-5ec8-8991-33f00e247c5c</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>4.7k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">0603WAF4701T5E</field>
+        <field name="LCSC">C23162</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="0603WAF4701T5E"/>
+      <property name="LCSC" value="C23162"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>24a2bfb2-b708-5280-99ef-c6e903d0de11</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>4.7k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">0603WAF4701T5E</field>
+        <field name="LCSC">C23162</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="0603WAF4701T5E"/>
+      <property name="LCSC" value="C23162"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>939c3ecb-0fdd-547b-88d1-1bb4395869b5</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN">RC0402FR-0710KL</field>
+        <field name="LCSC">C60490</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="RC0402FR-0710KL"/>
+      <property name="LCSC" value="C60490"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6c929183-8838-59fc-912b-8d634e2fe44e</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN">RC0402FR-0710KL</field>
+        <field name="LCSC">C60490</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="RC0402FR-0710KL"/>
+      <property name="LCSC" value="C60490"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a949cce1-d835-5655-9a70-8ae0c45dd772</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>1.0k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-071KL</field>
+        <field name="LCSC">C131398</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="RC1206FR-071KL"/>
+      <property name="LCSC" value="C131398"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>59de9169-5403-5fb2-ae58-b1b56f5f89ef</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>2.2k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">0805W8F2201T5E</field>
+        <field name="LCSC">C17520</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="0805W8F2201T5E"/>
+      <property name="LCSC" value="C17520"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cc8dfd35-ddc0-5cc4-acdd-f96b3d9e0a66</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>4.7k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN">0603WAF4701T5E</field>
+        <field name="LCSC">C23162</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="0603WAF4701T5E"/>
+      <property name="LCSC" value="C23162"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>44aa2d92-2e66-5216-b2a1-4dbf5db6fc69</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN">RC0402FR-0710KL</field>
+        <field name="LCSC">C60490</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="RC0402FR-0710KL"/>
+      <property name="LCSC" value="C60490"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8fa10669-08b0-5561-8b25-ebe2d6766177</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>1.0k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-071KL</field>
+        <field name="LCSC">C131398</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="RC1206FR-071KL"/>
+      <property name="LCSC" value="C131398"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8456be16-80d2-560d-8645-0431874d6e13</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>1.0k</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        <field name="MPN">RC1206FR-071KL</field>
+        <field name="LCSC">C131398</field>
+        <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="RC1206FR-071KL"/>
+      <property name="LCSC" value="C131398"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3894bc16-d319-5bbd-bd4e-56e2bb3a340f</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>330R</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN">0805W8F3300T5E</field>
+        <field name="LCSC">C17630</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="R" description=""/>
+      <property name="MPN" value="0805W8F3300T5E"/>
+      <property name="LCSC" value="C17630"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8020da9d-bf88-5801-a495-5acfb5c1354b</tstamps>
+    </comp>
+    <comp ref="TP1">
+      <value>R12_A</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4c538905-ddd4-5bad-8138-23efca524278</tstamps>
+    </comp>
+    <comp ref="TP2">
+      <value>R12_B</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0a215f59-6bde-5916-95b3-bfaff7ce7837</tstamps>
+    </comp>
+    <comp ref="TP3">
+      <value>R34_A</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d818eb9a-2704-59ec-8024-76bc45cb2efc</tstamps>
+    </comp>
+    <comp ref="TP4">
+      <value>R34_B</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dc7b7aad-ad92-5f7f-89c0-7c6e07ee6cdb</tstamps>
+    </comp>
+    <comp ref="TP5">
+      <value>R56_A</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9dad0de1-3b9f-518d-bd22-e798117f6ba6</tstamps>
+    </comp>
+    <comp ref="TP6">
+      <value>R56_B</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>672f3131-c5af-544b-bb6f-d01f165d9a77</tstamps>
+    </comp>
+    <comp ref="TP7">
+      <value>R78_A</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b26d5169-4b27-572f-8875-94cbf3f58cfb</tstamps>
+    </comp>
+    <comp ref="TP8">
+      <value>R78_B</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>454dcc4c-bebd-54d9-ba34-3d25cf649346</tstamps>
+    </comp>
+    <comp ref="TP9">
+      <value>THM_PLANE</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31661f28-e52c-53ca-b625-7b9db0a07b97</tstamps>
+    </comp>
+    <comp ref="TP10">
+      <value>THM_R13</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d0b03ce7-61ed-56e2-b410-424259152bfb</tstamps>
+    </comp>
+    <comp ref="TP11">
+      <value>THM_R14</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eca37f94-c965-5c6c-83dd-33f0e78154c0</tstamps>
+    </comp>
+    <comp ref="TP12">
+      <value>Q1_B</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6ea2d39e-f55b-5c39-a4f7-d2d5f719c1a4</tstamps>
+    </comp>
+    <comp ref="TP13">
+      <value>Q1_E</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>133f5155-692d-5cdd-97e6-26497a72b260</tstamps>
+    </comp>
+    <comp ref="TP14">
+      <value>Q1_C</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>738ebb97-2a59-50b4-aad5-678b01153551</tstamps>
+    </comp>
+    <comp ref="TP15">
+      <value>U1_P1</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1439ccde-5e27-5a98-b855-c97de6ae457c</tstamps>
+    </comp>
+    <comp ref="TP16">
+      <value>U1_P2</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8544d414-652f-5d06-af17-82998a01911d</tstamps>
+    </comp>
+    <comp ref="TP17">
+      <value>U1_P3</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d183dc3e-74c1-52cf-9aba-b156a7d84b15</tstamps>
+    </comp>
+    <comp ref="TP18">
+      <value>U1_P4</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d4a981f-0343-57a6-b791-7d42bf31ee44</tstamps>
+    </comp>
+    <comp ref="TP19">
+      <value>U1_P5</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9450a14e-1ee3-5ae5-92ab-2acc57f69904</tstamps>
+    </comp>
+    <comp ref="TP20">
+      <value>U1_P6</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2ce01e74-2488-5ec1-9839-2607575e5032</tstamps>
+    </comp>
+    <comp ref="TP21">
+      <value>QFN_P1</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2897a771-5101-5774-b66a-51744d0d8ac5</tstamps>
+    </comp>
+    <comp ref="TP22">
+      <value>QFN_P2</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ac179434-f991-555c-8522-102a4c4d2843</tstamps>
+    </comp>
+    <comp ref="TP23">
+      <value>QFN_P3</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c34575e1-514c-5afb-8e6e-ef5bbe371029</tstamps>
+    </comp>
+    <comp ref="TP24">
+      <value>QFN_P4</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a6cad4d8-c509-5cfe-b771-b70fe4b1a14a</tstamps>
+    </comp>
+    <comp ref="TP25">
+      <value>QFN_P5</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f9bfc65f-ce6e-5468-9ca8-aadeabcaf9c0</tstamps>
+    </comp>
+    <comp ref="TP26">
+      <value>QFN_P6</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>63146578-235c-53ad-aa44-a8cbb74bc40f</tstamps>
+    </comp>
+    <comp ref="TP27">
+      <value>QFN_P7</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5ab9bcd8-579c-5c01-ad6b-a550532bf03d</tstamps>
+    </comp>
+    <comp ref="TP28">
+      <value>QFN_P8</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e8e1e83b-6311-5c27-8633-f9345098d499</tstamps>
+    </comp>
+    <comp ref="TP29">
+      <value>QFN_P9</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f3ba09e1-08a0-53db-a078-6c9893700b71</tstamps>
+    </comp>
+    <comp ref="TP30">
+      <value>QFN_P10</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a88c8a39-025c-5ac8-82ce-6c86c5e213aa</tstamps>
+    </comp>
+    <comp ref="TP31">
+      <value>QFN_P11</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3c306700-aa48-508c-bef9-d5f28c576fec</tstamps>
+    </comp>
+    <comp ref="TP32">
+      <value>QFN_P12</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>41135c94-5c88-5a61-94a7-60356369b8f4</tstamps>
+    </comp>
+    <comp ref="TP33">
+      <value>QFN_P13</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5536094c-08ce-5429-9de4-d99f63230375</tstamps>
+    </comp>
+    <comp ref="TP34">
+      <value>QFN_P14</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d48fe364-aa5c-5bff-9725-cf19871270dd</tstamps>
+    </comp>
+    <comp ref="TP35">
+      <value>QFN_P15</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a5895c82-fb88-55f5-9d26-f168a771468b</tstamps>
+    </comp>
+    <comp ref="TP36">
+      <value>QFN_P16</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c6a79b1a-025f-55ad-ad8e-0296b2aafbd9</tstamps>
+    </comp>
+    <comp ref="TP37">
+      <value>QFN_EP</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1b6cdc06-19d1-564a-9e93-32365b488582</tstamps>
+    </comp>
+    <comp ref="TP38">
+      <value>U16_GND_L</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>235799d5-5621-544b-8ccc-89883e618725</tstamps>
+    </comp>
+    <comp ref="TP39">
+      <value>U16_VBUS_L</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>746b99bd-62f1-5dd8-8852-3a69d3cd4095</tstamps>
+    </comp>
+    <comp ref="TP40">
+      <value>U16_SBU2</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>094f438f-ed68-592d-bf44-04819171b154</tstamps>
+    </comp>
+    <comp ref="TP41">
+      <value>U16_CC1</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5593c624-a1db-5808-b1c4-9c2d314c1237</tstamps>
+    </comp>
+    <comp ref="TP42">
+      <value>U16_DN2</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3d801d96-f778-5ef4-acda-0a709c0c3c50</tstamps>
+    </comp>
+    <comp ref="TP43">
+      <value>U16_DP1</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2508d931-2458-5fcc-8fea-d02fd57d043f</tstamps>
+    </comp>
+    <comp ref="TP44">
+      <value>U16_DN1</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36db9b02-cad9-561a-a785-b761874424fd</tstamps>
+    </comp>
+    <comp ref="TP45">
+      <value>U16_DP2</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a0f03f6c-41f2-5e28-9282-50770b550201</tstamps>
+    </comp>
+    <comp ref="TP46">
+      <value>U16_SBU1</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d6d01e8f-7e68-5be6-9558-70e4e8c8fc31</tstamps>
+    </comp>
+    <comp ref="TP47">
+      <value>U16_CC2</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2c1aae37-cb16-5e9d-9988-d04a5b260b8e</tstamps>
+    </comp>
+    <comp ref="TP48">
+      <value>U16_VBUS_R</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>605cde2f-9d6a-59d7-afe7-4e2d8146038c</tstamps>
+    </comp>
+    <comp ref="TP49">
+      <value>U16_GND_R</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>781453d4-25aa-58ba-8845-965a1cf21b0a</tstamps>
+    </comp>
+    <comp ref="TP50">
+      <value>U16_SHLD</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>88d94445-b576-5d37-93b8-612c40cde10b</tstamps>
+    </comp>
+    <comp ref="TP51">
+      <value>U24_A1</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>84b15deb-fab0-567e-bd62-5d510e391be3</tstamps>
+    </comp>
+    <comp ref="TP52">
+      <value>U24_B1</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3d77e587-1bf2-504a-ac87-d305d681ef52</tstamps>
+    </comp>
+    <comp ref="TP53">
+      <value>U24_A2</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76ecae28-f6dc-59ec-9a6a-705c390c1866</tstamps>
+    </comp>
+    <comp ref="TP54">
+      <value>U24_B2</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>39379404-3984-5de1-ade8-f6848d30165e</tstamps>
+    </comp>
+    <comp ref="TP55">
+      <value>U24_A3</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1c4ddfbe-3fd0-58ae-a782-f3d83f01a7bc</tstamps>
+    </comp>
+    <comp ref="TP56">
+      <value>U24_B3</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>150b15ea-2d86-58d6-9c26-eb071a80e163</tstamps>
+    </comp>
+    <comp ref="TP57">
+      <value>U24_A4</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1e906d00-57c2-59a5-9b39-3c74ac07fb63</tstamps>
+    </comp>
+    <comp ref="TP58">
+      <value>U24_B4</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3b0b78a7-3fa5-51f2-810b-dc93538b7c65</tstamps>
+    </comp>
+    <comp ref="TP59">
+      <value>U24_A5</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f13d2c8a-2c3c-5c28-8394-4d8f6c3cce2f</tstamps>
+    </comp>
+    <comp ref="TP60">
+      <value>U24_B5</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6276b609-8c12-54a0-85ec-6705a99e28cb</tstamps>
+    </comp>
+    <comp ref="TP61">
+      <value>U24_A6</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>52fa40b8-6677-5147-bc5d-a8d448ba22c5</tstamps>
+    </comp>
+    <comp ref="TP62">
+      <value>U24_B6</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c84aa1fc-4819-526e-b8bc-b355308826b3</tstamps>
+    </comp>
+    <comp ref="TP63">
+      <value>U24_A7</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>00018718-a9f0-58df-9ffd-03631c94c4d4</tstamps>
+    </comp>
+    <comp ref="TP64">
+      <value>U24_B7</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>46220573-0934-510e-804e-7ebc2176778b</tstamps>
+    </comp>
+    <comp ref="TP65">
+      <value>U24_A8</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4aab6865-31a0-5576-a467-80aa177e7d6a</tstamps>
+    </comp>
+    <comp ref="TP66">
+      <value>U24_B8</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca877b7d-390b-54a1-b4e4-d04ea653dcf9</tstamps>
+    </comp>
+    <comp ref="TP67">
+      <value>U24_A9</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b11baca5-2d92-5197-bb4a-771387ed498f</tstamps>
+    </comp>
+    <comp ref="TP68">
+      <value>U24_B9</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e5ce2e03-d8bf-5498-8372-b6589ca6fba7</tstamps>
+    </comp>
+    <comp ref="TP69">
+      <value>U24_A10</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>98a1b286-59f4-567d-84e2-e099be149118</tstamps>
+    </comp>
+    <comp ref="TP70">
+      <value>U24_B10</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f97c5097-288a-51c9-87d1-a900836553f4</tstamps>
+    </comp>
+    <comp ref="TP71">
+      <value>U24_A11</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0ea0c300-c148-512a-95dd-f7cd5c9e15c1</tstamps>
+    </comp>
+    <comp ref="TP72">
+      <value>U24_B11</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>71f9487f-d760-5d39-beb0-35ea2778e049</tstamps>
+    </comp>
+    <comp ref="TP73">
+      <value>U24_A12</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d1180c74-a30f-54e2-9177-1bb5228ccac0</tstamps>
+    </comp>
+    <comp ref="TP74">
+      <value>U24_B12</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>40e41996-4400-548b-8f17-a76dbda377e7</tstamps>
+    </comp>
+    <comp ref="TP75">
+      <value>U24_SHLD</value>
+      <footprint>RP:TestPoint_Pad_D1.0mm_Tight</footprint>
+      <fields>
+        <field name="Footprint">RP:TestPoint_Pad_D1.0mm_Tight</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TP" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d8b803f7-9242-5785-aa26-94aa32a74543</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>SN74LVC2G04</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <fields>
+        <field name="MPN">SN74LVC2G04DBVR</field>
+        <field name="LCSC">C10428</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="SOT23_6" description=""/>
+      <property name="MPN" value="SN74LVC2G04DBVR"/>
+      <property name="LCSC" value="C10428"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ec703f75-5465-5797-8999-bb4341d9f347</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>LM358DR</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <fields>
+        <field name="MPN">LM358DR</field>
+        <field name="LCSC">C5423</field>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="SOIC8" description=""/>
+      <property name="MPN" value="LM358DR"/>
+      <property name="LCSC" value="C5423"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f3ecac38-bb4d-5335-a87a-2412c8d8c951</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>SN74HC595PWR</value>
+      <footprint>Package_SO:TSSOP-16_4.4x5mm_P0.65mm</footprint>
+      <fields>
+        <field name="MPN">SN74HC595PWR</field>
+        <field name="LCSC">C273642</field>
+        <field name="Footprint">Package_SO:TSSOP-16_4.4x5mm_P0.65mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="TSSOP16" description=""/>
+      <property name="MPN" value="SN74HC595PWR"/>
+      <property name="LCSC" value="C273642"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86f7576f-e564-5587-8683-711108933807</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>HG74HC595LQ</value>
+      <footprint>RP:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm_Windowpane55</footprint>
+      <fields>
+        <field name="MPN">HG74HC595LQ/TR</field>
+        <field name="LCSC">C53200146</field>
+        <field name="Footprint">RP:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm_Windowpane55</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="RP" part="QFN16_EP" description=""/>
+      <property name="MPN" value="HG74HC595LQ/TR"/>
+      <property name="LCSC" value="C53200146"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="RP-TRAIN-001.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4b9a31de-7627-52e4-9d26-790192081b04</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="RP" part="HDR_1x2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">HDR_1x2</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RP" part="HDR_1x8">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">HDR_1x8</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RP" part="HDR_2x8">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">HDR_2x8</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+        <pin num="10" name="10" type="passive"/>
+        <pin num="11" name="11" type="passive"/>
+        <pin num="12" name="12" type="passive"/>
+        <pin num="13" name="13" type="passive"/>
+        <pin num="14" name="14" type="passive"/>
+        <pin num="15" name="15" type="passive"/>
+        <pin num="16" name="16" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RP" part="LED">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">LED</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="K" type="passive"/>
+        <pin num="2" name="A" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RP" part="MH">
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">MH</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+    </libpart>
+    <libpart lib="RP" part="QFN16_EP">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">QFN16_EP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+        <pin num="10" name="10" type="passive"/>
+        <pin num="11" name="11" type="passive"/>
+        <pin num="12" name="12" type="passive"/>
+        <pin num="13" name="13" type="passive"/>
+        <pin num="14" name="14" type="passive"/>
+        <pin num="15" name="15" type="passive"/>
+        <pin num="16" name="16" type="passive"/>
+        <pin num="17" name="EP" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RP" part="Q_NPN">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_NPN</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="passive"/>
+        <pin num="2" name="E" type="passive"/>
+        <pin num="3" name="C" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RP" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RP" part="SOIC8">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SOIC8</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RP" part="SOT23_6">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SOT23_6</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RP" part="TP">
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TP</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RP" part="TSSOP16">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TSSOP16</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="4" type="passive"/>
+        <pin num="5" name="5" type="passive"/>
+        <pin num="6" name="6" type="passive"/>
+        <pin num="7" name="7" type="passive"/>
+        <pin num="8" name="8" type="passive"/>
+        <pin num="9" name="9" type="passive"/>
+        <pin num="10" name="10" type="passive"/>
+        <pin num="11" name="11" type="passive"/>
+        <pin num="12" name="12" type="passive"/>
+        <pin num="13" name="13" type="passive"/>
+        <pin num="14" name="14" type="passive"/>
+        <pin num="15" name="15" type="passive"/>
+        <pin num="16" name="16" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RP" part="USBC_16P">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">USBC_16P</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A1" name="A1" type="passive"/>
+        <pin num="A4" name="A4" type="passive"/>
+        <pin num="A5" name="A5" type="passive"/>
+        <pin num="A6" name="A6" type="passive"/>
+        <pin num="A7" name="A7" type="passive"/>
+        <pin num="A8" name="A8" type="passive"/>
+        <pin num="A9" name="A9" type="passive"/>
+        <pin num="A12" name="A12" type="passive"/>
+        <pin num="B1" name="B1" type="passive"/>
+        <pin num="B4" name="B4" type="passive"/>
+        <pin num="B5" name="B5" type="passive"/>
+        <pin num="B6" name="B6" type="passive"/>
+        <pin num="B7" name="B7" type="passive"/>
+        <pin num="B8" name="B8" type="passive"/>
+        <pin num="B9" name="B9" type="passive"/>
+        <pin num="B12" name="B12" type="passive"/>
+        <pin num="S1" name="SHLD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RP" part="USBC_24P">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">USBC_24P</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="A1" name="A1" type="passive"/>
+        <pin num="A2" name="A2" type="passive"/>
+        <pin num="A3" name="A3" type="passive"/>
+        <pin num="A4" name="A4" type="passive"/>
+        <pin num="A5" name="A5" type="passive"/>
+        <pin num="A6" name="A6" type="passive"/>
+        <pin num="A7" name="A7" type="passive"/>
+        <pin num="A8" name="A8" type="passive"/>
+        <pin num="A9" name="A9" type="passive"/>
+        <pin num="A10" name="A10" type="passive"/>
+        <pin num="A11" name="A11" type="passive"/>
+        <pin num="A12" name="A12" type="passive"/>
+        <pin num="B1" name="B1" type="passive"/>
+        <pin num="B2" name="B2" type="passive"/>
+        <pin num="B3" name="B3" type="passive"/>
+        <pin num="B4" name="B4" type="passive"/>
+        <pin num="B5" name="B5" type="passive"/>
+        <pin num="B6" name="B6" type="passive"/>
+        <pin num="B7" name="B7" type="passive"/>
+        <pin num="B8" name="B8" type="passive"/>
+        <pin num="B9" name="B9" type="passive"/>
+        <pin num="B10" name="B10" type="passive"/>
+        <pin num="B11" name="B11" type="passive"/>
+        <pin num="B12" name="B12" type="passive"/>
+        <pin num="S1" name="SHLD" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="RP">
+      <uri>/workspace/rackpower-rp-train-001/repo-ready/hardware/training/RP-TRAIN-001/kicad/RP.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="LED_5V" class="Default">
+      <node ref="J5" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R15" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="2" name="LED_A" class="Default">
+      <node ref="D1" pin="2" pinfunction="A" pintype="passive"/>
+      <node ref="R15" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="3" name="LED_GND" class="Default">
+      <node ref="D1" pin="1" pinfunction="K" pintype="passive"/>
+      <node ref="J5" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="4" name="Q1_B" class="Default">
+      <node ref="Q1" pin="1" pinfunction="B" pintype="passive"/>
+      <node ref="TP12" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="5" name="Q1_C" class="Default">
+      <node ref="Q1" pin="3" pinfunction="C" pintype="passive"/>
+      <node ref="TP14" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="6" name="Q1_E" class="Default">
+      <node ref="Q1" pin="2" pinfunction="E" pintype="passive"/>
+      <node ref="TP13" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="7" name="QFN_EP" class="Default">
+      <node ref="TP37" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="17" pinfunction="EP" pintype="passive"/>
+    </net>
+    <net code="8" name="QFN_P1" class="Default">
+      <node ref="TP21" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="9" name="QFN_P2" class="Default">
+      <node ref="TP22" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="10" name="QFN_P3" class="Default">
+      <node ref="TP23" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="3" pintype="passive"/>
+    </net>
+    <net code="11" name="QFN_P4" class="Default">
+      <node ref="TP24" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="4" pintype="passive"/>
+    </net>
+    <net code="12" name="QFN_P5" class="Default">
+      <node ref="TP25" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="5" pinfunction="5" pintype="passive"/>
+    </net>
+    <net code="13" name="QFN_P6" class="Default">
+      <node ref="TP26" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="6" pintype="passive"/>
+    </net>
+    <net code="14" name="QFN_P7" class="Default">
+      <node ref="TP27" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="7" pinfunction="7" pintype="passive"/>
+    </net>
+    <net code="15" name="QFN_P8" class="Default">
+      <node ref="TP28" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="8" pinfunction="8" pintype="passive"/>
+    </net>
+    <net code="16" name="QFN_P9" class="Default">
+      <node ref="TP29" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="9" pinfunction="9" pintype="passive"/>
+    </net>
+    <net code="17" name="QFN_P10" class="Default">
+      <node ref="TP30" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="10" pinfunction="10" pintype="passive"/>
+    </net>
+    <net code="18" name="QFN_P11" class="Default">
+      <node ref="TP31" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="11" pinfunction="11" pintype="passive"/>
+    </net>
+    <net code="19" name="QFN_P12" class="Default">
+      <node ref="TP32" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="12" pinfunction="12" pintype="passive"/>
+    </net>
+    <net code="20" name="QFN_P13" class="Default">
+      <node ref="TP33" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="13" pinfunction="13" pintype="passive"/>
+    </net>
+    <net code="21" name="QFN_P14" class="Default">
+      <node ref="TP34" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="14" pinfunction="14" pintype="passive"/>
+    </net>
+    <net code="22" name="QFN_P15" class="Default">
+      <node ref="TP35" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="15" pinfunction="15" pintype="passive"/>
+    </net>
+    <net code="23" name="QFN_P16" class="Default">
+      <node ref="TP36" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U4" pin="16" pinfunction="16" pintype="passive"/>
+    </net>
+    <net code="24" name="R12_A" class="Default">
+      <node ref="R1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="TP1" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="25" name="R12_B" class="Default">
+      <node ref="R2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="TP2" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="26" name="R12_MID" class="Default">
+      <node ref="R1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="27" name="R34_A" class="Default">
+      <node ref="R3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="TP3" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="28" name="R34_B" class="Default">
+      <node ref="R4" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="TP4" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="29" name="R34_MID" class="Default">
+      <node ref="R3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R4" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="30" name="R56_A" class="Default">
+      <node ref="R5" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="TP5" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="31" name="R56_B" class="Default">
+      <node ref="R6" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="TP6" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="32" name="R56_MID" class="Default">
+      <node ref="R5" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R6" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="33" name="R78_A" class="Default">
+      <node ref="R7" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="TP7" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="34" name="R78_B" class="Default">
+      <node ref="R8" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="TP8" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="35" name="R78_MID" class="Default">
+      <node ref="R7" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R8" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="36" name="THM_PLANE" class="Default">
+      <node ref="R13" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R14" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="TP9" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="37" name="THM_R13" class="Default">
+      <node ref="R13" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="TP10" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="38" name="THM_R14" class="Default">
+      <node ref="R14" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="TP11" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="39" name="U1_P1" class="Default">
+      <node ref="TP15" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="40" name="U1_P2" class="Default">
+      <node ref="TP16" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="41" name="U1_P3" class="Default">
+      <node ref="TP17" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="3" pintype="passive"/>
+    </net>
+    <net code="42" name="U1_P4" class="Default">
+      <node ref="TP18" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="4" pintype="passive"/>
+    </net>
+    <net code="43" name="U1_P5" class="Default">
+      <node ref="TP19" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="5" pintype="passive"/>
+    </net>
+    <net code="44" name="U1_P6" class="Default">
+      <node ref="TP20" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="6" pintype="passive"/>
+    </net>
+    <net code="45" name="U2_P1" class="Default">
+      <node ref="J3" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="46" name="U2_P2" class="Default">
+      <node ref="J3" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U2" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="47" name="U2_P3" class="Default">
+      <node ref="J3" pin="3" pinfunction="3" pintype="passive"/>
+      <node ref="U2" pin="3" pinfunction="3" pintype="passive"/>
+    </net>
+    <net code="48" name="U2_P4" class="Default">
+      <node ref="J3" pin="4" pinfunction="4" pintype="passive"/>
+      <node ref="U2" pin="4" pinfunction="4" pintype="passive"/>
+    </net>
+    <net code="49" name="U2_P5" class="Default">
+      <node ref="J3" pin="5" pinfunction="5" pintype="passive"/>
+      <node ref="U2" pin="5" pinfunction="5" pintype="passive"/>
+    </net>
+    <net code="50" name="U2_P6" class="Default">
+      <node ref="J3" pin="6" pinfunction="6" pintype="passive"/>
+      <node ref="U2" pin="6" pinfunction="6" pintype="passive"/>
+    </net>
+    <net code="51" name="U2_P7" class="Default">
+      <node ref="J3" pin="7" pinfunction="7" pintype="passive"/>
+      <node ref="U2" pin="7" pinfunction="7" pintype="passive"/>
+    </net>
+    <net code="52" name="U2_P8" class="Default">
+      <node ref="J3" pin="8" pinfunction="8" pintype="passive"/>
+      <node ref="U2" pin="8" pinfunction="8" pintype="passive"/>
+    </net>
+    <net code="53" name="U3_P1" class="Default">
+      <node ref="J4" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="U3" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="54" name="U3_P2" class="Default">
+      <node ref="J4" pin="4" pinfunction="4" pintype="passive"/>
+      <node ref="U3" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+    <net code="55" name="U3_P3" class="Default">
+      <node ref="J4" pin="6" pinfunction="6" pintype="passive"/>
+      <node ref="U3" pin="3" pinfunction="3" pintype="passive"/>
+    </net>
+    <net code="56" name="U3_P4" class="Default">
+      <node ref="J4" pin="8" pinfunction="8" pintype="passive"/>
+      <node ref="U3" pin="4" pinfunction="4" pintype="passive"/>
+    </net>
+    <net code="57" name="U3_P5" class="Default">
+      <node ref="J4" pin="10" pinfunction="10" pintype="passive"/>
+      <node ref="U3" pin="5" pinfunction="5" pintype="passive"/>
+    </net>
+    <net code="58" name="U3_P6" class="Default">
+      <node ref="J4" pin="12" pinfunction="12" pintype="passive"/>
+      <node ref="U3" pin="6" pinfunction="6" pintype="passive"/>
+    </net>
+    <net code="59" name="U3_P7" class="Default">
+      <node ref="J4" pin="14" pinfunction="14" pintype="passive"/>
+      <node ref="U3" pin="7" pinfunction="7" pintype="passive"/>
+    </net>
+    <net code="60" name="U3_P8" class="Default">
+      <node ref="J4" pin="16" pinfunction="16" pintype="passive"/>
+      <node ref="U3" pin="8" pinfunction="8" pintype="passive"/>
+    </net>
+    <net code="61" name="U3_P9" class="Default">
+      <node ref="J4" pin="15" pinfunction="15" pintype="passive"/>
+      <node ref="U3" pin="9" pinfunction="9" pintype="passive"/>
+    </net>
+    <net code="62" name="U3_P10" class="Default">
+      <node ref="J4" pin="13" pinfunction="13" pintype="passive"/>
+      <node ref="U3" pin="10" pinfunction="10" pintype="passive"/>
+    </net>
+    <net code="63" name="U3_P11" class="Default">
+      <node ref="J4" pin="11" pinfunction="11" pintype="passive"/>
+      <node ref="U3" pin="11" pinfunction="11" pintype="passive"/>
+    </net>
+    <net code="64" name="U3_P12" class="Default">
+      <node ref="J4" pin="9" pinfunction="9" pintype="passive"/>
+      <node ref="U3" pin="12" pinfunction="12" pintype="passive"/>
+    </net>
+    <net code="65" name="U3_P13" class="Default">
+      <node ref="J4" pin="7" pinfunction="7" pintype="passive"/>
+      <node ref="U3" pin="13" pinfunction="13" pintype="passive"/>
+    </net>
+    <net code="66" name="U3_P14" class="Default">
+      <node ref="J4" pin="5" pinfunction="5" pintype="passive"/>
+      <node ref="U3" pin="14" pinfunction="14" pintype="passive"/>
+    </net>
+    <net code="67" name="U3_P15" class="Default">
+      <node ref="J4" pin="3" pinfunction="3" pintype="passive"/>
+      <node ref="U3" pin="15" pinfunction="15" pintype="passive"/>
+    </net>
+    <net code="68" name="U3_P16" class="Default">
+      <node ref="J4" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="U3" pin="16" pinfunction="16" pintype="passive"/>
+    </net>
+    <net code="69" name="U16_CC1" class="Default">
+      <node ref="J1" pin="A5" pinfunction="A5" pintype="passive"/>
+      <node ref="TP41" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="70" name="U16_CC2" class="Default">
+      <node ref="J1" pin="B5" pinfunction="B5" pintype="passive"/>
+      <node ref="TP47" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="71" name="U16_DN1" class="Default">
+      <node ref="J1" pin="A7" pinfunction="A7" pintype="passive"/>
+      <node ref="TP44" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="72" name="U16_DN2" class="Default">
+      <node ref="J1" pin="B7" pinfunction="B7" pintype="passive"/>
+      <node ref="TP42" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="73" name="U16_DP1" class="Default">
+      <node ref="J1" pin="A6" pinfunction="A6" pintype="passive"/>
+      <node ref="TP43" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="74" name="U16_DP2" class="Default">
+      <node ref="J1" pin="B6" pinfunction="B6" pintype="passive"/>
+      <node ref="TP45" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="75" name="U16_GND_L" class="Default">
+      <node ref="J1" pin="A1" pinfunction="A1" pintype="passive"/>
+      <node ref="J1" pin="B12" pinfunction="B12" pintype="passive"/>
+      <node ref="TP38" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="76" name="U16_GND_R" class="Default">
+      <node ref="J1" pin="A12" pinfunction="A12" pintype="passive"/>
+      <node ref="J1" pin="B1" pinfunction="B1" pintype="passive"/>
+      <node ref="TP49" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="77" name="U16_SBU1" class="Default">
+      <node ref="J1" pin="A8" pinfunction="A8" pintype="passive"/>
+      <node ref="TP46" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="78" name="U16_SBU2" class="Default">
+      <node ref="J1" pin="B8" pinfunction="B8" pintype="passive"/>
+      <node ref="TP40" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="79" name="U16_SHLD" class="Default">
+      <node ref="J1" pin="S1" pinfunction="SHLD" pintype="passive"/>
+      <node ref="TP50" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="80" name="U16_VBUS_L" class="Default">
+      <node ref="J1" pin="A4" pinfunction="A4" pintype="passive"/>
+      <node ref="J1" pin="B9" pinfunction="B9" pintype="passive"/>
+      <node ref="TP39" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="81" name="U16_VBUS_R" class="Default">
+      <node ref="J1" pin="A9" pinfunction="A9" pintype="passive"/>
+      <node ref="J1" pin="B4" pinfunction="B4" pintype="passive"/>
+      <node ref="TP48" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="82" name="U24_A1" class="Default">
+      <node ref="J2" pin="A1" pinfunction="A1" pintype="passive"/>
+      <node ref="TP51" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="83" name="U24_A2" class="Default">
+      <node ref="J2" pin="A2" pinfunction="A2" pintype="passive"/>
+      <node ref="TP53" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="84" name="U24_A3" class="Default">
+      <node ref="J2" pin="A3" pinfunction="A3" pintype="passive"/>
+      <node ref="TP55" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="85" name="U24_A4" class="Default">
+      <node ref="J2" pin="A4" pinfunction="A4" pintype="passive"/>
+      <node ref="TP57" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="86" name="U24_A5" class="Default">
+      <node ref="J2" pin="A5" pinfunction="A5" pintype="passive"/>
+      <node ref="TP59" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="87" name="U24_A6" class="Default">
+      <node ref="J2" pin="A6" pinfunction="A6" pintype="passive"/>
+      <node ref="TP61" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="88" name="U24_A7" class="Default">
+      <node ref="J2" pin="A7" pinfunction="A7" pintype="passive"/>
+      <node ref="TP63" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="89" name="U24_A8" class="Default">
+      <node ref="J2" pin="A8" pinfunction="A8" pintype="passive"/>
+      <node ref="TP65" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="90" name="U24_A9" class="Default">
+      <node ref="J2" pin="A9" pinfunction="A9" pintype="passive"/>
+      <node ref="TP67" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="91" name="U24_A10" class="Default">
+      <node ref="J2" pin="A10" pinfunction="A10" pintype="passive"/>
+      <node ref="TP69" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="92" name="U24_A11" class="Default">
+      <node ref="J2" pin="A11" pinfunction="A11" pintype="passive"/>
+      <node ref="TP71" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="93" name="U24_A12" class="Default">
+      <node ref="J2" pin="A12" pinfunction="A12" pintype="passive"/>
+      <node ref="TP73" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="94" name="U24_B1" class="Default">
+      <node ref="J2" pin="B1" pinfunction="B1" pintype="passive"/>
+      <node ref="TP52" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="95" name="U24_B2" class="Default">
+      <node ref="J2" pin="B2" pinfunction="B2" pintype="passive"/>
+      <node ref="TP54" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="96" name="U24_B3" class="Default">
+      <node ref="J2" pin="B3" pinfunction="B3" pintype="passive"/>
+      <node ref="TP56" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="97" name="U24_B4" class="Default">
+      <node ref="J2" pin="B4" pinfunction="B4" pintype="passive"/>
+      <node ref="TP58" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="98" name="U24_B5" class="Default">
+      <node ref="J2" pin="B5" pinfunction="B5" pintype="passive"/>
+      <node ref="TP60" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="99" name="U24_B6" class="Default">
+      <node ref="J2" pin="B6" pinfunction="B6" pintype="passive"/>
+      <node ref="TP62" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="100" name="U24_B7" class="Default">
+      <node ref="J2" pin="B7" pinfunction="B7" pintype="passive"/>
+      <node ref="TP64" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="101" name="U24_B8" class="Default">
+      <node ref="J2" pin="B8" pinfunction="B8" pintype="passive"/>
+      <node ref="TP66" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="102" name="U24_B9" class="Default">
+      <node ref="J2" pin="B9" pinfunction="B9" pintype="passive"/>
+      <node ref="TP68" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="103" name="U24_B10" class="Default">
+      <node ref="J2" pin="B10" pinfunction="B10" pintype="passive"/>
+      <node ref="TP70" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="104" name="U24_B11" class="Default">
+      <node ref="J2" pin="B11" pinfunction="B11" pintype="passive"/>
+      <node ref="TP72" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="105" name="U24_B12" class="Default">
+      <node ref="J2" pin="B12" pinfunction="B12" pintype="passive"/>
+      <node ref="TP74" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="106" name="U24_SHLD" class="Default">
+      <node ref="J2" pin="S1" pinfunction="SHLD" pintype="passive"/>
+      <node ref="TP75" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="107" name="unconnected-(R9-Pad1)" class="Default">
+      <node ref="R9" pin="1" pinfunction="1" pintype="passive+no_connect"/>
+    </net>
+    <net code="108" name="unconnected-(R9-Pad2)" class="Default">
+      <node ref="R9" pin="2" pinfunction="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="109" name="unconnected-(R10-Pad1)" class="Default">
+      <node ref="R10" pin="1" pinfunction="1" pintype="passive+no_connect"/>
+    </net>
+    <net code="110" name="unconnected-(R10-Pad2)" class="Default">
+      <node ref="R10" pin="2" pinfunction="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="111" name="unconnected-(R11-Pad1)" class="Default">
+      <node ref="R11" pin="1" pinfunction="1" pintype="passive+no_connect"/>
+    </net>
+    <net code="112" name="unconnected-(R11-Pad2)" class="Default">
+      <node ref="R11" pin="2" pinfunction="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="113" name="unconnected-(R12-Pad1)" class="Default">
+      <node ref="R12" pin="1" pinfunction="1" pintype="passive+no_connect"/>
+    </net>
+    <net code="114" name="unconnected-(R12-Pad2)" class="Default">
+      <node ref="R12" pin="2" pinfunction="2" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

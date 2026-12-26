@@ -10,8 +10,14 @@ _autosave-*
 *.lck
 ~*.lck
 
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
 # Build outputs
 build/
+.build/
 dist/
 out/
 *.o

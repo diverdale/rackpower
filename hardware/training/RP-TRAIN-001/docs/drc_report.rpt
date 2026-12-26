@@ -1,0 +1,89 @@
+** Drc report for RP-TRAIN-001.kicad_pcb **
+** Created on 2026-12-26T14:51:16 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 23 DRC violations **
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x02_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(36.2000 mm, 19.8000 mm): Footprint J5
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(13.0000 mm, 19.6000 mm): Footprint R8
+[lib_footprint_mismatch]: Footprint 'TSSOP-16_4.4x5mm_P0.65mm' does not match copy in library 'Package_SO'
+    Local override; warning
+    @(31.4000 mm, 25.9000 mm): Footprint U3
+[lib_footprint_mismatch]: Footprint 'R_1206_3216Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(43.2000 mm, 14.8000 mm): Footprint R14
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(6.8000 mm, 14.2000 mm): Footprint R3
+[lib_footprint_mismatch]: Footprint 'R_1206_3216Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(13.0000 mm, 11.2000 mm): Footprint R2
+[lib_footprint_mismatch]: Footprint 'R_1206_3216Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(6.8000 mm, 11.2000 mm): Footprint R1
+[lib_footprint_mismatch]: Footprint 'SOIC-8_3.9x4.9mm_P1.27mm' does not match copy in library 'Package_SO'
+    Local override; warning
+    @(17.5500 mm, 26.6000 mm): Footprint U2
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(28.8000 mm, 14.2000 mm): Footprint R10
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(13.0000 mm, 17.0000 mm): Footprint R6
+[lib_footprint_mismatch]: Footprint 'LED_0805_2012Metric' does not match copy in library 'LED_SMD'
+    Local override; warning
+    @(46.6000 mm, 19.5000 mm): Footprint D1
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(6.8000 mm, 17.0000 mm): Footprint R5
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(13.0000 mm, 14.2000 mm): Footprint R4
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(6.8000 mm, 19.6000 mm): Footprint R7
+[lib_footprint_mismatch]: Footprint 'USB_C_Receptacle_JAE_DX07S024WJ3R400' does not match copy in library 'Connector_USB'
+    Local override; warning
+    @(34.5000 mm, 42.6000 mm): Footprint J2
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(28.8000 mm, 19.6000 mm): Footprint R12
+[lib_footprint_mismatch]: Footprint 'R_1206_3216Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(43.2000 mm, 11.6000 mm): Footprint R13
+[lib_footprint_mismatch]: Footprint 'R_1206_3216Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(28.8000 mm, 11.2000 mm): Footprint R9
+[lib_footprint_mismatch]: Footprint 'R_0805_2012Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(42.4000 mm, 19.5000 mm): Footprint R15
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x08_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(1.8000 mm, 34.1000 mm): Footprint J3
+[lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'Package_TO_SOT_SMD'
+    Local override; warning
+    @(3.9000 mm, 26.2000 mm): Footprint Q1
+[lib_footprint_mismatch]: Footprint 'SOT-23-6' does not match copy in library 'Package_TO_SOT_SMD'
+    Local override; warning
+    @(10.1500 mm, 26.6000 mm): Footprint U1
+[lib_footprint_mismatch]: Footprint 'R_0603_1608Metric' does not match copy in library 'Resistor_SMD'
+    Local override; warning
+    @(28.8000 mm, 17.0000 mm): Footprint R11
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

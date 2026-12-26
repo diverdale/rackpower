@@ -10,32 +10,42 @@
 *.kicad_wks text
 *.kicad_dru text
 *.kicad_prl text
+*.kicad_net text
+*.net text
 
-# Fabrication and archives
-*.gbr binary
-*.gbrjob binary
-*.gtl binary
-*.gbl binary
-*.gts binary
-*.gbs binary
-*.gto binary
-*.gbo binary
-*.gtp binary
-*.gbp binary
-*.gm1 binary
-*.drl binary
-*.xln binary
+# Fabrication outputs (text is fine for review)
+*.gbr text
+*.gbrjob text
+*.gtl text
+*.gbl text
+*.gts text
+*.gbs text
+*.gto text
+*.gbo text
+*.gtp text
+*.gbp text
+*.gm1 text
+*.drl text
+*.xln text
+*.rpt text
+*.csv text
+
+# Archives
 *.zip binary
 *.7z binary
 *.gz binary
 
-# Documents and media
+# Documents, media, and fonts
 *.pdf binary
 *.png binary
 *.jpg binary
 *.jpeg binary
 *.gif binary
 *.webp binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
 *.step binary
 *.stp binary
 *.stl binary
