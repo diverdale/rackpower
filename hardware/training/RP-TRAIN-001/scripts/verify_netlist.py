@@ -46,6 +46,41 @@ if ref_diff: print("  REF DIFF:", ref_diff)
 if net_diff: print("  NET DIFF:", net_diff)
 if node_mismatches: print("  NODE MISMATCHES:", node_mismatches[:5])
 
+# HRO TYPE-C-31-M-12, drawing 2020-12-08: locator centerline is y=0.
+# Verify the exact nominal hole/slot geometry and physical board-edge datum.
+j1 = next(fp for fp in board.GetFootprints() if fp.GetReference() == "J1")
+def coords(v):
+    return tuple(round(pcbnew.ToMM(t), 3) for t in (v.x, v.y))
+
+jx1, jy1 = coords(j1.GetPosition())
+def local_pos(pad):
+    x, y = coords(pad.GetPosition())
+    return (round(x - jx1, 3), round(y - jy1, 3))
+
+locators = sorted((local_pos(p), coords(p.GetDrillSize())) for p in j1.Pads()
+                  if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH)
+slots = sorted((local_pos(p), coords(p.GetSize()), coords(p.GetDrillSize())) for p in j1.Pads()
+               if p.GetNumber() == "S1")
+expected_locators = [((-2.89, 0.0), (0.60, 0.60)), ((2.89, 0.0), (0.60, 0.60))]
+expected_slots = sorted(
+    ((x, y), (0.90, length + 0.30), (0.60, length))
+    for x in (-4.325, 4.325)
+    for y, length in ((-0.50, 1.70), (3.68, 1.40))
+)
+# Round size sums to avoid float-representation artifacts.
+expected_slots = [(pos, (w, round(h, 3)), drill) for pos, (w, h), drill in expected_slots]
+edge_y = sorted({
+    coords(d.GetStart())[1] for d in board.GetDrawings()
+    if isinstance(d, pcbnew.PCB_SHAPE) and d.GetLayer() == pcbnew.Edge_Cuts
+    and d.GetShape() == pcbnew.SHAPE_T_SEGMENT
+    and coords(d.GetStart())[1] == coords(d.GetEnd())[1]
+    and min(coords(d.GetStart())[0], coords(d.GetEnd())[0]) < jx1 < max(coords(d.GetStart())[0], coords(d.GetEnd())[0])
+})
+edge_ok = round(jy1 + 5.79, 3) in edge_y
+j1_ok = (locators == expected_locators and slots == expected_slots and edge_ok
+         and j1.GetOrientationDegrees() == 0)
+print(f"J1 HRO MECHANICAL DATUM CHECK: locators={len(locators)} slots={len(slots)} edge={jy1 + 5.79:.2f}mm pass={j1_ok}")
+
 # Mechanical / keepout / QFN paste-via / silkscreen checks
 rule_areas = [z for z in board.Zones() if z.GetIsRuleArea()]
 j2 = next(fp for fp in board.GetFootprints() if fp.GetReference() == "J2")
@@ -90,6 +125,6 @@ for item in board.GetDrawings():
         min_th = min(min_th, pcbnew.ToMM(item.GetTextThickness()))
 print(f"SILKSCREEN TEXT CHECK: min_height={min_h:.2f}mm (>=1.00mm) min_stroke={min_th:.2f}mm (>=0.15mm)")
 
-if ref_diff or net_diff or node_mismatches or vias_in_j2 or tracks_in_j2 or paste_via_overlap or len(rule_areas) < 1:
+if not j1_ok or ref_diff or net_diff or node_mismatches or vias_in_j2 or tracks_in_j2 or paste_via_overlap or len(rule_areas) < 1:
     sys.exit(1)
 print("ALL PARITY & MECHANICAL CHECKS PASSED!")

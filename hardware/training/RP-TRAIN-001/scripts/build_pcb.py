@@ -380,7 +380,7 @@ silk_line(1.2, 35.8, 48.8, 35.8, 0.15)
 
 # 5. ROW 3: Z8 USB-C 16P (HRO TYPE-C-31-M-12) & Z9 USB-C 24P (JAE DX07S024WJ1R350 Vertical)
 silk_text("Z8 USB-C 16P", 1.5, 36.8, size=1.0)
-place("J1", 14.5, 44.71)
+place("J1", 14.5, 50.0 - 5.79)  # HRO Dec 2020 PCB edge datum
 j1_ordered = [
     ("A1","U16_GND_L"), ("A4","U16_VBUS_L"), ("B8","U16_SBU2"), ("A5","U16_CC1"),
     ("B7","U16_DN2"),   ("A6","U16_DP1"),    ("A7","U16_DN1"),  ("B6","U16_DP2"),
@@ -392,7 +392,7 @@ for idx, (pnum, net) in enumerate(j1_ordered):
     place_tp(net, tx, ty)
     pp = pad_pos("J1", pnum)
     step = min(idx, 11 - idx)
-    y_k = 42.55 - step * 0.34
+    y_k = 42.30 - step * 0.34  # maintain shell-slot clearance after J1 datum correction
     route_pts([pp, (pp[0], y_k), (tx, y_k), (tx, ty)], net, 0.16, pcbnew.F_Cu)
 
 j1_s1_pads = sorted(all_pad_pos("J1", "S1"))

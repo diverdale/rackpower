@@ -36,14 +36,15 @@ OSH Park PCB intended for soldering and rework practice.
 
 Project files: [`hardware/training/RP-TRAIN-001/`](../../hardware/training/RP-TRAIN-001/)
 
-Recorded verification: ERC 0 errors / 0 warnings; DRC 0 violations / 0
-unconnected pads; XML netlist parity 105/105 components and 106/106 nets.
-Schematic-parity warnings: 8 intentional Z2 rework pads.
+Round 3 independent verification (KiCad 10.0.8): ERC 0; DRC 0 errors / 0
+unconnected pads, 23 stock-library mismatch warnings; XML netlist parity
+105/105 components and 106/106 nets. Schematic-parity adds 8 intentional Z2
+rework-pad warnings. Strict KiCad 9 release validation and Gerber re-import remain pending.
 
 ## Current state
 
 - Review Round 2 addressed on PR #2
-- Ready for final independent review
+- Round 3 J1 datum and release-gate correction complete; final release check pending
 - Fabrication approval pending
 - No fab or component orders placed
 - Assembly and rework qualification not started
@@ -53,6 +54,8 @@ verification, DigiKey SKU correction, eLabGuy fixture notes, Makefile
 validation gating, schematic-parity metadata, Bench Map, and QFN inspection
 procedure. Details:
 [`REVIEW_RESPONSE_R2.md`](../../hardware/training/RP-TRAIN-001/REVIEW_RESPONSE_R2.md)
+
+Round 3 follow-up details: [REVIEW_RESPONSE_R3.md](../../hardware/training/RP-TRAIN-001/REVIEW_RESPONSE_R3.md).
 
 ## Exit criteria
 

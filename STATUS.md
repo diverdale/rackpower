@@ -10,7 +10,7 @@ Sprint note: [`docs/sprints/sprint-000.md`](docs/sprints/sprint-000.md)
 
 | Designation | Revision | State | Location |
 | --- | --- | --- | --- |
-| RP-TRAIN-001 | Rev A | Review Round 2 addressed on PR #2; ready for final independent review; fabrication approval pending | [`hardware/training/RP-TRAIN-001/`](hardware/training/RP-TRAIN-001/) |
+| RP-TRAIN-001 | Rev A | Round 3 J1 correction on PR #2; KiCad 9 release check and fabrication approval pending | [`hardware/training/RP-TRAIN-001/`](hardware/training/RP-TRAIN-001/) |
 
 Review Round 2 response:
 [`hardware/training/RP-TRAIN-001/REVIEW_RESPONSE_R2.md`](hardware/training/RP-TRAIN-001/REVIEW_RESPONSE_R2.md)
@@ -23,7 +23,9 @@ Review Round 2 response:
 - Schematic-parity warnings reduced from 192 to 8 intentional Z2 rework pads (P2-005)
 - Printable Bench Qualification Map added (P2-006)
 - QFN anti-wicking wording and post-reflow inspection added (P2-007)
-- ERC 0 / DRC 0 / XML netlist parity 105/106
+- Round 3: corrected J1 slot and board-edge datum; added mechanical regression and fresh validation gate
+- Independent KiCad 10.0.8: ERC 0, DRC 0 errors / 0 unconnected pads / 23 stock-library warnings, XML netlist parity 105/106
+- Final KiCad 9.0.x and Gerber re-import check pending; see [Round 3](hardware/training/RP-TRAIN-001/REVIEW_RESPONSE_R3.md)
 
 No fab or component orders have been placed. PR #1 and PR #2 are not to be
 merged until fabrication approval.
@@ -42,8 +44,8 @@ TBD
 
 ## Blockers
 
-Fabrication approval pending. Remaining notes are listed in
-[`REVIEW_RESPONSE_R2.md`](hardware/training/RP-TRAIN-001/REVIEW_RESPONSE_R2.md).
+Fabrication approval and strict KiCad 9 release validation pending. See
+[`REVIEW_RESPONSE_R3.md`](hardware/training/RP-TRAIN-001/REVIEW_RESPONSE_R3.md).
 
 ## Notes
 

@@ -84,16 +84,16 @@ img2.save(str(ROOT / "renders" / "P2-003_qfn_paste_via.png"))
 print("Generated P0-001_after_jae_keepout.png and P2-003_qfn_paste_via.png")
 
 # 3. P0-002: HRO TYPE-C-31-M-12 Footprint Comparison (Old KiCad Stock vs New Dec 2020 Drawing Local Footprint)
-x0, y0, x1, y1 = -5.6, -2.5, 5.6, 5.8
+x0, y0, x1, y1 = -5.6, -2.5, 5.6, 6.75
 sc = 95
 W, H = int((x1 - x0) * sc), int((y1 - y0) * sc) + 70
 img3 = Image.new("RGB", (W, H), (24, 18, 36))
 d3 = ImageDraw.Draw(img3, "RGBA")
 def px3(x, y): return (int((x - x0) * sc), int((y - y0) * sc) + 70)
 
-# Draw PCB Edge at y=+5.29
-d3.line([px3(x0, 5.29), px3(x1, 5.29)], fill=(255, 220, 60, 255), width=3)
-d3.text((px3(-5.4, 5.34)[0], px3(-5.4, 5.34)[1]), "PCB EDGE (y=+5.29 mm from NPTH datum -> board y=50.00 mm)", fill=(255, 220, 60, 255))
+# Draw PCB Edge at y=+5.79
+d3.line([px3(x0, 5.79), px3(x1, 5.79)], fill=(255, 220, 60, 255), width=3)
+d3.text((px3(-5.4, 5.89)[0], px3(-5.4, 5.89)[1]), "PCB EDGE (y=+5.79 mm from NPTH datum -> board y=50.00 mm)", fill=(255, 220, 60, 255))
 
 # Old KiCad stock footprint (shifted to NPTH datum y=0, old NPTH was at y=-2.60 -> add +2.60 to old Y)
 old_fp = pcbnew.FootprintLoad("/usr/share/kicad/footprints/Connector_USB.pretty", "USB_C_Receptacle_HRO_TYPE-C-31-M-12")

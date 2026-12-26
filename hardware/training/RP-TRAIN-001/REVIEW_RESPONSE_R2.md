@@ -3,6 +3,8 @@
 **Date:** 2026-12-26 | **Reviewed Commit:** `21a4ab4` (Score 91/100) | **Revision:** Rev A (retained pending fabrication approval)
 **No fabrication orders, component purchases, or PR merges have been performed.**
 
+**Historical record:** The J1 Y-datum and cached-validation conclusions below were superseded by [Round 3](REVIEW_RESPONSE_R3.md).
+
 ---
 
 ## J2 Re-Verification Against Official JAE Drawing (`SJ117928` Rev 2)
