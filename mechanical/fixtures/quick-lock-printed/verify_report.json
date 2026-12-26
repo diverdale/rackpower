@@ -1,0 +1,210 @@
+{
+  "meshes": {
+    "rail_100mm_body": {
+      "watertight": true,
+      "volume_cm3": 86.545,
+      "bbox_mm": [
+        120.0,
+        95.0,
+        23.5
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true,
+      "faces": 94906
+    },
+    "rail_100mm_logo": {
+      "watertight": true,
+      "volume_cm3": 0.139,
+      "bbox_mm": [
+        64.56,
+        0.8,
+        5.66
+      ],
+      "zmin_mm": 3.171,
+      "fits_p1s": true,
+      "faces": 89822
+    },
+    "rail_150mm_body": {
+      "watertight": true,
+      "volume_cm3": 118.901,
+      "bbox_mm": [
+        170.0,
+        95.0,
+        23.5
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true,
+      "faces": 93004
+    },
+    "rail_150mm_logo": {
+      "watertight": true,
+      "volume_cm3": 0.186,
+      "bbox_mm": [
+        74.83,
+        0.8,
+        6.56
+      ],
+      "zmin_mm": 2.721,
+      "fits_p1s": true,
+      "faces": 87656
+    },
+    "rail_200mm_body": {
+      "watertight": true,
+      "volume_cm3": 151.281,
+      "bbox_mm": [
+        220.0,
+        95.0,
+        23.5
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true,
+      "faces": 90662
+    },
+    "rail_200mm_logo": {
+      "watertight": true,
+      "volume_cm3": 0.217,
+      "bbox_mm": [
+        80.7,
+        0.8,
+        7.07
+      ],
+      "zmin_mm": 2.463,
+      "fits_p1s": true,
+      "faces": 85042
+    },
+    "tower": {
+      "watertight": true,
+      "volume_cm3": 22.99,
+      "bbox_mm": [
+        66.2,
+        42.0,
+        18.75
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true,
+      "faces": 1088
+    },
+    "jaw": {
+      "watertight": true,
+      "volume_cm3": 4.825,
+      "bbox_mm": [
+        38.8,
+        26.0,
+        12.0
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true,
+      "faces": 7608
+    },
+    "cam_lever": {
+      "watertight": true,
+      "volume_cm3": 1.826,
+      "bbox_mm": [
+        27.8,
+        9.55,
+        11.0
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true,
+      "faces": 1982
+    },
+    "pawl": {
+      "watertight": true,
+      "volume_cm3": 0.646,
+      "bbox_mm": [
+        12.0,
+        5.2,
+        11.4
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true,
+      "faces": 72
+    },
+    "pivot_pin": {
+      "watertight": true,
+      "volume_cm3": 0.813,
+      "bbox_mm": [
+        7.2,
+        45.2,
+        5.57
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true,
+      "faces": 444
+    },
+    "thumb_nut": {
+      "watertight": true,
+      "volume_cm3": 4.707,
+      "bbox_mm": [
+        27.89,
+        28.0,
+        11.0
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true,
+      "faces": 11796
+    }
+  },
+  "ams_overlap": {
+    "rail_100mm": 0.0,
+    "rail_150mm": 0.0,
+    "rail_200mm": 0.0
+  },
+  "collisions": {
+    "0deg_locked": [],
+    "35deg_locked": [],
+    "90deg_locked": [],
+    "180deg_locked": [],
+    "0deg_unlocked": []
+  },
+  "pcb_clearance": {
+    "jaw_overlap_mm": 0.8,
+    "jaw_y_span_mm": [
+      12.0,
+      38.0
+    ],
+    "test_points_count": 75,
+    "worst_tp": {
+      "ref": "TP12",
+      "clearance_mm": 0.3
+    },
+    "left_closest_tp": {
+      "ref": "TP12",
+      "center_x": 1.6,
+      "pad_edge_x": 1.1,
+      "clearance_mm": 0.3
+    },
+    "right_closest_tp": {
+      "ref": "TP30",
+      "center_x": 47.9,
+      "pad_edge_from_right": 1.6,
+      "clearance_mm": 0.8
+    },
+    "holes_clearance_mm": {
+      "H2": 7.7,
+      "H4": 7.7,
+      "H3": 7.7,
+      "H1": 7.7
+    },
+    "features_clearance_mm": {
+      "J5": 9.61,
+      "J1": 10.03,
+      "J4": 7.17,
+      "J2": 9.17,
+      "J3": 0.15,
+      "U4": 2.93
+    }
+  },
+  "flip_360": {
+    "min_z_mm": 39.34,
+    "worst_angle_deg": 105,
+    "clearance_above_rail_mm": 17.84,
+    "clearance_above_bench_mm": 39.34
+  },
+  "stability": {
+    "cog_y_mm": -0.3,
+    "cog_z_mm": 29.69,
+    "foot_half_depth_mm": 47.5,
+    "tip_angle_deg": 57.8
+  }
+}

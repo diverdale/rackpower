@@ -1,0 +1,204 @@
+{
+  "parts": {
+    "rail_100mm": {
+      "plates": 1,
+      "time_min": 138.0,
+      "total_g": 50.19,
+      "per_slot_g": [
+        37.4,
+        12.79,
+        0.0
+      ],
+      "prime_tower_g": 2.74,
+      "support_g": 0.0,
+      "layers": 118,
+      "ams_swaps": 27,
+      "enable_support": 0
+    },
+    "rail_150mm": {
+      "plates": 1,
+      "time_min": 182.0,
+      "total_g": 66.67,
+      "per_slot_g": [
+        51.65,
+        15.02,
+        0.0
+      ],
+      "prime_tower_g": 2.97,
+      "support_g": 0.0,
+      "layers": 118,
+      "ams_swaps": 31,
+      "enable_support": 0
+    },
+    "rail_200mm": {
+      "plates": 1,
+      "time_min": 224.3,
+      "total_g": 83.07,
+      "per_slot_g": [
+        66.33,
+        16.74,
+        0.0
+      ],
+      "prime_tower_g": 3.21,
+      "support_g": 0.0,
+      "layers": 118,
+      "ams_swaps": 35,
+      "enable_support": 0
+    },
+    "tower": {
+      "plates": 1,
+      "time_min": 44.8,
+      "total_g": 16.37,
+      "per_slot_g": [
+        16.37,
+        0.0,
+        0.0
+      ],
+      "prime_tower_g": 0.0,
+      "support_g": 0.0,
+      "layers": 93,
+      "ams_swaps": 0,
+      "enable_support": 0
+    },
+    "jaw": {
+      "plates": 1,
+      "time_min": 19.6,
+      "total_g": 4.63,
+      "per_slot_g": [
+        4.63,
+        0.0,
+        0.0
+      ],
+      "prime_tower_g": 0.0,
+      "support_g": 0.0,
+      "layers": 60,
+      "ams_swaps": 0,
+      "enable_support": 0
+    },
+    "cam_lever": {
+      "plates": 1,
+      "time_min": 8.7,
+      "total_g": 1.86,
+      "per_slot_g": [
+        1.86,
+        0.0,
+        0.0
+      ],
+      "prime_tower_g": 0.0,
+      "support_g": 0.0,
+      "layers": 55,
+      "ams_swaps": 0,
+      "enable_support": 0
+    },
+    "pawl": {
+      "plates": 1,
+      "time_min": 5.5,
+      "total_g": 0.7,
+      "per_slot_g": [
+        0.7,
+        0.0,
+        0.0
+      ],
+      "prime_tower_g": 0.0,
+      "support_g": 0.0,
+      "layers": 57,
+      "ams_swaps": 0,
+      "enable_support": 0
+    },
+    "pivot_pin": {
+      "plates": 1,
+      "time_min": 3.5,
+      "total_g": 1.01,
+      "per_slot_g": [
+        1.01,
+        0.0,
+        0.0
+      ],
+      "prime_tower_g": 0.0,
+      "support_g": 0.0,
+      "layers": 28,
+      "ams_swaps": 0,
+      "enable_support": 0
+    },
+    "thumb_nut": {
+      "plates": 1,
+      "time_min": 18.3,
+      "total_g": 4.45,
+      "per_slot_g": [
+        4.45,
+        0.0,
+        0.0
+      ],
+      "prime_tower_g": 0.0,
+      "support_g": 0.0,
+      "layers": 55,
+      "ams_swaps": 0,
+      "enable_support": 0
+    }
+  },
+  "plates": {
+    "plate_100mm_kit": {
+      "plates": 1,
+      "time_min": 351.1,
+      "total_g": 111.83,
+      "per_slot_g": [
+        95.39,
+        0.98,
+        15.46
+      ],
+      "prime_tower_g": 6.5,
+      "support_g": 0.0,
+      "layers": 118,
+      "ams_swaps": 84,
+      "enable_support": 0,
+      "ams_slots_verified": [
+        true,
+        true,
+        true
+      ],
+      "has_40_override": true
+    },
+    "plate_150mm_kit": {
+      "plates": 1,
+      "time_min": 395.2,
+      "total_g": 128.29,
+      "per_slot_g": [
+        111.69,
+        1.15,
+        15.44
+      ],
+      "prime_tower_g": 6.7,
+      "support_g": 0.0,
+      "layers": 118,
+      "ams_swaps": 88,
+      "enable_support": 0,
+      "ams_slots_verified": [
+        true,
+        true,
+        true
+      ],
+      "has_40_override": true
+    },
+    "plate_200mm_kit": {
+      "plates": 1,
+      "time_min": 437.3,
+      "total_g": 144.65,
+      "per_slot_g": [
+        127.92,
+        1.31,
+        15.43
+      ],
+      "prime_tower_g": 6.9,
+      "support_g": 0.0,
+      "layers": 118,
+      "ams_swaps": 92,
+      "enable_support": 0,
+      "ams_slots_verified": [
+        true,
+        true,
+        true
+      ],
+      "has_40_override": true
+    }
+  }
+}
