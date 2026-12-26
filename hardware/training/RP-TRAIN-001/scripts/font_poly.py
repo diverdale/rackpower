@@ -128,8 +128,10 @@ def text_to_polygons(ttf_path, text, cap_height_mm, letter_spacing=0.0):
     return shapes, x_cur
 
 if __name__ == "__main__":
-    bold = "/workspace/rackpower-rp-train-001/fonts/Rajdhani-Bold.ttf"
-    semi = "/workspace/rackpower-rp-train-001/fonts/Rajdhani-SemiBold.ttf"
+    from pathlib import Path
+    fdir = Path(__file__).resolve().parent.parent / "fonts"
+    bold = str(fdir / "Rajdhani-Bold.ttf")
+    semi = str(fdir / "Rajdhani-SemiBold.ttf")
     for path, txt, h in [
         (bold, "RACKPOWER", 4.0),
         (semi, "LABS", 2.0),

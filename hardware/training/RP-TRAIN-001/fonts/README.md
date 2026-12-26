@@ -1,11 +1,7 @@
-# Fonts
+# Branding Fonts & Licensing
 
-Rajdhani Bold and SemiBold were used to generate vector silkscreen polygons
-for RP-TRAIN-001 Rev A. The generator scripts expect:
-
-- `Rajdhani-Bold.ttf`
-- `Rajdhani-SemiBold.ttf`
-
-The released Rev A ZIP did not include those TTF files or the SIL Open Font
-License text. Place the OFL-licensed font files here before regenerating
-silkscreen from `scripts/build_pcb.py`.
+- **Fonts:** `Rajdhani-Bold.ttf`, `Rajdhani-SemiBold.ttf`
+- **Author:** Indian Type Foundry (`info@indiantypefoundry.com`)
+- **Source:** Google Fonts (`<https://github.com/google/fonts/tree/main/ofl/rajdhani>`)
+- **License:** SIL Open Font License (OFL) Version 1.1 — full license text in `OFL.txt`.
+- **Usage:** Converted at build time by `scripts/font_poly.py` into native KiCad vector polygons (`SHAPE_T_POLY`) on `F.SilkS` and mirrored `B.SilkS`, eliminating any external font dependency in the generated `.kicad_pcb` or Gerber files.

@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Build complete, DRC-clean, routed KiCad 9 PCB for RackPower RP-TRAIN-001 Rev A."""
 import json, math, os, sys
+from pathlib import Path
 import pcbnew
 
-sys.path.insert(0, "/workspace/rackpower-rp-train-001/scripts")
+SCRIPT_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPT_DIR.parent
+sys.path.insert(0, str(SCRIPT_DIR))
 from font_poly import text_to_polygons
 
-FP_DIR = "/usr/share/kicad/footprints"
-OUT_DIR = "/workspace/rackpower-rp-train-001/kicad"
-PCB_PATH = os.path.join(OUT_DIR, "RP-TRAIN-001.kicad_pcb")
-MANIFEST_PATH = os.path.join(OUT_DIR, "net_manifest.json")
-FONT_BOLD = "/workspace/rackpower-rp-train-001/fonts/Rajdhani-Bold.ttf"
-FONT_SEMI = "/workspace/rackpower-rp-train-001/fonts/Rajdhani-SemiBold.ttf"
+FP_DIR = os.environ.get("KICAD9_FOOTPRINT_DIR", "/usr/share/kicad/footprints")
+OUT_DIR = ROOT / "kicad"
+PCB_PATH = str(OUT_DIR / "RP-TRAIN-001.kicad_pcb")
+MANIFEST_PATH = OUT_DIR / "net_manifest.json"
+FONT_BOLD = str(ROOT / "fonts" / "Rajdhani-Bold.ttf")
+FONT_SEMI = str(ROOT / "fonts" / "Rajdhani-SemiBold.ttf")
 
 def mm(v): return pcbnew.FromMM(float(v))
 def pt(x, y): return pcbnew.VECTOR2I(mm(x), mm(y))
@@ -193,13 +196,13 @@ def silk_poly_text(ttf, txt, x0, y0, cap_h, layer=pcbnew.F_SilkS, mirror_x=False
 for ref, (hx, hy) in [("H1",(3.0,3.0)),("H2",(47.0,3.0)),("H3",(3.0,47.0)),("H4",(47.0,47.0))]:
     place(ref, hx, hy)
 
-# 2. TOP BRANDING BANNER
+# 2. TOP BRANDING BANNER (Rajdhani vector polygons, OFL 1.1)
 w_rp = silk_poly_text(FONT_BOLD, "RACKPOWER", 5.8, 1.3, 3.8)
 silk_poly_text(FONT_SEMI, "LABS", 5.8 + w_rp + 1.2, 3.2, 1.9)
 silk_poly_text(FONT_SEMI, "SPRINT 000  |  SMD QUALIFICATION  |  RP-TRAIN-001 REV A", 0, 5.8, 1.15, center_x=25.0)
 silk_line(1.2, 7.6, 48.8, 7.6, 0.20)
 
-# 3. ROW 1
+# 3. ROW 1: Z1 PASSIVES, Z2 REWORK, Z6 THERMAL, Z7 5V LED
 silk_text("Z1 PASSIVES", 1.5, 8.7, size=1.0)
 z1_rows = [
     ("R1","R2","R12_A","R12_MID","R12_B", 11.2, "1206"),
@@ -258,7 +261,7 @@ route_pts([p_d1_k, (p_d1_k[0], 21.1), (p_j5_2[0], 21.1), p_j5_2], "LED_GND", 0.2
 
 silk_line(1.2, 21.8, 48.8, 21.8, 0.15)
 
-# 4. ROW 2
+# 4. ROW 2: Z3 SOT/SOIC, Z4 TSSOP-16, Z5 QFN-16
 silk_text("Z3 SOT/SOIC", 1.5, 22.9, size=1.0)
 place("Q1", 3.9, 26.2)
 place_tp("Q1_B", 1.6, 29.8)
@@ -298,19 +301,16 @@ for i in range(5, 9):
 # Z4: TSSOP-16 (U3) + J4 (2x8 header)
 silk_text("Z4", 22.6, 25.0, size=1.0)
 silk_text("TSSOP", 22.6, 26.6, size=1.0)
-place("U3", 31.4, 25.9, rot=90) # bottom pad edge ~29.79, top pad edge ~22.61
+place("U3", 31.4, 25.9, rot=90)
 place("J4", 23.4, 34.4, rot=90, strip_silk=True)
 for gi in list(fps["J4"].GraphicalItems()):
-    if gi.GetLayer() == pcbnew.F_CrtYd: fps["J4"].Remove(gi) # even pins y=31.76, odd pins y=34.30
-# U3.1..8 -> J4 even pins (y=31.76) with 4-step 0.34mm staircase (outer bends first!)
+    if gi.GetLayer() == pcbnew.F_CrtYd: fps["J4"].Remove(gi)
 for k in range(8):
     net = f"U3_P{k+1}"
     up = pad_pos("U3", k + 1); jp = pad_pos("J4", 2 * k + 2)
-    step = min(k, 7 - k) # 0 for outer (k=0,7), 3 for inner (k=3,4)
-    y_k = 29.75 + step * 0.34 # 30.05, 30.39, 30.73, 31.07 (all >=0.34mm apart!)
+    step = min(k, 7 - k)
+    y_k = 29.75 + step * 0.34
     route_pts([up, (up[0], y_k), (jp[0], y_k), jp], net, 0.16, pcbnew.F_Cu)
-
-# U3.16..9 -> vias at y=22.25 -> B.Cu staircase through J4 gaps to J4 odd pins!
 for k in range(8):
     p_u3 = 16 - k; p_j4 = 2 * k + 1
     net = f"U3_P{p_u3}"
@@ -321,13 +321,20 @@ for k in range(8):
     via(vx, vy, net, drill=0.254, diam=0.51)
     x_ch = jp[0] - 1.27
     step = min(k, 7 - k)
-    y_b = 29.50 + step * 0.36 # 29.50, 29.86, 30.22, 30.58
+    y_b = 29.50 + step * 0.36
     route_pts([(vx, vy), (vx, y_b), (x_ch, y_b), (x_ch, 33.25), (jp[0], 33.15), jp], net, 0.16, pcbnew.B_Cu)
 
-# Z5: QFN-16-1EP (U4)
+# Z5: QFN-16-1EP (U4) — P2-003 anti-wicking windowpane paste (54.9% cov) + 1 center tented via
 silk_text("Z5 QFN", 43.2, 34.6, size=1.0)
 qx, qy = 44.4, 26.6
-place("U4", qx, qy)
+fp_u4 = place("U4", qx, qy)
+# Reposition the 4 F.Paste windowpanes to (+-0.485, +-0.485) with 0.630x0.630mm (54.9% coverage, 0.113mm clear of center 0.254mm via drill)
+pane_offsets = [(-0.485, -0.485), (-0.485, 0.485), (0.485, -0.485), (0.485, 0.485)]
+paste_pads = [p for p in fp_u4.Pads() if p.GetNumber() == "" and p.IsOnLayer(pcbnew.F_Paste)]
+for pp, (ox, oy) in zip(paste_pads, pane_offsets):
+    pp.SetPosition(pt(qx + ox, qy + oy))
+    pp.SetSize(pcbnew.VECTOR2I(mm(0.630), mm(0.630)))
+
 for idx, pnum in enumerate([1, 2, 3, 4]):
     net = f"QFN_P{pnum}"
     tx, ty = qx - 3.5, qy - 2.25 + idx * 1.50
@@ -353,9 +360,8 @@ for idx, pnum in enumerate([13, 14, 15, 16]):
     pp = pad_pos("U4", pnum)
     route_pts([pp, (pp[0], qy - 2.40), (tx, ty)], net, 0.16)
 
-for dx in (-0.42, 0.42):
-    for dy in (-0.42, 0.42):
-        via(qx + dx, qy + dy, "QFN_EP")
+# Single center tented thermal/sense via at (qx, qy) clear of all 4 paste windowpanes
+via(qx, qy, "QFN_EP", drill=0.254, diam=0.51)
 z_ep = pcbnew.ZONE(board)
 z_ep.SetLayer(pcbnew.B_Cu); z_ep.SetNet(get_net("QFN_EP"))
 z_ep.SetMinThickness(mm(0.2)); z_ep.SetLocalClearance(mm(0.25))
@@ -366,27 +372,29 @@ for px, py in [(qx-1.5, qy-1.5),(qx+1.5, qy-1.5),(qx+1.5, qy+1.5),(qx-1.5, qy+1.
 board.Add(z_ep)
 place_tp("QFN_EP", 47.7, 31.8)
 via(47.7, 33.2, "QFN_EP")
-route_pts([(qx+0.42, qy+0.42), (47.7, 33.2)], "QFN_EP", 0.25, pcbnew.B_Cu)
+route_pts([(qx, qy), (47.7, 33.2)], "QFN_EP", 0.25, pcbnew.B_Cu)
 route_pts([(47.7, 33.2), pad_pos(manifest["tp_map"]["QFN_EP"], 1)], "QFN_EP", 0.25, pcbnew.F_Cu)
 
 silk_line(1.2, 35.8, 48.8, 35.8, 0.15)
 
-# 5. ROW 3: USB-C 16P & 24P
+# 5. ROW 3: Z8 USB-C 16P (HRO TYPE-C-31-M-12) & Z9 USB-C 24P (JAE DX07S024WJ1R350 Vertical)
 silk_text("Z8 USB-C 16P", 1.5, 36.8, size=1.0)
-place("J1", 14.5, 46.325)
+place("J1", 14.5, 46.2)
+for gi in list(fps["J1"].GraphicalItems()):
+    if gi.GetLayer() == pcbnew.F_SilkS and max(pcbnew.ToMM(gi.GetStart().y), pcbnew.ToMM(gi.GetEnd().y)) > 48.0:
+        fps["J1"].Remove(gi)
 j1_ordered = [
     ("A1","U16_GND_L"), ("A4","U16_VBUS_L"), ("B8","U16_SBU2"), ("A5","U16_CC1"),
     ("B7","U16_DN2"),   ("A6","U16_DP1"),    ("A7","U16_DN1"),  ("B6","U16_DP2"),
     ("A8","U16_SBU1"),  ("B5","U16_CC2"),    ("A9","U16_VBUS_R"),("A12","U16_GND_R"),
 ]
-# 6-step 0.34mm staircase from J1 pads (top edge 42.07) to 12 TPs at y=38.4!
 for idx, (pnum, net) in enumerate(j1_ordered):
     tx = 6.25 + idx * 1.50
-    ty = 38.4
+    ty = 38.0
     place_tp(net, tx, ty)
     pp = pad_pos("J1", pnum)
-    step = min(idx, 11 - idx) # 0..5 (outer bends first at 41.78, inner at 40.08)
-    y_k = 41.78 - step * 0.34
+    step = min(idx, 11 - idx)
+    y_k = 41.15 - step * 0.34
     route_pts([pp, (pp[0], y_k), (tx, y_k), (tx, ty)], net, 0.16, pcbnew.F_Cu)
 
 j1_s1_pads = sorted(all_pad_pos("J1", "S1"))
@@ -396,42 +404,58 @@ route_pts([j1_s1_pads[1], j1_s1_pads[3]], "U16_SHLD", 0.40, pcbnew.B_Cu)
 place_tp("U16_SHLD", 8.2, 43.2)
 route_pts([j1_s1_pads[0], pad_pos(manifest["tp_map"]["U16_SHLD"], 1)], "U16_SHLD", 0.30, pcbnew.F_Cu)
 
-silk_text("Z9 USBC24", 20.8, 47.6, size=1.0)
-place("J2", 35.5, 46.0) # Row A pad center 40.98 (top edge 40.63), Row B 42.68, front S1 48.84 (0.46mm from edge!)
-# 6-step 0.34mm staircase on F.Cu from Row A (top edge 40.63) to 12 TPs at y=37.9!
+# Z9: JAE DX07S024WJ3R400 (Vertical 24-Pin Full-SMD USB-C Receptacle) — ZERO vias/tracks under connector!
+silk_text("Z9", 23.0, 41.8, size=1.0)
+silk_text("24P", 22.8, 43.4, size=1.0)
+jx, jy = 34.5, 42.6
+place("J2", jx, jy)
+
+# Explicit KiCad RULE_AREA keepout on F.Cu across J2 body interior (P0-001)
+# Pads at y = jy +- 1.75 (inner edge +-1.10); S1 at x = jx +- 4.10 (inner edge +-3.50)
+ko = pcbnew.ZONE(board)
+ko.SetIsRuleArea(True)
+ko.SetLayer(pcbnew.F_Cu)
+ko.SetDoNotAllowTracks(True)
+ko.SetDoNotAllowVias(True)
+ko.SetDoNotAllowCopperPour(True)
+ko.SetDoNotAllowPads(False)
+ko.SetZoneName("J2_BODY_KEEPOUT_FCU")
+ol = ko.Outline(); ol.NewOutline()
+for px, py in [(jx - 3.20, jy - 0.95), (jx + 3.20, jy - 0.95), (jx + 3.20, jy + 0.95), (jx - 3.20, jy + 0.95)]:
+    ol.Append(mm(px), mm(py))
+board.Add(ko)
+
+# Row A (A1..A12): pure F.Cu 6-step staircase NORTH (above S1 top edge jy-2.32 = 40.28) to 12 TPs at y=37.0
 for idx in range(12):
     pnum = f"A{idx+1}"; net = f"U24_A{idx+1}"
-    tx = 27.25 + idx * 1.50
-    ty = 37.9
+    tx = 26.25 + idx * 1.50
+    ty = 37.0
     place_tp(net, tx, ty)
     pp = pad_pos("J2", pnum)
-    step = min(idx, 11 - idx) # 0..5 -> 40.35 down to 38.65
-    y_k = 40.35 - step * 0.34
+    step = min(idx, 11 - idx) # 0..5 -> 39.88 down to 38.18 (all >=0.40mm clear of S1 top edge 40.28!)
+    y_k = 39.88 - step * 0.34
     route_pts([pp, (pp[0], y_k), (tx, y_k), (tx, ty)], net, 0.16, pcbnew.F_Cu)
 
-# 6-step 0.34mm staircase on B.Cu from Row B vias to 12 TPs at y=36.5!
+# Row B (B12..B1): pure F.Cu 6-step staircase SOUTH (below S1 bottom edge jy+2.32 = 44.92) to 12 TPs at y=48.2
 b_order = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 for idx, bnum in enumerate(b_order):
     pnum = f"B{bnum}"; net = f"U24_B{bnum}"
-    tx = 27.25 + idx * 1.50
-    ty = 36.6
+    tx = 26.25 + idx * 1.50
+    ty = 48.2
     place_tp(net, tx, ty)
-    via(tx, ty, net, drill=0.254, diam=0.51)
     pp = pad_pos("J2", pnum)
-    vy = 43.85 + (idx % 3) * 0.78
-    vx = pp[0]
-    route_pts([pp, (vx, vy)], net, 0.16, pcbnew.F_Cu)
-    via(vx, vy, net, drill=0.254, diam=0.51)
-    step = min(idx, 11 - idx) # 0..5 -> 40.40 down to 38.70 (clear of NPTH at y=41.64!)
-    y_k = 40.40 - step * 0.34
-    route_pts([(vx, vy), (vx, y_k), (tx, y_k), (tx, ty)], net, 0.16, pcbnew.B_Cu)
+    step = min(idx, 11 - idx) # 0..5 -> 45.32 up to 47.02 (all >=0.40mm clear of S1 bottom edge 44.92!)
+    y_k = 45.32 + step * 0.34
+    route_pts([pp, (pp[0], y_k), (tx, y_k), (tx, ty)], net, 0.16, pcbnew.F_Cu)
 
-j2_s1_pads = sorted(all_pad_pos("J2", "S1"))
-route_pts([j2_s1_pads[0], j2_s1_pads[1]], "U24_SHLD", 0.40, pcbnew.B_Cu)
-route_pts([j2_s1_pads[2], j2_s1_pads[3]], "U24_SHLD", 0.40, pcbnew.B_Cu)
-route_pts([j2_s1_pads[0], j2_s1_pads[3]], "U24_SHLD", 0.40, pcbnew.B_Cu)
-place_tp("U24_SHLD", 42.6, 42.8)
-route_pts([j2_s1_pads[2], pad_pos(manifest["tp_map"]["U24_SHLD"], 1)], "U24_SHLD", 0.30, pcbnew.F_Cu)
+# J2 4x S1 shell retention tabs connected on B.Cu + TP on F.Cu
+j2_s1_left = sorted([p for p in all_pad_pos("J2", "S1") if p[0] < jx], key=lambda p: p[1])
+j2_s1_right = sorted([p for p in all_pad_pos("J2", "S1") if p[0] > jx], key=lambda p: p[1])
+route_pts(j2_s1_left, "U24_SHLD", 0.40, pcbnew.B_Cu)
+route_pts(j2_s1_right, "U24_SHLD", 0.40, pcbnew.B_Cu)
+route_pts([j2_s1_left[0], j2_s1_right[0]], "U24_SHLD", 0.40, pcbnew.B_Cu)
+place_tp("U24_SHLD", 42.4, 42.6)
+route_pts([j2_s1_right[1], (42.4, j2_s1_right[1][1]), pad_pos(manifest["tp_map"]["U24_SHLD"], 1)], "U24_SHLD", 0.30, pcbnew.F_Cu)
 
 # 6. BOTTOM SILKSCREEN
 silk_poly_text(FONT_BOLD, "RACKPOWER", 0, 2.5, 3.2, layer=pcbnew.B_SilkS, mirror_x=True, center_x=25.0)
@@ -442,7 +466,7 @@ b_lines = [
     ("Z1: 1206(2K) 0805(4.4K) 0603(9.4K) 0402(20K)", 13.0),
     ("Z2: REWORK  |  Z6: THERMAL 1K  |  Z7: 5V LED", 15.4),
     ("Z3: SOT/SOIC(J3) | Z4: TSSOP(J4) | Z5: QFN", 17.8),
-    ("Z8: USB-C 16P (GCT) | Z9: USB-C 24P (AMPH)", 28.0),
+    ("Z8: USB-C 16P (HRO) | Z9: USB-C 24P (JAE)", 28.0),
 ]
 for line, yy in b_lines:
     silk_text(line, 25.0, yy, size=1.0, thick=0.15,

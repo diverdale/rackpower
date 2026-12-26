@@ -30,20 +30,27 @@ OSH Park PCB intended for soldering and rework practice.
 | Finish | ENIG |
 | Fabricator | OSH Park |
 | Purpose | SMD soldering and rework qualification |
+| J1 | HRO `TYPE-C-31-M-12` |
+| J2 | JAE `DX07S024WJ3R400` with explicit F.Cu keepout rule area |
+| J4 | hanxia `HX PZ2.54-2x8P ZZ` |
 
 Project files: [`hardware/training/RP-TRAIN-001/`](../../hardware/training/RP-TRAIN-001/)
 
-Design is complete. ERC: 0 errors, 0 warnings. DRC: 0 violations, 0 unconnected
-pads. Netlist parity: 105 components, 106 nets. Details are in the project
-README and [`docs/RP-TRAIN-001_Assembly_and_Qualification.md`](../../hardware/training/RP-TRAIN-001/docs/RP-TRAIN-001_Assembly_and_Qualification.md).
+Recorded verification: ERC 0 errors / 0 warnings; DRC 0 violations / 0
+unconnected pads; netlist parity 105/105 components and 106/106 nets.
 
 ## Current state
 
-- Design complete, pending Dale Wright's review and pre-fab sign-off
+- Review Round 1 addressed on PR #2
+- Ready for Round 2 independent re-review
+- Fabrication approval pending
 - No fab or component orders placed
 - Assembly and rework qualification not started
 
-Outstanding pre-fab items are listed in the project README.
+Round 1 changes include the J2 keepout resolution, J1 and 2x8 header sourcing,
+QFN EP paste/via fix, bundled Rajdhani OFL 1.1 fonts, portable Makefile
+pipeline, USB-C fixture matrix, and upgraded qualification guide. Details:
+[`REVIEW_RESPONSE_R1.md`](../../hardware/training/RP-TRAIN-001/REVIEW_RESPONSE_R1.md)
 
 ## Exit criteria
 
@@ -54,3 +61,4 @@ TBD. Record completion in [`STATUS.md`](../../STATUS.md) when the sprint closes.
 - [`ROADMAP.md`](../../ROADMAP.md)
 - [`STATUS.md`](../../STATUS.md)
 - [`hardware/training/RP-TRAIN-001/`](../../hardware/training/RP-TRAIN-001/)
+- [`REVIEW_RESPONSE_R1.md`](../../hardware/training/RP-TRAIN-001/REVIEW_RESPONSE_R1.md)

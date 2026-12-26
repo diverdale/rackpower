@@ -2,7 +2,9 @@
 """Generate complete, ERC-clean, self-contained KiCad 9 schematic for RackPower RP-TRAIN-001 Rev A."""
 import json, os, uuid
 
-OUT_DIR = "/workspace/rackpower-rp-train-001/kicad"
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = str(ROOT / "kicad")
 SCH_PATH = os.path.join(OUT_DIR, "RP-TRAIN-001.kicad_sch")
 SYM_PATH = os.path.join(OUT_DIR, "RP.kicad_sym")
 TBL_PATH = os.path.join(OUT_DIR, "sym-lib-table")
@@ -207,7 +209,7 @@ j1_nets = {
     "A12": "U16_GND_R", "B1": "U16_GND_R",
     "S1": "U16_SHLD",
 }
-add_inst("USBC_16P", "J1", "USB4105-GF-A", "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal", 16, 98, j1_nets, mpn="USB4105-GF-A", lcsc="C3020560")
+add_inst("USBC_16P", "J1", "TYPE-C-31-M-12", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", 16, 98, j1_nets, mpn="TYPE-C-31-M-12", lcsc="C3020560")
 j1_tp_list = ["U16_GND_L","U16_VBUS_L","U16_SBU2","U16_CC1","U16_DN2","U16_DP1","U16_DN1","U16_DP2","U16_SBU1","U16_CC2","U16_VBUS_R","U16_GND_R","U16_SHLD"]
 for idx, n in enumerate(j1_tp_list):
     col = 0 if idx < 7 else 1
@@ -217,7 +219,7 @@ for idx, n in enumerate(j1_tp_list):
 j2_nets = {f"A{i}": f"U24_A{i}" for i in range(1, 13)}
 j2_nets.update({f"B{i}": f"U24_B{i}" for i in range(1, 13)})
 j2_nets["S1"] = "U24_SHLD"
-add_inst("USBC_24P", "J2", "12401610E4#2A", "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A_CircularHoles", 62, 98, j2_nets, mpn="12401610E4#2A", lcsc="C5119948")
+add_inst("USBC_24P", "J2", "DX07S024WJ3R400", "Connector_USB:USB_C_Receptacle_JAE_DX07S024WJ3R400", 62, 98, j2_nets, mpn="DX07S024WJ3R400", lcsc="C5119948")
 for i in range(1, 13):
     add_tp(f"U24_A{i}", 80, 86 + (i - 1) * 2)
     add_tp(f"U24_B{i}", 90, 86 + (i - 1) * 2)

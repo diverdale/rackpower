@@ -745,8 +745,8 @@
     },
     "J1": {
       "sym": "USBC_16P",
-      "value": "USB4105-GF-A",
-      "footprint": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+      "value": "TYPE-C-31-M-12",
+      "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
       "pin_nets": {
         "A1": "U16_GND_L",
         "B12": "U16_GND_L",
@@ -766,7 +766,7 @@
         "B1": "U16_GND_R",
         "S1": "U16_SHLD"
       },
-      "mpn": "USB4105-GF-A",
+      "mpn": "TYPE-C-31-M-12",
       "lcsc": "C3020560",
       "datasheet": ""
     },
@@ -915,8 +915,8 @@
     },
     "J2": {
       "sym": "USBC_24P",
-      "value": "12401610E4#2A",
-      "footprint": "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A_CircularHoles",
+      "value": "DX07S024WJ3R400",
+      "footprint": "Connector_USB:USB_C_Receptacle_JAE_DX07S024WJ3R400",
       "pin_nets": {
         "A1": "U24_A1",
         "A2": "U24_A2",
@@ -944,7 +944,7 @@
         "B12": "U24_B12",
         "S1": "U24_SHLD"
       },
-      "mpn": "12401610E4#2A",
+      "mpn": "DX07S024WJ3R400",
       "lcsc": "C5119948",
       "datasheet": ""
     },
