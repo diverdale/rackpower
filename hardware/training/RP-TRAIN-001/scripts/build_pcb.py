@@ -76,10 +76,18 @@ fps = {}
 def place(ref, x, y, rot=0.0, show_ref=False, ref_pos=None, ref_size=1.0, ref_rot=0.0, hide_val=True, strip_silk=False, tight_tp=False):
     info = manifest["components"][ref]
     lib, mod = info["footprint"].split(":")
-    fp = pcbnew.FootprintLoad(os.path.join(FP_DIR, lib + ".pretty"), mod)
-    assert fp is not None, f"Failed to load {info['footprint']}"
+    lib_path = str(OUT_DIR / "RP.pretty") if lib == "RP" else os.path.join(FP_DIR, lib + ".pretty")
+    fp = pcbnew.FootprintLoad(lib_path, mod)
+    assert fp is not None, f"Failed to load {info['footprint']} from {lib_path}"
+    fp.SetFPID(pcbnew.LIB_ID(lib, mod))
     fp.SetReference(ref)
     fp.SetValue(info["value"])
+    fp.SetExcludedFromBOM(not info.get("in_bom", True))
+    for fname, fkey in [("MPN", "mpn"), ("LCSC", "lcsc")]:
+        fval = info.get(fkey, "")
+        if fval:
+            fp.SetField(fname, fval)
+            fp.GetFieldByName(fname).SetVisible(False)
     fp.SetPosition(pt(x, y))
     if rot:
         fp.SetOrientationDegrees(rot)
@@ -117,7 +125,7 @@ def place(ref, x, y, rot=0.0, show_ref=False, ref_pos=None, ref_size=1.0, ref_ro
     return fp
 
 def place_tp(net, x, y):
-    return place(manifest["tp_map"][net], x, y, tight_tp=True)
+    return place(manifest["tp_map"][net], x, y)
 
 def pad_pos(ref, pnum):
     fp = fps[ref]
@@ -302,9 +310,7 @@ for i in range(5, 9):
 silk_text("Z4", 22.6, 25.0, size=1.0)
 silk_text("TSSOP", 22.6, 26.6, size=1.0)
 place("U3", 31.4, 25.9, rot=90)
-place("J4", 23.4, 34.4, rot=90, strip_silk=True)
-for gi in list(fps["J4"].GraphicalItems()):
-    if gi.GetLayer() == pcbnew.F_CrtYd: fps["J4"].Remove(gi)
+place("J4", 23.4, 34.4, rot=90)
 for k in range(8):
     net = f"U3_P{k+1}"
     up = pad_pos("U3", k + 1); jp = pad_pos("J4", 2 * k + 2)
@@ -328,12 +334,7 @@ for k in range(8):
 silk_text("Z5 QFN", 43.2, 34.6, size=1.0)
 qx, qy = 44.4, 26.6
 fp_u4 = place("U4", qx, qy)
-# Reposition the 4 F.Paste windowpanes to (+-0.485, +-0.485) with 0.630x0.630mm (54.9% coverage, 0.113mm clear of center 0.254mm via drill)
-pane_offsets = [(-0.485, -0.485), (-0.485, 0.485), (0.485, -0.485), (0.485, 0.485)]
-paste_pads = [p for p in fp_u4.Pads() if p.GetNumber() == "" and p.IsOnLayer(pcbnew.F_Paste)]
-for pp, (ox, oy) in zip(paste_pads, pane_offsets):
-    pp.SetPosition(pt(qx + ox, qy + oy))
-    pp.SetSize(pcbnew.VECTOR2I(mm(0.630), mm(0.630)))
+# U4 uses project-local RP:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm_Windowpane55 (54.9% paste cov)
 
 for idx, pnum in enumerate([1, 2, 3, 4]):
     net = f"QFN_P{pnum}"
@@ -379,10 +380,7 @@ silk_line(1.2, 35.8, 48.8, 35.8, 0.15)
 
 # 5. ROW 3: Z8 USB-C 16P (HRO TYPE-C-31-M-12) & Z9 USB-C 24P (JAE DX07S024WJ1R350 Vertical)
 silk_text("Z8 USB-C 16P", 1.5, 36.8, size=1.0)
-place("J1", 14.5, 46.2)
-for gi in list(fps["J1"].GraphicalItems()):
-    if gi.GetLayer() == pcbnew.F_SilkS and max(pcbnew.ToMM(gi.GetStart().y), pcbnew.ToMM(gi.GetEnd().y)) > 48.0:
-        fps["J1"].Remove(gi)
+place("J1", 14.5, 44.71)
 j1_ordered = [
     ("A1","U16_GND_L"), ("A4","U16_VBUS_L"), ("B8","U16_SBU2"), ("A5","U16_CC1"),
     ("B7","U16_DN2"),   ("A6","U16_DP1"),    ("A7","U16_DN1"),  ("B6","U16_DP2"),
@@ -394,14 +392,14 @@ for idx, (pnum, net) in enumerate(j1_ordered):
     place_tp(net, tx, ty)
     pp = pad_pos("J1", pnum)
     step = min(idx, 11 - idx)
-    y_k = 41.15 - step * 0.34
+    y_k = 42.55 - step * 0.34
     route_pts([pp, (pp[0], y_k), (tx, y_k), (tx, ty)], net, 0.16, pcbnew.F_Cu)
 
 j1_s1_pads = sorted(all_pad_pos("J1", "S1"))
 route_pts([j1_s1_pads[0], j1_s1_pads[1]], "U16_SHLD", 0.40, pcbnew.B_Cu)
 route_pts([j1_s1_pads[2], j1_s1_pads[3]], "U16_SHLD", 0.40, pcbnew.B_Cu)
 route_pts([j1_s1_pads[1], j1_s1_pads[3]], "U16_SHLD", 0.40, pcbnew.B_Cu)
-place_tp("U16_SHLD", 8.2, 43.2)
+place_tp("U16_SHLD", 8.2, 44.4)
 route_pts([j1_s1_pads[0], pad_pos(manifest["tp_map"]["U16_SHLD"], 1)], "U16_SHLD", 0.30, pcbnew.F_Cu)
 
 # Z9: JAE DX07S024WJ3R400 (Vertical 24-Pin Full-SMD USB-C Receptacle) — ZERO vias/tracks under connector!

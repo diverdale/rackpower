@@ -1,24 +1,29 @@
 #!/usr/bin/env python3
-"""Verify 100% Schematic-to-PCB netlist parity and mechanical/keepout compliance."""
-import re, sys
+"""Verify 100% Schematic-to-PCB netlist parity (XML parser, no regex) and mechanical compliance."""
+import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 import pcbnew
 
 ROOT = Path(__file__).resolve().parent.parent
-NET_PATH = ROOT / "kicad" / "RP-TRAIN-001.net"
+XML_PATH = ROOT / "kicad" / "RP-TRAIN-001.xml"
 PCB_PATH = ROOT / "kicad" / "RP-TRAIN-001.kicad_pcb"
 
-net_txt = NET_PATH.read_text()
+tree = ET.parse(XML_PATH)
+xroot = tree.getroot()
+
+sch_refs = {c.attrib["ref"] for c in xroot.findall("./components/comp")}
 sch_nets = {}
-for m in re.finditer(r'\(net \(code "[^"]+"\) \(name "([^"]+)"\)(.*?)(?=\n    \(net |\n  \)\n\))', net_txt, re.S):
-    nname = m.group(1).lstrip("/")
+for net in xroot.findall("./nets/net"):
+    nname = net.attrib["name"].lstrip("/")
     if nname.startswith("unconnected-"):
         continue
-    nodes = set(re.findall(r'\(node \(ref "([^"]+)"\) \(pin "([^"]+)"\)', m.group(2)))
+    nodes = {(n.attrib["ref"], n.attrib["pin"]) for n in net.findall("./node")}
     if nodes:
         sch_nets[nname] = nodes
 
 board = pcbnew.LoadBoard(str(PCB_PATH))
+pcb_refs = {fp.GetReference() for fp in board.GetFootprints()}
 pcb_nets = {}
 for fp in board.GetFootprints():
     ref = fp.GetReference()
@@ -28,9 +33,6 @@ for fp in board.GetFootprints():
         if nname and pnum:
             pcb_nets.setdefault(nname, set()).add((ref, pnum))
 
-sch_refs = set(re.findall(r'\(comp \(ref "([^"]+)"\)', net_txt))
-pcb_refs = set(fp.GetReference() for fp in board.GetFootprints())
-
 ref_diff = sch_refs ^ pcb_refs
 net_diff = set(sch_nets.keys()) ^ set(pcb_nets.keys())
 node_mismatches = []
@@ -38,35 +40,29 @@ for n in sorted(set(sch_nets.keys()) & set(pcb_nets.keys())):
     if sch_nets[n] != pcb_nets[n]:
         node_mismatches.append((n, sch_nets[n] - pcb_nets[n], pcb_nets[n] - sch_nets[n]))
 
-print(f"NETLIST PARITY: sch_refs={len(sch_refs)} pcb_refs={len(pcb_refs)} ref_diff={len(ref_diff)}")
-print(f"NETLIST PARITY: sch_nets={len(sch_nets)} pcb_nets={len(pcb_nets)} net_diff={len(net_diff)} node_mismatches={len(node_mismatches)}")
+print(f"NETLIST PARITY (XML): sch_refs={len(sch_refs)} pcb_refs={len(pcb_refs)} ref_diff={len(ref_diff)}")
+print(f"NETLIST PARITY (XML): sch_nets={len(sch_nets)} pcb_nets={len(pcb_nets)} net_diff={len(net_diff)} node_mismatches={len(node_mismatches)}")
 if ref_diff: print("  REF DIFF:", ref_diff)
 if net_diff: print("  NET DIFF:", net_diff)
 if node_mismatches: print("  NODE MISMATCHES:", node_mismatches[:5])
 
-# Mechanical / keepout / QFN paste-via checks
+# Mechanical / keepout / QFN paste-via / silkscreen checks
 rule_areas = [z for z in board.Zones() if z.GetIsRuleArea()]
-print(f"KEEPOUT RULE AREAS: {len(rule_areas)} (J2 body F.Cu keepout enforced by KiCad DRC)")
-
-# Verify zero tracks or vias inside J2 keepout rule area on F.Cu
 j2 = next(fp for fp in board.GetFootprints() if fp.GetReference() == "J2")
 jx, jy = pcbnew.ToMM(j2.GetPosition().x), pcbnew.ToMM(j2.GetPosition().y)
 ko_x1, ko_x2, ko_y1, ko_y2 = jx - 3.20, jx + 3.20, jy - 0.95, jy + 0.95
-vias_in_j2 = 0
-tracks_in_j2 = 0
+vias_in_j2 = 0; tracks_in_j2 = 0
 for t in board.GetTracks():
     if isinstance(t, pcbnew.PCB_VIA):
         vx, vy = pcbnew.ToMM(t.GetPosition().x), pcbnew.ToMM(t.GetPosition().y)
-        if ko_x1 <= vx <= ko_x2 and ko_y1 <= vy <= ko_y2:
-            vias_in_j2 += 1
+        if ko_x1 <= vx <= ko_x2 and ko_y1 <= vy <= ko_y2: vias_in_j2 += 1
     elif t.GetLayer() == pcbnew.F_Cu:
         sx, sy = pcbnew.ToMM(t.GetStart().x), pcbnew.ToMM(t.GetStart().y)
         ex, ey = pcbnew.ToMM(t.GetEnd().x), pcbnew.ToMM(t.GetEnd().y)
         if max(sx, ex) >= ko_x1 and min(sx, ex) <= ko_x2 and max(sy, ey) >= ko_y1 and min(sy, ey) <= ko_y2:
             tracks_in_j2 += 1
-print(f"J2 F.Cu KEEPOUT CHECK: vias_in_keepout={vias_in_j2} f_tracks_in_keepout={tracks_in_j2}")
+print(f"J2 F.Cu KEEPOUT CHECK: rule_areas={len(rule_areas)} vias_in_keepout={vias_in_j2} f_tracks_in_keepout={tracks_in_j2}")
 
-# Verify QFN-16 EP paste coverage and zero paste overlap with thermal via drill
 u4 = next(fp for fp in board.GetFootprints() if fp.GetReference() == "U4")
 ux, uy = pcbnew.ToMM(u4.GetPosition().x), pcbnew.ToMM(u4.GetPosition().y)
 ep_pad = next(p for p in u4.Pads() if p.GetNumber() == "17")
@@ -87,7 +83,6 @@ for v in qfn_vias:
             paste_via_overlap += 1
 print(f"QFN-16 EP PASTE CHECK: panes={len(paste_pads)} coverage={cov_pct:.1f}% thermal_vias={len(qfn_vias)} paste_via_overlap={paste_via_overlap}")
 
-# Verify silkscreen minimum text height and stroke
 min_h = 99.0; min_th = 99.0
 for item in board.GetDrawings():
     if isinstance(item, pcbnew.PCB_TEXT) and item.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):

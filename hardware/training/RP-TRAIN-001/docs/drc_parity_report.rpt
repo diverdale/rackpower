@@ -1,0 +1,34 @@
+** Drc report for RP-TRAIN-001.kicad_pcb **
+** Created on 2026-12-26T13:06:22-0500 **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 8 Footprint errors **
+[net_conflict]: Pad missing net given by schematic (unconnected-(R9-Pad1)).
+    Local override; warning
+    @(27.3375 mm, 11.2000 mm): Pad 1 [<no net>] of R9 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(R9-Pad2)).
+    Local override; warning
+    @(30.2625 mm, 11.2000 mm): Pad 2 [<no net>] of R9 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(R10-Pad1)).
+    Local override; warning
+    @(27.8875 mm, 14.2000 mm): Pad 1 [<no net>] of R10 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(R10-Pad2)).
+    Local override; warning
+    @(29.7125 mm, 14.2000 mm): Pad 2 [<no net>] of R10 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(R11-Pad1)).
+    Local override; warning
+    @(27.9750 mm, 17.0000 mm): Pad 1 [<no net>] of R11 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(R11-Pad2)).
+    Local override; warning
+    @(29.6250 mm, 17.0000 mm): Pad 2 [<no net>] of R11 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(R12-Pad1)).
+    Local override; warning
+    @(28.2900 mm, 19.6000 mm): Pad 1 [<no net>] of R12 on F.Cu
+[net_conflict]: Pad missing net given by schematic (unconnected-(R12-Pad2)).
+    Local override; warning
+    @(29.3100 mm, 19.6000 mm): Pad 2 [<no net>] of R12 on F.Cu
+
+** End of Report **

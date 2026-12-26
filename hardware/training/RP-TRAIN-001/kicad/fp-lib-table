@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "RP")(type "KiCad")(uri "${KIPRJMOD}/RP.pretty")(options "")(descr "RackPower RP-TRAIN-001 project-local footprints"))
+)

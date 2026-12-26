@@ -3,13 +3,14 @@
     "TP1": {
       "sym": "TP",
       "value": "R12_A",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "R12_A"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "R1": {
       "sym": "R",
@@ -21,7 +22,8 @@
       },
       "mpn": "RC1206FR-071KL",
       "lcsc": "C131398",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "R2": {
       "sym": "R",
@@ -33,29 +35,32 @@
       },
       "mpn": "RC1206FR-071KL",
       "lcsc": "C131398",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "TP2": {
       "sym": "TP",
       "value": "R12_B",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "R12_B"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP3": {
       "sym": "TP",
       "value": "R34_A",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "R34_A"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "R3": {
       "sym": "R",
@@ -67,7 +72,8 @@
       },
       "mpn": "0805W8F2201T5E",
       "lcsc": "C17520",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "R4": {
       "sym": "R",
@@ -79,29 +85,32 @@
       },
       "mpn": "0805W8F2201T5E",
       "lcsc": "C17520",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "TP4": {
       "sym": "TP",
       "value": "R34_B",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "R34_B"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP5": {
       "sym": "TP",
       "value": "R56_A",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "R56_A"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "R5": {
       "sym": "R",
@@ -113,7 +122,8 @@
       },
       "mpn": "0603WAF4701T5E",
       "lcsc": "C23162",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "R6": {
       "sym": "R",
@@ -125,29 +135,32 @@
       },
       "mpn": "0603WAF4701T5E",
       "lcsc": "C23162",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "TP6": {
       "sym": "TP",
       "value": "R56_B",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "R56_B"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP7": {
       "sym": "TP",
       "value": "R78_A",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "R78_A"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "R7": {
       "sym": "R",
@@ -159,7 +172,8 @@
       },
       "mpn": "RC0402FR-0710KL",
       "lcsc": "C60490",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "R8": {
       "sym": "R",
@@ -171,18 +185,20 @@
       },
       "mpn": "RC0402FR-0710KL",
       "lcsc": "C60490",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "TP8": {
       "sym": "TP",
       "value": "R78_B",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "R78_B"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "R9": {
       "sym": "R",
@@ -191,7 +207,8 @@
       "pin_nets": {},
       "mpn": "RC1206FR-071KL",
       "lcsc": "C131398",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "R10": {
       "sym": "R",
@@ -200,7 +217,8 @@
       "pin_nets": {},
       "mpn": "0805W8F2201T5E",
       "lcsc": "C17520",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "R11": {
       "sym": "R",
@@ -209,7 +227,8 @@
       "pin_nets": {},
       "mpn": "0603WAF4701T5E",
       "lcsc": "C23162",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "R12": {
       "sym": "R",
@@ -218,18 +237,20 @@
       "pin_nets": {},
       "mpn": "RC0402FR-0710KL",
       "lcsc": "C60490",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "TP9": {
       "sym": "TP",
       "value": "THM_PLANE",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "THM_PLANE"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "R13": {
       "sym": "R",
@@ -241,18 +262,20 @@
       },
       "mpn": "RC1206FR-071KL",
       "lcsc": "C131398",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "TP10": {
       "sym": "TP",
       "value": "THM_R13",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "THM_R13"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "R14": {
       "sym": "R",
@@ -264,18 +287,20 @@
       },
       "mpn": "RC1206FR-071KL",
       "lcsc": "C131398",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "TP11": {
       "sym": "TP",
       "value": "THM_R14",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "THM_R14"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "J5": {
       "sym": "HDR_1x2",
@@ -287,7 +312,8 @@
       },
       "mpn": "B-2100S08P-A110",
       "lcsc": "C124381",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "R15": {
       "sym": "R",
@@ -299,7 +325,8 @@
       },
       "mpn": "0805W8F3300T5E",
       "lcsc": "C17630",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "D1": {
       "sym": "LED",
@@ -311,7 +338,8 @@
       },
       "mpn": "LTST-C170KGKT",
       "lcsc": "C98221",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "Q1": {
       "sym": "Q_NPN",
@@ -324,40 +352,44 @@
       },
       "mpn": "MMBT3904LT1G",
       "lcsc": "C81464",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "TP12": {
       "sym": "TP",
       "value": "Q1_B",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "Q1_B"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP13": {
       "sym": "TP",
       "value": "Q1_E",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "Q1_E"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP14": {
       "sym": "TP",
       "value": "Q1_C",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "Q1_C"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "U1": {
       "sym": "SOT23_6",
@@ -373,73 +405,80 @@
       },
       "mpn": "SN74LVC2G04DBVR",
       "lcsc": "C10428",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "TP15": {
       "sym": "TP",
       "value": "U1_P1",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U1_P1"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP16": {
       "sym": "TP",
       "value": "U1_P2",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U1_P2"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP17": {
       "sym": "TP",
       "value": "U1_P3",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U1_P3"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP18": {
       "sym": "TP",
       "value": "U1_P4",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U1_P4"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP19": {
       "sym": "TP",
       "value": "U1_P5",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U1_P5"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP20": {
       "sym": "TP",
       "value": "U1_P6",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U1_P6"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "U2": {
       "sym": "SOIC8",
@@ -457,7 +496,8 @@
       },
       "mpn": "LM358DR",
       "lcsc": "C5423",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "J3": {
       "sym": "HDR_1x8",
@@ -475,7 +515,8 @@
       },
       "mpn": "B-2100S08P-A110",
       "lcsc": "C124381",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "U3": {
       "sym": "TSSOP16",
@@ -501,12 +542,13 @@
       },
       "mpn": "SN74HC595PWR",
       "lcsc": "C273642",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "J4": {
       "sym": "HDR_2x8",
       "value": "TSSOP16_HDR",
-      "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical",
+      "footprint": "RP:PinHeader_2x08_P2.54mm_Vertical_Compact",
       "pin_nets": {
         "2": "U3_P1",
         "1": "U3_P16",
@@ -525,14 +567,15 @@
         "16": "U3_P8",
         "15": "U3_P9"
       },
-      "mpn": "PZ-2.54-2*05-8.5-ZZ",
-      "lcsc": "C53207330",
-      "datasheet": ""
+      "mpn": "HX PZ2.54-2x8P ZZ",
+      "lcsc": "C32713281",
+      "datasheet": "",
+      "in_bom": true
     },
     "U4": {
       "sym": "QFN16_EP",
       "value": "HG74HC595LQ",
-      "footprint": "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm",
+      "footprint": "RP:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm_Windowpane55",
       "pin_nets": {
         "1": "QFN_P1",
         "2": "QFN_P2",
@@ -554,199 +597,217 @@
       },
       "mpn": "HG74HC595LQ/TR",
       "lcsc": "C53200146",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": true
     },
     "TP21": {
       "sym": "TP",
       "value": "QFN_P1",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P1"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP22": {
       "sym": "TP",
       "value": "QFN_P2",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P2"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP23": {
       "sym": "TP",
       "value": "QFN_P3",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P3"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP24": {
       "sym": "TP",
       "value": "QFN_P4",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P4"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP25": {
       "sym": "TP",
       "value": "QFN_P5",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P5"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP26": {
       "sym": "TP",
       "value": "QFN_P6",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P6"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP27": {
       "sym": "TP",
       "value": "QFN_P7",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P7"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP28": {
       "sym": "TP",
       "value": "QFN_P8",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P8"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP29": {
       "sym": "TP",
       "value": "QFN_P9",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P9"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP30": {
       "sym": "TP",
       "value": "QFN_P10",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P10"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP31": {
       "sym": "TP",
       "value": "QFN_P11",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P11"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP32": {
       "sym": "TP",
       "value": "QFN_P12",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P12"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP33": {
       "sym": "TP",
       "value": "QFN_P13",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P13"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP34": {
       "sym": "TP",
       "value": "QFN_P14",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P14"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP35": {
       "sym": "TP",
       "value": "QFN_P15",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P15"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP36": {
       "sym": "TP",
       "value": "QFN_P16",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_P16"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP37": {
       "sym": "TP",
       "value": "QFN_EP",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "QFN_EP"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "J1": {
       "sym": "USBC_16P",
       "value": "TYPE-C-31-M-12",
-      "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+      "footprint": "RP:USB_C_Receptacle_HRO_TYPE-C-31-M-12_2020",
       "pin_nets": {
         "A1": "U16_GND_L",
         "B12": "U16_GND_L",
@@ -767,151 +828,165 @@
         "S1": "U16_SHLD"
       },
       "mpn": "TYPE-C-31-M-12",
-      "lcsc": "C3020560",
-      "datasheet": ""
+      "lcsc": "C165948",
+      "datasheet": "",
+      "in_bom": true
     },
     "TP38": {
       "sym": "TP",
       "value": "U16_GND_L",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_GND_L"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP39": {
       "sym": "TP",
       "value": "U16_VBUS_L",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_VBUS_L"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP40": {
       "sym": "TP",
       "value": "U16_SBU2",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_SBU2"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP41": {
       "sym": "TP",
       "value": "U16_CC1",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_CC1"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP42": {
       "sym": "TP",
       "value": "U16_DN2",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_DN2"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP43": {
       "sym": "TP",
       "value": "U16_DP1",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_DP1"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP44": {
       "sym": "TP",
       "value": "U16_DN1",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_DN1"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP45": {
       "sym": "TP",
       "value": "U16_DP2",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_DP2"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP46": {
       "sym": "TP",
       "value": "U16_SBU1",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_SBU1"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP47": {
       "sym": "TP",
       "value": "U16_CC2",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_CC2"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP48": {
       "sym": "TP",
       "value": "U16_VBUS_R",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_VBUS_R"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP49": {
       "sym": "TP",
       "value": "U16_GND_R",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_GND_R"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP50": {
       "sym": "TP",
       "value": "U16_SHLD",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U16_SHLD"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "J2": {
       "sym": "USBC_24P",
@@ -945,283 +1020,309 @@
         "S1": "U24_SHLD"
       },
       "mpn": "DX07S024WJ3R400",
-      "lcsc": "C5119948",
-      "datasheet": ""
+      "lcsc": "C5159529",
+      "datasheet": "",
+      "in_bom": true
     },
     "TP51": {
       "sym": "TP",
       "value": "U24_A1",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_A1"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP52": {
       "sym": "TP",
       "value": "U24_B1",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_B1"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP53": {
       "sym": "TP",
       "value": "U24_A2",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_A2"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP54": {
       "sym": "TP",
       "value": "U24_B2",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_B2"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP55": {
       "sym": "TP",
       "value": "U24_A3",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_A3"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP56": {
       "sym": "TP",
       "value": "U24_B3",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_B3"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP57": {
       "sym": "TP",
       "value": "U24_A4",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_A4"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP58": {
       "sym": "TP",
       "value": "U24_B4",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_B4"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP59": {
       "sym": "TP",
       "value": "U24_A5",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_A5"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP60": {
       "sym": "TP",
       "value": "U24_B5",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_B5"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP61": {
       "sym": "TP",
       "value": "U24_A6",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_A6"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP62": {
       "sym": "TP",
       "value": "U24_B6",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_B6"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP63": {
       "sym": "TP",
       "value": "U24_A7",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_A7"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP64": {
       "sym": "TP",
       "value": "U24_B7",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_B7"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP65": {
       "sym": "TP",
       "value": "U24_A8",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_A8"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP66": {
       "sym": "TP",
       "value": "U24_B8",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_B8"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP67": {
       "sym": "TP",
       "value": "U24_A9",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_A9"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP68": {
       "sym": "TP",
       "value": "U24_B9",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_B9"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP69": {
       "sym": "TP",
       "value": "U24_A10",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_A10"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP70": {
       "sym": "TP",
       "value": "U24_B10",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_B10"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP71": {
       "sym": "TP",
       "value": "U24_A11",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_A11"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP72": {
       "sym": "TP",
       "value": "U24_B11",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_B11"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP73": {
       "sym": "TP",
       "value": "U24_A12",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_A12"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP74": {
       "sym": "TP",
       "value": "U24_B12",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_B12"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "TP75": {
       "sym": "TP",
       "value": "U24_SHLD",
-      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "footprint": "RP:TestPoint_Pad_D1.0mm_Tight",
       "pin_nets": {
         "1": "U24_SHLD"
       },
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "H1": {
       "sym": "MH",
@@ -1230,7 +1331,8 @@
       "pin_nets": {},
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "H2": {
       "sym": "MH",
@@ -1239,7 +1341,8 @@
       "pin_nets": {},
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "H3": {
       "sym": "MH",
@@ -1248,7 +1351,8 @@
       "pin_nets": {},
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     },
     "H4": {
       "sym": "MH",
@@ -1257,7 +1361,8 @@
       "pin_nets": {},
       "mpn": "",
       "lcsc": "",
-      "datasheet": ""
+      "datasheet": "",
+      "in_bom": false
     }
   },
   "tp_map": {

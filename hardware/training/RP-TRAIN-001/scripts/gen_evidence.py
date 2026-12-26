@@ -79,6 +79,46 @@ d2.ellipse([c[0]-r_pad, c[1]-r_pad, c[0]+r_pad, c[1]+r_pad], fill=(180, 120, 255
 d2.ellipse([c[0]-r_dr, c[1]-r_dr, c[0]+r_dr, c[1]+r_dr], fill=(20, 20, 20, 255), outline=(255,90,90,255), width=2)
 d2.rectangle([0, 0, W, 52], fill=(15, 12, 24, 240))
 d2.text((14, 8), "P2-003 QFN-16 (U4) Exposed Pad: 4x Windowpane F.Paste (0.63x0.63 mm = 54.9% cov)", fill=(255,255,255,255))
-d2.text((14, 28), "Single Center Tented Via (0.254 mm drill) — 0.113 mm clear of all paste apertures (zero wicking)", fill=(120,230,255,255))
+d2.text((14, 28), "Single Center Tented Via (0.254 mm drill) — 0.113 mm clear of paste apertures (reduces wicking risk)", fill=(120,230,255,255))
 img2.save(str(ROOT / "renders" / "P2-003_qfn_paste_via.png"))
 print("Generated P0-001_after_jae_keepout.png and P2-003_qfn_paste_via.png")
+
+# 3. P0-002: HRO TYPE-C-31-M-12 Footprint Comparison (Old KiCad Stock vs New Dec 2020 Drawing Local Footprint)
+x0, y0, x1, y1 = -5.6, -2.5, 5.6, 5.8
+sc = 95
+W, H = int((x1 - x0) * sc), int((y1 - y0) * sc) + 70
+img3 = Image.new("RGB", (W, H), (24, 18, 36))
+d3 = ImageDraw.Draw(img3, "RGBA")
+def px3(x, y): return (int((x - x0) * sc), int((y - y0) * sc) + 70)
+
+# Draw PCB Edge at y=+5.29
+d3.line([px3(x0, 5.29), px3(x1, 5.29)], fill=(255, 220, 60, 255), width=3)
+d3.text((px3(-5.4, 5.34)[0], px3(-5.4, 5.34)[1]), "PCB EDGE (y=+5.29 mm from NPTH datum -> board y=50.00 mm)", fill=(255, 220, 60, 255))
+
+# Old KiCad stock footprint (shifted to NPTH datum y=0, old NPTH was at y=-2.60 -> add +2.60 to old Y)
+old_fp = pcbnew.FootprintLoad("/usr/share/kicad/footprints/Connector_USB.pretty", "USB_C_Receptacle_HRO_TYPE-C-31-M-12")
+for p in old_fp.Pads():
+    ox, oy = pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y) + 2.60
+    sx, sy = pcbnew.ToMM(p.GetSize().x)/2, pcbnew.ToMM(p.GetSize().y)/2
+    d3.rectangle([px3(ox-sx, oy-sy), px3(ox+sx, oy+sy)], fill=(255, 70, 70, 55), outline=(255, 90, 90, 230), width=2)
+
+# New project-local RP:USB_C_Receptacle_HRO_TYPE-C-31-M-12_2020
+new_fp = pcbnew.FootprintLoad(str(ROOT / "kicad" / "RP.pretty"), "USB_C_Receptacle_HRO_TYPE-C-31-M-12_2020")
+for p in new_fp.Pads():
+    nx, ny = pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)
+    sx, sy = pcbnew.ToMM(p.GetSize().x)/2, pcbnew.ToMM(p.GetSize().y)/2
+    if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
+        d3.rectangle([px3(nx-sx, ny-sy), px3(nx+sx, ny+sy)], fill=(60, 230, 140, 130), outline=(100, 255, 170, 255), width=2)
+    elif p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+        d3.rounded_rectangle([px3(nx-sx, ny-sy), px3(nx+sx, ny+sy)], radius=14, fill=(60, 230, 140, 120), outline=(100, 255, 170, 255), width=2)
+        dr = p.GetDrillSize(); dx, dy = pcbnew.ToMM(dr.x)/2, pcbnew.ToMM(dr.y)/2
+        d3.rounded_rectangle([px3(nx-dx, ny-dy), px3(nx+dx, ny+dy)], radius=10, fill=(20, 20, 20, 255))
+    elif p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+        d3.ellipse([px3(nx-sx, ny-sy), px3(nx+sx, ny+sy)], fill=(120, 220, 255, 140), outline=(180, 245, 255, 255), width=2)
+
+d3.rectangle([0, 0, W, 68], fill=(15, 12, 24, 245))
+d3.text((14, 8), "P0-002 J1 Footprint Correction: HRO TYPE-C-31-M-12 (Aligned on NPTH Positioning Hole Datum)", fill=(255,255,255,255))
+d3.text((14, 28), "RED = Old KiCad Stock (1.45mm pad, 1.20mm front slot, 0.65mm NPTH, 6.50/4.90mm spans)", fill=(255,110,110,255))
+d3.text((14, 46), "GREEN = New RP Local Dec 2020 Drawing (1.14mm pad, 1.40mm slot, 0.60mm NPTH, 6.40/4.80mm, 8.65mm shell)", fill=(100,255,170,255))
+img3.save(str(ROOT / "renders" / "P0-002_j1_footprint_comparison.png"))
+print("Generated P0-002_j1_footprint_comparison.png")

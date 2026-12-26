@@ -90,15 +90,15 @@ reg("USBC_24P", "J", [
 elements = []
 manifest = {"components": {}, "tp_map": {}}
 
-def add_inst(sym, ref, val, fp, gx, gy, pin_nets, mpn="", lcsc="", ds=""):
+def add_inst(sym, ref, val, fp, gx, gy, pin_nets, mpn="", lcsc="", ds="", in_bom=True):
     x, y = g(gx), g(gy)
     manifest["components"][ref] = {
         "sym": sym, "value": val, "footprint": fp,
-        "pin_nets": pin_nets, "mpn": mpn, "lcsc": lcsc, "datasheet": ds
+        "pin_nets": pin_nets, "mpn": mpn, "lcsc": lcsc, "datasheet": ds, "in_bom": in_bom
     }
     lines = [
         f'  (symbol (lib_id "RP:{sym}") (at {x:.4f} {y:.4f} 0) (unit 1)',
-        f'    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)',
+        f'    (exclude_from_sim no) (in_bom {"yes" if in_bom else "no"}) (on_board yes) (dnp no)',
         f'    (uuid "{uid("sym." + ref)}")',
         f'    (property "Reference" "{ref}" (at {x:.4f} {y-2.54:.4f} 0) (effects (font (size 1.27 1.27))))',
         f'    (property "Value" "{val}" (at {x:.4f} {y+2.54:.4f} 0) (effects (font (size 1.27 1.27))))',
@@ -132,7 +132,7 @@ tp_counter = [0]
 def add_tp(net, gx, gy, tag=None):
     tp_counter[0] += 1
     ref = f"TP{tp_counter[0]}"
-    add_inst("TP", ref, net, "TestPoint:TestPoint_Pad_D1.0mm", gx, gy, {"1": net})
+    add_inst("TP", ref, net, "RP:TestPoint_Pad_D1.0mm_Tight", gx, gy, {"1": net}, in_bom=False)
     manifest["tp_map"][tag or net] = ref
     return ref
 
@@ -187,11 +187,11 @@ j4_nets = {}
 for k in range(8):
     j4_nets[str(2*k + 2)] = f"U3_P{k+1}"
     j4_nets[str(2*k + 1)] = f"U3_P{16-k}"
-add_inst("HDR_2x8", "J4", "TSSOP16_HDR", "Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical", 34, 68, j4_nets, mpn="PZ-2.54-2*05-8.5-ZZ", lcsc="C53207330")
+add_inst("HDR_2x8", "J4", "TSSOP16_HDR", "RP:PinHeader_2x08_P2.54mm_Vertical_Compact", 34, 68, j4_nets, mpn="HX PZ2.54-2x8P ZZ", lcsc="C32713281")
 
 qfn_nets = {str(i): f"QFN_P{i}" for i in range(1, 17)}
 qfn_nets["17"] = "QFN_EP"
-add_inst("QFN16_EP", "U4", "HG74HC595LQ", "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm", 58, 68, qfn_nets, mpn="HG74HC595LQ/TR", lcsc="C53200146")
+add_inst("QFN16_EP", "U4", "HG74HC595LQ", "RP:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm_Windowpane55", 58, 68, qfn_nets, mpn="HG74HC595LQ/TR", lcsc="C53200146")
 for i in range(1, 17):
     col = 0 if i <= 8 else 1
     row = (i - 1) % 8
@@ -209,7 +209,7 @@ j1_nets = {
     "A12": "U16_GND_R", "B1": "U16_GND_R",
     "S1": "U16_SHLD",
 }
-add_inst("USBC_16P", "J1", "TYPE-C-31-M-12", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", 16, 98, j1_nets, mpn="TYPE-C-31-M-12", lcsc="C3020560")
+add_inst("USBC_16P", "J1", "TYPE-C-31-M-12", "RP:USB_C_Receptacle_HRO_TYPE-C-31-M-12_2020", 16, 98, j1_nets, mpn="TYPE-C-31-M-12", lcsc="C165948")
 j1_tp_list = ["U16_GND_L","U16_VBUS_L","U16_SBU2","U16_CC1","U16_DN2","U16_DP1","U16_DN1","U16_DP2","U16_SBU1","U16_CC2","U16_VBUS_R","U16_GND_R","U16_SHLD"]
 for idx, n in enumerate(j1_tp_list):
     col = 0 if idx < 7 else 1
@@ -219,14 +219,14 @@ for idx, n in enumerate(j1_tp_list):
 j2_nets = {f"A{i}": f"U24_A{i}" for i in range(1, 13)}
 j2_nets.update({f"B{i}": f"U24_B{i}" for i in range(1, 13)})
 j2_nets["S1"] = "U24_SHLD"
-add_inst("USBC_24P", "J2", "DX07S024WJ3R400", "Connector_USB:USB_C_Receptacle_JAE_DX07S024WJ3R400", 62, 98, j2_nets, mpn="DX07S024WJ3R400", lcsc="C5119948")
+add_inst("USBC_24P", "J2", "DX07S024WJ3R400", "Connector_USB:USB_C_Receptacle_JAE_DX07S024WJ3R400", 62, 98, j2_nets, mpn="DX07S024WJ3R400", lcsc="C5159529")
 for i in range(1, 13):
     add_tp(f"U24_A{i}", 80, 86 + (i - 1) * 2)
     add_tp(f"U24_B{i}", 90, 86 + (i - 1) * 2)
 add_tp("U24_SHLD", 80, 111)
 
 for i in range(1, 5):
-    add_inst("MH", f"H{i}", "M2.5_NPTH", "MountingHole:MountingHole_2.7mm_M2.5", 98 + (i-1)*4, 10, {})
+    add_inst("MH", f"H{i}", "M2.5_NPTH", "MountingHole:MountingHole_2.7mm_M2.5", 98 + (i-1)*4, 10, {}, in_bom=False)
 
 sch = f"""(kicad_sch
   (version 20250114)

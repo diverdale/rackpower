@@ -65,7 +65,7 @@ BOM = [
      "https://datasheet.lcsc.com/datasheet/pdf/9e56b777c022540fcce7c7f67825f55e.pdf?productCode=C165948",
      "https://www.lcsc.com/product-detail/C165948.html", 0.1888, 5, "LCSC live IN STOCK (168k) + PDF verified"),
     ("J2", 1, "USB-C 24-Pin Vertical Receptacle", "USB-C 24P Vert SMD", "0.50 mm", "JAE Electronics", "DX07S024WJ3R400", "C5159529",
-     "DK: 670-2910-1-ND / Mouser: 656-DX07S024WJ3R400 (URL verified; price unverified)",
+     "DK: 670-2950-1-ND / Mouser: 656-DX07S024WJ3R400 (URL verified; price unverified)",
      "https://datasheet.lcsc.com/datasheet/pdf/dafcee1cb8ad2f8fab8951b2d6010141.pdf?productCode=C5159529",
      "https://www.lcsc.com/product-detail/C5159529.html", 1.8544, 1, "LCSC live IN STOCK (3,990) + JAE specs verified"),
     ("J3,J5", 2, "Pin Header 1x8 (cut 1x2 for J5)", "THT 2.54mm 1x8", "2.54 mm", "Ckmtw", "B-2100S08P-A110", "C124381",
@@ -105,10 +105,10 @@ md_lines = [
     "",
     "## 2. Assembly Notes & QFN-16 Anti-Wicking Design (P2-003)",
     "- **Assembly Sequence:** Lowest-profile SMD first (0402 -> 0603 -> 0805 -> 1206 -> QFN-16 U4 -> SOT-23/SOIC/TSSOP -> USB-C J1, J2), then THT headers (J3, J4, J5) last.",
-    "- **QFN-16 (U4) Exposed Pad & Thermal Via (P2-003):** 1.70 x 1.70 mm EP uses **4 windowpane F.Paste apertures (0.63 x 0.63 mm = 54.9% coverage, within IPC-7525 50-80%)** framing a **single center 0.254 mm tented via** with 0.113 mm radial clearance from all paste apertures (zero paste over open drill holes, preventing solder wicking/voiding on 2-layer OSH Park).",
+    "- **QFN-16 (U4) Exposed Pad & Thermal Via (P2-003):** 1.70 x 1.70 mm EP uses **4 windowpane F.Paste apertures (0.63 x 0.63 mm = 54.9% coverage, within IPC-7525 50-80%)** framing a **single center 0.254 mm tented via** with 0.113 mm radial clearance from all paste apertures (reduces solder-wicking and voiding risk on an un-plugged 2-layer OSH Park board, though it does not guarantee complete elimination).",
     "- **J2 (JAE DX07S024WJ3R400) Vertical 24-Pin USB-C:** Both 12-pin rows (A1-A12 North, B12-B1 South) are exposed gull-wing SMT leads on F.Cu with 0.230 mm gaps for visual fillet inspection and clean rework.",
     "",
-    "## 3. Assembled-Board Qualification (UNPOWERED — Resistance & Diode Mode)",
+    "- **QFN-16 Post-Reflow Inspection Procedure (P2-007):** (1) Inspect all 16 perimeter fillets under 10-40x magnification for uniform wetting and absence of bridges; (2) check package standoff/coplanarity to rule out floating or tilt from excess EP paste; (3) inspect bottom-side center via exit for solder bleed-through or flux residue; (4) verify DMM ESD-clamp diode drop (0.45-0.75 V, Red=GND) on all 14 I/O pins and check TP_EP continuity.\n\n## 3. Assembled-Board Qualification (UNPOWERED — Resistance & Diode Mode)",
     "**Semiconductor Note (P2-003):** Populated ICs have internal ESD protection diodes (I/O to GND/VCC) and substrate junctions. Do NOT use low-ohm continuity buzzer across IC pins — use **Diode Mode** with known probe polarity.",
     "",
     "### 3.1 Passive & Thermal Zones (DMM Resistance Mode)",
@@ -131,8 +131,8 @@ md_lines = [
     "| Z5 U4 (HG74HC595LQ) | Red=GND(P8), Blk=all 14 I/O TPs | **0.45 - 0.75 V** | Proves hidden QFN perimeter lead continuity. Record TP_EP-to-GND baseline from known-good part. |",
     "",
     "## 4. USB-C Qualification Fixture & Pin-by-Pin Test Matrix (P1-001 — UNPOWERED)",
-    "- **Commercial Fixture:** Passive **24-Pin Full-Pinout USB Type-C Male Breakout Board** (2.54 mm header pitch, all 24 pins A1-A12, B1-B12 + SHLD — e.g., **RisingSaplings / Flashtree 24-Pin USB-C Male Breakout**, Amazon ASIN B09QXNT6PH, ~$7-10/2-pack).",
-    "- **Mandatory Pre-Test Fixture Check:** Measure the bare breakout plug with a DMM before testing RP-TRAIN-001 to document whether GND (A1/A12/B1/B12) or VBUS (A4/A9/B4/B9) are internally bused or if CC1 has an Rp/Rd resistor. Because RP-TRAIN-001 isolates every pad on-board, individual joint continuity still passes even if the plug buses GND/VBUS.",
+    "- **Commercial Fixture:** Passive **24-Pin Full-Pinout USB Type-C Male Breakout Board** (2.54 mm header pitch, all 24 pins A1-A12, B1-B12 + SHLD — e.g., **eLabGuy USB3.1-CM-CM-V1A** passive male-to-male 24-pin USB-C breakout kit — see docs/datasheets/eLabGuy_USB3.1-CM-CM-V1A_Rev1.1.pdf; est. ~$12-18 USD, live price/stock unverified as elabbay.com timed out).",
+    "- **Fixture Assembly & Orientation (P1-004):** eLabGuy USB3.1-CM-CM-V1A ships unassembled (1x PCB, 2x USB-C male plugs, 2x 12-pin terminal blocks, 1x 24-pin 2.54mm header) and requires soldering at least one male plug and the 2x 12-pin headers. Because USB-C is reversible, mark Side A (A1.GND) on the fixture and insert with A1 aligned to U24_A1 (flipping 180 deg swaps Row A and Row B).\n- **Mandatory Pre-Test Fixture Check:** Measure the bare breakout plug with a DMM before testing RP-TRAIN-001 to document whether GND (A1/A12/B1/B12) or VBUS (A4/A9/B4/B9) are internally bused or if CC1 has an Rp/Rd resistor. Because RP-TRAIN-001 isolates every pad on-board, individual joint continuity still passes even if the plug buses GND/VBUS.",
     "- **Step A (Plug REMOVED — Short Detection):** Verify **OL (> 1 MOhm)** across all 11 adjacent TP pairs on J1 and all 22 adjacent TP pairs on J2 (A1-A2..A11-A12, B12-B11..B2-B1) plus SHLD to nearest pads.",
     "- **Step B (Plug INSERTED — Individual Continuity < 2.0 Ohm):**",
     "  - **J1 (16P HRO TYPE-C-31-M-12):** U16_GND_L<->A1/B12, U16_VBUS_L<->A4/B9, U16_SBU2<->B8, U16_CC1<->A5, U16_DN2<->B7, U16_DP1<->A6, U16_DN1<->A7, U16_DP2<->B6, U16_SBU1<->A8, U16_CC2<->B5, U16_VBUS_R<->A9/B4, U16_GND_R<->A12/B1, U16_SHLD<->Shell.",
@@ -170,7 +170,7 @@ story = [
         "<b>Z7 Functional Test (Optional):</b> Apply isolated <b>5.0 V DC</b> to J5 (Pin 1=+5V, Pin 2=GND) -&gt; ~8.5 mA green LED.", body),
     Paragraph("2. USB-C Qualification Fixture (P1-001 — Unpowered)", h2),
     Paragraph(
-        "<b>Recommended Fixture:</b> Passive 24-pin USB-C male breakout board (2.54 mm header, e.g. RisingSaplings/Flashtree ASIN B09QXNT6PH). Pre-check fixture for internal GND/VBUS bus ties before testing.<br/>"
+        "<b>Recommended Fixture:</b> Passive 24-pin USB-C male breakout board (2.54 mm header, e.g. eLabGuy USB3.1-CM-CM-V1A kit — requires soldering 1-2 plugs + 2.54mm headers; est. ~$12-18 unverified). Pre-check fixture for internal GND/VBUS bus ties before testing.<br/>"
         "<b>Short Test (Plug Removed):</b> Verify OL (&gt;1 MOhm) across all 11 adjacent pairs on J1 and all 22 adjacent pairs on J2.<br/>"
         "<b>Continuity Test (Plug Inserted):</b> Verify &lt;2.0 Ohm from each TP to its matching plug pin (J1: 12 independent TPs + SHLD; J2: all 24 independent TPs A1-A12 &amp; B1-B12 + SHLD). Ordinary USB 2.0 cables cannot test SuperSpeed (A2,A3,A10,A11,B2,B3,B10,B11) or SBU1/2, and only pass one CC line.", body),
     Paragraph("3. Verified Bill of Materials &amp; 3-Board Cost Estimate (No Orders Placed)", h2),
