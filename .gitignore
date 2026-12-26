@@ -1,0 +1,27 @@
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+_autosave-*
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.bak
+*.bck
+*.lck
+~*.lck
+
+# Build outputs
+build/
+dist/
+out/
+*.o
+*.elf
+*.hex
+*.bin
+*.map
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
