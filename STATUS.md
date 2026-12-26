@@ -10,7 +10,9 @@ Sprint note: [`docs/sprints/sprint-000.md`](docs/sprints/sprint-000.md)
 
 | Designation | Revision | State | Location |
 | --- | --- | --- | --- |
-| RP-TRAIN-001 | Rev A | Design in progress | `hardware/training/RP-TRAIN-001/` (files to be added) |
+| RP-TRAIN-001 | Rev A | Design complete; pending Dale's review and pre-fab sign-off | [`hardware/training/RP-TRAIN-001/`](hardware/training/RP-TRAIN-001/) |
+
+No fab or component orders have been placed.
 
 ## Firmware
 
@@ -26,7 +28,8 @@ TBD
 
 ## Blockers
 
-None recorded.
+Pre-fab sign-off items for RP-TRAIN-001 Rev A are listed in
+[`hardware/training/RP-TRAIN-001/README.md`](hardware/training/RP-TRAIN-001/README.md).
 
 ## Notes
 
