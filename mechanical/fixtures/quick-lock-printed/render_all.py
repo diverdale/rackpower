@@ -1,4 +1,4 @@
-"""Generate 5 high-resolution Round 2 renders for Quick-Lock Printed PCB Fixture in ./renders/."""
+"""Generate 5 high-resolution Round 3 renders for Quick-Lock Printed PCB Fixture in ./renders/."""
 import math
 import os
 import re
@@ -16,7 +16,7 @@ import cadquery as cq
 import quick_lock_cad as Q
 
 RENDERS = os.path.join(HERE, "renders")
-TMP = "/tmp/quick_lock_renders_r2"
+TMP = "/tmp/quick_lock_renders_r3"
 os.makedirs(RENDERS, exist_ok=True)
 os.makedirs(TMP, exist_ok=True)
 
@@ -164,7 +164,7 @@ ax.set_xlim(-8.5, 58.5)
 ax.set_ylim(54.0, -4.0)
 ax.set_xlabel("RP-TRAIN-001 X (mm)")
 ax.set_ylabel("RP-TRAIN-001 Y (mm)")
-ax.set_title("Round 2 Clearance: 0.95 mm V-Groove (0.45 mm Nom)\n>= 0.50 mm Nominal to Every Pad & Test Point", fontsize=10.0, weight="bold")
+ax.set_title("Round 3 Clearance: 0.95 mm V-Groove (0.45 mm Nom)\n>= 0.50 mm Nominal to Every Pad & Test Point", fontsize=10.0, weight="bold")
 ax.grid(True, linestyle=":", alpha=0.4)
 det_2d_png = os.path.join(TMP, "mech_2d.png")
 fig.tight_layout()
@@ -254,8 +254,60 @@ def render_plate_3mf(plate_3mf_path, out_png, cam="128,128,0,18,0,0,520"):
 print("=== 3. RENDERING SINGLE-PLATE P1S 150MM LAYOUT ===")
 render_plate_3mf(os.path.join(HERE, "3mf", "plates", "plate_150mm_kit.3mf"), os.path.join(RENDERS, "render_plate_150mm.png"))
 
-print("=== 4. RENDERING FIT-TEST COUPON PLATE ===")
-render_plate_3mf(os.path.join(HERE, "3mf", "plates", "plate_fit_test_coupon.3mf"), os.path.join(RENDERS, "render_fit_test_coupon.png"), "128,128,0,48,0,28,360")
+print("=== 4. RENDERING FIT-TEST COUPON (SINGLE-COLOR PLATE + SADDLE CAM-BAY BRIDGE) ===")
+from PIL import ImageDraw, ImageFont
+coupon_plate_png = os.path.join(TMP, "coupon_plate.png")
+render_plate_3mf(os.path.join(HERE, "3mf", "plates", "plate_fit_test_coupon.3mf"), coupon_plate_png, "128,128,0,48,0,28,360")
+
+# Saddle in assembly orientation, viewed along the rail axis so the cam/pawl bay opening and the
+# continuous bridge above the bay roof (Z = 49 -> 55 mm) are clearly visible.
+saddle = Q.make_fit_test_saddle()
+saddle_png = os.path.join(TMP, "coupon_saddle_bridge.png")
+render_scad({"fit_test_saddle": saddle}, saddle_png, "9,0,34,80,0,90,150", "1000,1000",
+            colors_override={"fit_test_saddle": (0.20, 0.22, 0.26, 1.0)})
+
+def _font(sz, bold=False):
+    for fp in (["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"] if bold else []) + ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]:
+        if os.path.exists(fp):
+            return ImageFont.truetype(fp, sz)
+    return ImageFont.load_default()
+
+TH = 1000
+im_p = Image.open(coupon_plate_png).convert("RGB")
+im_p = im_p.resize((int(im_p.width * TH / im_p.height), TH), Image.LANCZOS)
+im_s = Image.open(saddle_png).convert("RGB").resize((TH, TH), Image.LANCZOS)
+HDR = 70
+combo = Image.new("RGB", (im_p.width + TH, TH + HDR), (255, 255, 255))
+combo.paste(im_p, (0, HDR))
+combo.paste(im_s, (im_p.width, HDR))
+dr = ImageDraw.Draw(combo)
+dr.text((20, 18), "Coupon plate: single-color Charcoal PETG, 0 AMS swaps", fill=(20, 22, 26), font=_font(26, True))
+dr.text((im_p.width + 20, 18), "fit_test_saddle: 6.0 mm bridge above cam-bay roof", fill=(20, 22, 26), font=_font(26, True))
+
+# Annotate bridge: map design coordinates (Y horizontal, Z vertical) to pixels using the rendered silhouette.
+g = np.asarray(im_s.convert("L")).astype(int)
+bg = g[5, 5]
+mask = np.abs(g - bg) > 12
+ys, xs = np.nonzero(mask)
+# silhouette extents in design coords: Y = -21..21 (42 mm), Z = 12.3..55.0 (42.7 mm)
+px_per_mm = (xs.max() - xs.min()) / 42.0
+cx = 0.5 * (xs.min() + xs.max())
+top_px = ys.min()  # Z = 55.0
+def to_px(y_mm, z_mm):
+    return im_p.width + cx + y_mm * px_per_mm, HDR + top_px + (55.0 - z_mm) * px_per_mm
+x_r = 13.0
+x1, y_top = to_px(x_r, 55.0)
+_, y_roof = to_px(x_r, 49.0)
+col = (255, 106, 26)
+dr.line([(x1, y_top), (x1, y_roof)], fill=col, width=5)
+for yy in (y_top, y_roof):
+    dr.line([(x1 - 14, yy), (x1 + 14, yy)], fill=col, width=5)
+lbl = "6.0 mm\nbridge"
+dr.multiline_text((x1 + 18, 0.5 * (y_top + y_roof) - 28), lbl, fill=(200, 70, 10), font=_font(26, True), spacing=4)
+xb, yb = to_px(0.0, 40.0)
+dr.text((xb - 70, yb), "cam / pawl bay", fill=(60, 64, 72), font=_font(26, True))
+combo.save(os.path.join(RENDERS, "render_fit_test_coupon.png"))
+print("  Rendered:", os.path.join(RENDERS, "render_fit_test_coupon.png"))
 
 # ==================== 5. RAIL VARIANTS + EXPLODED END STOP & BRANDING INSERT ====================
 print("=== 5. RENDERING RAIL VARIANTS (100/150/200 MM + REMOVABLE END STOP & FACE-DOWN INSERT) ===")
@@ -282,4 +334,4 @@ for span, yoff in ((100, -115.0), (150, 0.0), (200, 115.0)):
     var_cols[f"esr{span}"] = (0.30, 0.34, 0.40, 1.0)
 
 render_scad(var_parts, os.path.join(RENDERS, "render_rail_variants.png"), "0,0,10,58,0,18,480", "1800,1200", colors_override=var_cols)
-print("ALL 5 ROUND 2 RENDERS COMPLETE.")
+print("ALL 5 ROUND 3 RENDERS COMPLETE.")

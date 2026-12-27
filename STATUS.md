@@ -28,23 +28,24 @@ TBD
 
 | Item | State | Location |
 | --- | --- | --- |
-| Quick-Lock printed PCB fixture | Round 2 Mechanical Validation complete on PR #5; pending first physical print on Bambu P1S | [`mechanical/fixtures/quick-lock-printed/`](mechanical/fixtures/quick-lock-printed/) |
+| Quick-Lock printed PCB fixture | Round 3 Prototype Release complete on PR #5; ready for first physical print on Bambu P1S | [`mechanical/fixtures/quick-lock-printed/`](mechanical/fixtures/quick-lock-printed/) |
 
 The 100% 3D-printed Quick-Lock PCB fixture uses 100 / 150 / 200 mm parametric
 rails and Bambu P1S + AMS single-plate `.3mf` kits. It supersedes the earlier
-Concept B turntable fixture (closed PR #4). Round 2 Mechanical Validation on
-PR #5 added removable end stops, positive cam-pawl retraction, ≥0.50 mm PCB
-clearance, a face-down AMS branding insert, and a fit-test coupon. The 150 mm
-kit is the preferred first physical prototype. First test print on Bambu P1S
-is pending.
+Concept B turntable fixture (closed PR #4). Round 3 Prototype Release on PR #5
+added vertical pawl guidance, an intact 6 mm coupon cam-bay bridge, all 15
+structural parts as single connected solids, a single-color 0-swap fit-test
+coupon, and a Physical Validation Checklist. The 150 mm kit is the preferred
+first physical prototype. The fixture is ready for first physical print on
+Bambu P1S.
 
-Round 2 review:
-[`REVIEW_RESPONSE_R2.md`](mechanical/fixtures/quick-lock-printed/REVIEW_RESPONSE_R2.md)
+Round 3 review:
+[`REVIEW_RESPONSE_R3.md`](mechanical/fixtures/quick-lock-printed/REVIEW_RESPONSE_R3.md)
 
 ## Blockers
 
-First physical print of the fit-test coupon and preferred 150 mm kit on
-Bambu P1S is pending.
+First physical print of the single-color fit-test coupon and preferred 150 mm
+kit on Bambu P1S is pending.
 
 ## Notes
 

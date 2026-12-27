@@ -91,6 +91,16 @@ PAWL_SLOT_H = 4.0       # horizontal slot height in pawl yoke (0.20 mm radial cl
 PAWL_SLOT_W = 13.0      # horizontal slot width in pawl yoke (clears full eccentric X sweep 0..45 deg)
 PAWL_N_TEETH = 7
 
+# Round 3: vertical pawl guidance (front tongue-and-groove), 0.20 mm per-side running clearance in X
+GUIDE_TONGUE_W = 3.0     # pawl front guide tongue width in X
+GUIDE_CLEAR_X = 0.20    # per-side running clearance between tongue and tower guide groove
+GUIDE_GROOVE_W = GUIDE_TONGUE_W + 2 * GUIDE_CLEAR_X  # 3.40 mm
+GUIDE_TONGUE_Y_TIP = -10.6   # tongue tip reaches 1.1 mm into the front-wall groove (0.4 mm to groove floor)
+GUIDE_GROOVE_DEPTH_Y = -11.0 # groove floor in tower front wall
+GUIDE_TONGUE_Z0 = 21.8   # tongue bottom (above rail tooth peaks 21.5)
+GUIDE_TONGUE_Z1 = 33.0   # tongue top (-> 34.38 at 45 deg lift, below pivot pin bottom 35.53)
+SADDLE_CUT_Z = 55.0      # fit_test_saddle top cutoff -> 6.0 mm structural bridge above 49.0 bay roof
+
 # Jaw & V-groove parameters (Round 2: >= 0.50 mm nominal clearance to all RP-TRAIN-001 pads!)
 JAW_H = 24.0            # 24 mm jaw height (Y = 13.0..37.0 on 50 mm PCB)
 JAW_THICK = 12.0        # jaw thickness in Z (flat-clipped Ø14 axle)
@@ -481,6 +491,15 @@ def make_tower() -> cq.Workplane:
     )
     tower = tower.cut(pin_bore)
 
+    # Round 3: vertical guide groove in the FRONT bay wall (Y = -9.5), closed on both X sides (positive stops) and open at the
+    # bottom -> pawl tongue slides in from the side; groove runs vertically so the pawl moves only in Z.
+    guide_groove = (
+        cq.Workplane("XY")
+        .box(GUIDE_GROOVE_W, -BAY_Y_HALF - GUIDE_GROOVE_DEPTH_Y + 0.3, bay_z_top - (TOWER_Z_BOT - 1.0))
+        .translate((TOWER_W / 2.0, 0.5 * (GUIDE_GROOVE_DEPTH_Y - 0.3 - BAY_Y_HALF), 0.5 * (bay_z_top + TOWER_Z_BOT - 1.0)))
+    )
+    tower = tower.cut(guide_groove)
+
     # 15-deg Hirth detent ring on INNER face (X = TOWER_W)
     detent_yz = (
         _make_detent_ring(DETENT_N, DETENT_R_IN, DETENT_R_OUT, DETENT_H)
@@ -561,6 +580,22 @@ def make_pawl() -> cq.Workplane:
         .translate((cx, 6.0, z_pin0))
     )
     pawl = pawl.cut(slot_2d)
+
+    # Round 3: vertical guide tongue on the pawl FRONT face (in front of the cam lever, which stays at Y > -5.45),
+    # rising above the front foot; rides in the tower front-wall groove with 0.20 mm per-side X clearance.
+    tongue = (
+        cq.Workplane("XY")
+        .box(GUIDE_TONGUE_W, -5.6 - GUIDE_TONGUE_Y_TIP, GUIDE_TONGUE_Z1 - GUIDE_TONGUE_Z0)
+        .translate((cx, 0.5 * (-5.6 + GUIDE_TONGUE_Y_TIP), 0.5 * (GUIDE_TONGUE_Z0 + GUIDE_TONGUE_Z1)))
+    )
+    pawl = pawl.union(tongue)
+    # Root web (below the cam lever, Z <= front-foot top 24.4) ties the tongue back into the pawl front face.
+    root = (
+        cq.Workplane("XY")
+        .box(GUIDE_TONGUE_W, 1.0, 24.4 - GUIDE_TONGUE_Z0)
+        .translate((cx, -5.4, 0.5 * (GUIDE_TONGUE_Z0 + 24.4)))
+    )
+    pawl = pawl.union(root)
     return pawl
 
 
@@ -687,7 +722,13 @@ def make_jaw() -> cq.Workplane:
     axle = cq.Workplane("YZ").circle(AXLE_D / 2.0).extrude(TOWER_W + 2.2)
     th_z = _make_trapezoidal_thread(THREAD_MAJ_R, THREAD_MIN_R, THREAD_PITCH, THREAD_LEN - 0.4)
     th_x = th_z.rotate((0, 0, 0), (0, 1, 0), -90.0).translate((-0.4, 0.0, 0.0))
-    neck = cq.Workplane("YZ").circle(THREAD_MIN_R).extrude(2.0).translate((-0.8, 0.0, 0.0))
+    # Round 3 connected-solid fix: the swept thread solid is a hollow helical shell (inner wall r ~= 5.9 mm),
+    # so fill its core (r = 6.3 mm, inside the 5.9 mm inner wall and below the 7.0 mm crest) and widen the
+    # relief neck to the same radius so the threaded stub is volumetrically joined to the axle.
+    # External thread profile is unchanged.
+    th_core = cq.Solid.makeCylinder(6.3, THREAD_LEN - 0.4, cq.Vector(-12.0, 0.0, 0.0), cq.Vector(1.0, 0.0, 0.0))
+    th_x = cq.Workplane("XY").newObject([th_x.val().fuse(th_core)])
+    neck = cq.Workplane("YZ").circle(6.3).extrude(2.0).translate((-0.8, 0.0, 0.0))
     jaw = axle.union(neck).union(th_x)
 
     x_collar = TOWER_W + 0.75
@@ -845,7 +886,7 @@ def make_fit_test_base() -> cq.Workplane:
 def make_fit_test_saddle() -> cq.Workplane:
     """Shortened lower-tower saddle (no upper column) for fast fit-test of dovetail + cam-lever + pawl."""
     t = make_tower()
-    cut_top = cq.Workplane("XY").rect(40.0, 60.0).extrude(50.0).translate((TOWER_W / 2.0, 0.0, 44.0))
+    cut_top = cq.Workplane("XY").rect(40.0, 60.0).extrude(50.0).translate((TOWER_W / 2.0, 0.0, SADDLE_CUT_Z))
     return t.cut(cut_top)
 
 

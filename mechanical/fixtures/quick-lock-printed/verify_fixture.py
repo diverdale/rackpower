@@ -1,5 +1,5 @@
 """
-Round 2 Engineering Verification for Quick-Lock Printed PCB Fixture.
+Round 3 Engineering Verification for Quick-Lock Printed PCB Fixture.
 - Validates ALL THREE rail variants (100, 150, 200 mm) + fit-test coupon.
 - Does NOT exclude mating-part pairs from collision checks: every pair is checked and any permissible
   intentional mating contact (e.g., nominal V-groove / detent / thread contact) is explicitly quantified.
@@ -348,6 +348,103 @@ for span in Q.RAIL_VARIANTS:
     report["stability"][f"rail_{span}mm"] = {"cog_y_mm": round(cy, 2), "cog_z_mm": round(cz, 2), "tip_angle_deg": round(tip, 1)}
     print(f"  rail_{span}mm stability: CoG=({cy:+.2f}, {cz:.2f}) mm -> tip angle = {tip:.1f} deg")
     check(tip >= 45.0, f"rail_{span}mm tip angle < 45 deg: {tip}")
+
+
+# ==================== 8. ROUND 3: SINGLE CONNECTED SOLID CHECK ====================
+print("\n=== 8. ROUND 3: SINGLE CONNECTED SOLID CHECK (structural printed parts) ===")
+report["connected_solids"] = {}
+for name in stl_names:
+    if name.endswith("_logo"):
+        continue  # multi-letter branding logo meshes are intentionally separate letters
+    m = trimesh.load(os.path.join(BUILD, f"{name}.stl"), force="mesh")
+    n_mesh = len(m.split(only_watertight=False))
+    report["connected_solids"][name] = n_mesh
+    print(f"  {name:28s} connected_components={n_mesh}")
+    check(n_mesh == 1, f"{name} has {n_mesh} disconnected solids")
+for label, shp in (("tower", Q.make_tower()), ("pawl", Q.make_pawl()), ("fit_test_saddle", Q.make_fit_test_saddle()),
+                   ("cam_lever", Q.make_cam_lever()), ("fit_test_base", Q.make_fit_test_base())):
+    ns = len(shp.solids().vals())
+    report["connected_solids"][f"{label}_cadquery_solids"] = ns
+    check(ns == 1, f"{label} CadQuery solid count {ns} != 1")
+
+# fit_test_saddle bridge above cam bay roof
+sad = Q.make_fit_test_saddle()
+sad_top = sad.val().BoundingBox().zmax
+bay_roof = Q.PIN_Z + 11.5
+bridge = sad_top - bay_roof
+# confirm bridge material spans the bay in Y at mid-bridge height
+probe = cq.Workplane("XY").box(Q.TOWER_W - 1.0, 2 * Q.BAY_Y_HALF - 1.0, 0.4).translate((Q.TOWER_W / 2.0, 0.0, bay_roof + bridge / 2.0))
+pi = sad.intersect(probe)
+bridge_vol = float(pi.val().Volume()) if len(pi.solids().vals()) > 0 else 0.0
+probe_vol = (Q.TOWER_W - 1.0) * (2 * Q.BAY_Y_HALF - 1.0) * 0.4
+report["fit_test_saddle_bridge"] = {"saddle_top_z_mm": round(sad_top, 2), "cam_bay_roof_z_mm": round(bay_roof, 2),
+                                    "bridge_thickness_mm": round(bridge, 2), "bridge_fill_ratio": round(bridge_vol / probe_vol, 3)}
+print(f"  fit_test_saddle top Z={sad_top:.2f}, cam bay roof Z={bay_roof:.2f} -> bridge thickness {bridge:.2f} mm, fill={bridge_vol / probe_vol:.3f}")
+check(bridge >= 4.0, f"fit_test_saddle bridge thickness {bridge} < 4 mm")
+check(bridge_vol / probe_vol > 0.98, "fit_test_saddle bridge is not continuous above cam bay")
+
+# ==================== 9. ROUND 3: VERTICAL PAWL GUIDANCE & LONGITUDINAL BACKLASH ====================
+print("\n=== 9. ROUND 3: VERTICAL PAWL GUIDANCE (tongue-and-groove) & LOCKED LONGITUDINAL BACKLASH ===")
+report["pawl_guidance"] = {}
+tower_g = Q.make_tower()
+pawl_g = Q.make_pawl()
+saddle_g = Q.make_fit_test_saddle()
+
+def contact_shift(host, direction):
+    lo, hi = 0.0, 2.0
+    for _ in range(14):
+        mid = 0.5 * (lo + hi)
+        if inter_vol(pawl_g.translate((direction * mid, 0.0, 0.0)), host) > 1e-4:
+            hi = mid
+        else:
+            lo = mid
+    return lo
+
+for hname, host in (("tower", tower_g), ("fit_test_saddle", saddle_g)):
+    cp = contact_shift(host, +1.0)
+    cm = contact_shift(host, -1.0)
+    # bottom insertion path (groove open at bottom)
+    ins = [round(inter_vol(pawl_g.translate((0.0, 0.0, dz)), host), 4) for dz in (-30.0, -20.0, -12.0, -8.0, -4.0, -1.0, 0.0)]
+    # vertical travel while guided
+    vt = {f"{a:.0f}deg": round(inter_vol(pawl_g.translate((0.0, 0.0, Q.pawl_z_lift(a))), host), 4) for a in (0.0, 8.0, 20.0, 32.0, 45.0)}
+    report["pawl_guidance"][hname] = {
+        "x_clearance_plus_mm": round(cp, 3),
+        "x_clearance_minus_mm": round(cm, 3),
+        "locked_longitudinal_backlash_total_mm": round(cp + cm, 3),
+        "bottom_insertion_interference_mm3": ins,
+        "guided_vertical_travel_interference_mm3": vt,
+    }
+    print(f"  {hname}: X clearance +{cp:.3f} / -{cm:.3f} mm -> locked longitudinal backlash {cp + cm:.3f} mm total | "
+          f"bottom insertion {ins} | guided travel {vt}")
+    check(0.10 <= cp <= 0.30 and 0.10 <= cm <= 0.30, f"{hname} pawl guide X clearance out of 0.15-0.20 nominal range: {cp}, {cm}")
+    check(max(ins) < 0.05, f"{hname} pawl bottom insertion interference: {ins}")
+    check(max(vt.values()) < 0.05, f"{hname} guided pawl travel interference: {vt}")
+
+# Scotch-yoke slot accommodation of eccentric pin travel (pawl fixed in X by the guides)
+cx = Q.TOWER_W / 2.0
+_, z_pin0 = Q.cam_pin_xz(0.0)
+pin_r = Q.CAM_DRIVE_PIN_D / 2.0
+slot_half_x = Q.PAWL_SLOT_W / 2.0
+slot_half_z = Q.PAWL_SLOT_H / 2.0
+report["scotch_yoke_slot"] = {}
+for a in (0.0, 8.0, 20.0, 32.0, 45.0):
+    px, pz = Q.cam_pin_xz(a)
+    lift = Q.pawl_z_lift(a)
+    rel_x = px - cx
+    rel_z = pz - (z_pin0 + lift)  # slot centre follows pawl lift
+    # distance from pin edge to slot boundary: slot is a stadium; ends are semicircles of radius slot_half_z
+    straight_half = slot_half_x - slot_half_z
+    dx_end = max(0.0, abs(rel_x) - straight_half)
+    dist_to_boundary = slot_half_z - math.hypot(dx_end, rel_z)
+    margin = dist_to_boundary - pin_r
+    P = Q.assembled(rail_span=150, pcb_w=50.0, tilt_deg=0.0, lever_angle_deg=a, include_board=False)
+    v = inter_vol(P["cam_lever_left"], P["pawl_left"])
+    report["scotch_yoke_slot"][f"{a:.0f}deg"] = {
+        "pin_rel_x_mm": round(rel_x, 3), "pin_rel_z_mm": round(rel_z, 3),
+        "pin_to_slot_wall_clearance_mm": round(margin, 3), "cam_vs_pawl_mm3": round(v, 4)}
+    print(f"  theta={a:4.1f} deg | pin rel slot: x={rel_x:+.3f} z={rel_z:+.3f} | pin-to-slot-wall clearance={margin:.3f} mm | cam∩pawl={v:.4f}")
+    check(margin > 0.05, f"Scotch-yoke slot binds eccentric pin at {a} deg: margin {margin}")
+    check(v < 0.05, f"Cam/pawl interference at {a} deg: {v}")
 
 report["passed"] = (len(failures) == 0)
 report["failures"] = failures

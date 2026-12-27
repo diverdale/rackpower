@@ -1,9 +1,9 @@
 """
-Round 2 OrcaSlicer 2.5.4 P1S + AMS project 3MF builder for Quick-Lock Printed PCB Fixture.
+Round 3 OrcaSlicer 2.5.4 P1S + AMS project 3MF builder for Quick-Lock Printed PCB Fixture.
 - Separately printed FACE-DOWN multi-color AMS branding insert (White PETG on layers 1-3 only!).
 - Single-color Charcoal PETG rail bodies (0 AMS swaps on the rail itself!).
 - Removable snap-fit printed end stops (2x per kit).
-- Compact mechanical fit-test coupon plate (plate_fit_test_coupon.3mf).
+- Compact mechanical fit-test coupon plate (plate_fit_test_coupon.3mf), Round 3: SINGLE-COLOR Charcoal PETG (25_single, prime tower off, all parts extruder 1 -> 0 AMS swaps).
 - Single-plate P1S kits for 100 / 150 / 200 mm variants (150 mm = preferred first prototype).
 """
 import json
@@ -26,7 +26,7 @@ OUT_3MF = os.path.join(HERE, "3mf")
 OUT_PARTS = os.path.join(OUT_3MF, "parts")
 OUT_PLATES = os.path.join(OUT_3MF, "plates")
 ORCA = "/workspace/rackpower-rp-train-001/fixture/.slicers/squashfs-root/AppRun"
-WORK = "/tmp/orca_quick_lock_r2"
+WORK = "/tmp/orca_quick_lock_r3"
 
 shutil.rmtree(WORK, ignore_errors=True)
 shutil.rmtree(OUT_PARTS, ignore_errors=True)
@@ -296,7 +296,7 @@ for span in Q.RAIL_VARIANTS:
     ], od_r)
     dst_r = os.path.join(OUT_PARTS, f"rail_{span}mm.3mf")
     shutil.copy2(os.path.join(od_r, f"rail_{span}mm.3mf"), dst_r)
-    patch_3mf(dst_r, f"Quick-Lock R2 - {span}mm Rail",
+    patch_3mf(dst_r, f"Quick-Lock R3 - {span}mm Rail",
               f"Open-ended {span}mm span ({sp['overall_mm']:.0f}mm overall) dovetail rail with end-stop pockets & front branding pocket.")
     st_r = parse_slice_stats(od_r)
     report["parts"][f"rail_{span}mm"] = st_r
@@ -319,7 +319,7 @@ for span in Q.RAIL_VARIANTS:
     ], od_i)
     dst_i = os.path.join(OUT_PARTS, f"branding_insert_{span}mm.3mf")
     shutil.copy2(os.path.join(od_i, f"branding_insert_{span}mm.3mf"), dst_i)
-    patch_3mf(dst_i, f"Quick-Lock R2 - {span}mm Face-Down Branding Insert",
+    patch_3mf(dst_i, f"Quick-Lock R3 - {span}mm Face-Down Branding Insert",
               f"Face-down 2-color AMS RACKPOWER LABS insert (3 layers white inlay) for {span}mm rail.")
     st_i = parse_slice_stats(od_i)
     report["parts"][f"branding_insert_{span}mm"] = st_i
@@ -348,11 +348,11 @@ for name, proc_key, ext, desc in SHARED_PARTS:
         stl,
     ], od1)
     p1 = os.path.join(od1, f"{name}.3mf")
-    patch_3mf(p1, f"Quick-Lock R2 - {name}", desc, per_obj_overrides={name: {"extruder": str(ext)}})
+    patch_3mf(p1, f"Quick-Lock R3 - {name}", desc, per_obj_overrides={name: {"extruder": str(ext)}})
     run_orca(["--slice", "0", "--export-statistics", "--export-3mf", f"{name}.3mf", p1], od2)
     dst = os.path.join(OUT_PARTS, f"{name}.3mf")
     shutil.copy2(os.path.join(od2, f"{name}.3mf"), dst)
-    patch_3mf(dst, f"Quick-Lock R2 - {name}", desc)
+    patch_3mf(dst, f"Quick-Lock R3 - {name}", desc)
     st = parse_slice_stats(od2)
     report["parts"][name] = st
     print(f"  {name:20s}: {st['time_min']:5.1f} min | {st['total_g']:6.2f} g {st['per_slot_g']} | sup={st['support_g']}")
@@ -394,12 +394,18 @@ PLATE_OVERRIDES = {
     "fit_test_saddle": {"sparse_infill_density": "25%", "extruder": "1"},
 }
 
+COUPON_OVERRIDES = {
+    # Round 3: single-color PETG coupon -> every part on extruder 1 (Charcoal), infill/brim settings unchanged.
+    k: {kk: ("1" if kk == "extruder" else vv) for kk, vv in v.items()}
+    for k, v in PLATE_OVERRIDES.items()
+}
+
 for span in Q.RAIL_VARIANTS:
     pname = f"plate_{span}mm_kit"
     od1 = os.path.join(WORK, f"{pname}_p1")
     od2 = os.path.join(WORK, f"{pname}_p2")
     sp = Q.rail_specs(span)
-    desc = (f"Round 2 single-plate P1S + AMS kit: {span}mm open-ended rail + face-down AMS branding insert + "
+    desc = (f"Round 3 single-plate P1S + AMS kit: {span}mm open-ended rail + face-down AMS branding insert + "
             f"2x removable end stops + 2x positive-retraction carriages (PCB {sp['min_pcb_mm']:.0f}-{sp['max_pcb_mm']:.0f}mm). 0 supports.")
     run_orca([
         "--load-settings", f"{MACHINE_PATH};{PROC_PATHS['25_ams']}",
@@ -410,7 +416,7 @@ for span in Q.RAIL_VARIANTS:
         INSERT_INPUT_3MFS[span],
     ] + CARRIAGE_AND_STOPS_STLS, od1)
     p1 = os.path.join(od1, f"{pname}.3mf")
-    patch_3mf(p1, f"Quick-Lock R2 - {span}mm Complete P1S Kit", desc, per_obj_overrides=PLATE_OVERRIDES)
+    patch_3mf(p1, f"Quick-Lock R3 - {span}mm Complete P1S Kit", desc, per_obj_overrides=PLATE_OVERRIDES)
     run_orca([
         "--arrange", "1", "--slice", "0", "--export-statistics",
         "--export-3mf", f"{pname}.3mf",
@@ -418,7 +424,7 @@ for span in Q.RAIL_VARIANTS:
     ], od2)
     dst = os.path.join(OUT_PLATES, f"{pname}.3mf")
     shutil.copy2(os.path.join(od2, f"{pname}.3mf"), dst)
-    patch_3mf(dst, f"Quick-Lock R2 - {span}mm Complete P1S Kit", desc)
+    patch_3mf(dst, f"Quick-Lock R3 - {span}mm Complete P1S Kit", desc)
     st = parse_slice_stats(od2)
     with zipfile.ZipFile(dst) as zf:
         ms = zf.read("Metadata/model_settings.config").decode("utf-8")
@@ -443,20 +449,25 @@ ft_stls = [
     dup_stl("pivot_pin", "ft_pivot_pin"),
     dup_stl("thumb_nut", "ft_thumb_nut"),
 ]
-desc_ft = "Fast mechanical validation coupon: tests dovetail sliding fit, removable end-stop snap, positive cam-pawl lock, and M14x2.5 thread/nut."
+desc_ft = "Round 3 single-color Charcoal PETG mechanical validation coupon (0 AMS swaps): tests dovetail sliding fit, removable end-stop snap, positive cam-pawl lock with vertical pawl guide, and M14x2.5 thread/nut. Saddle retains a 6 mm structural bridge above the cam bay."
 run_orca([
-    "--load-settings", f"{MACHINE_PATH};{PROC_PATHS['25_ams']}",
+    "--load-settings", f"{MACHINE_PATH};{PROC_PATHS['25_single']}",
     "--load-filaments", FIL_ARG,
     "--arrange", "1",
     "--export-3mf", f"{pname_ft}.3mf",
 ] + ft_stls, od_ft1)
 p1_ft = os.path.join(od_ft1, f"{pname_ft}.3mf")
-patch_3mf(p1_ft, "Quick-Lock R2 - Fit-Test Mechanical Validation Coupon", desc_ft, per_obj_overrides=PLATE_OVERRIDES)
+patch_3mf(p1_ft, "Quick-Lock R3 - Fit-Test Mechanical Validation Coupon", desc_ft, per_obj_overrides=COUPON_OVERRIDES)
 run_orca(["--arrange", "1", "--slice", "0", "--export-statistics", "--export-3mf", f"{pname_ft}.3mf", p1_ft], od_ft2)
 dst_ft = os.path.join(OUT_PLATES, f"{pname_ft}.3mf")
 shutil.copy2(os.path.join(od_ft2, f"{pname_ft}.3mf"), dst_ft)
-patch_3mf(dst_ft, "Quick-Lock R2 - Fit-Test Mechanical Validation Coupon", desc_ft)
+patch_3mf(dst_ft, "Quick-Lock R3 - Fit-Test Mechanical Validation Coupon", desc_ft)
 st_ft = parse_slice_stats(od_ft2)
+with zipfile.ZipFile(dst_ft) as zf:
+    ms_ft = zf.read("Metadata/model_settings.config").decode("utf-8")
+    proj_ft = zf.read("Metadata/project_settings.config").decode("utf-8")
+st_ft["extruders_used"] = sorted(set(re.findall(r'key="extruder" value="(\d+)"', ms_ft)))
+st_ft["prime_tower_enabled"] = (json.loads(proj_ft).get("enable_prime_tower") if proj_ft.strip().startswith("{") else None)
 report["plates"][pname_ft] = st_ft
 hrs, mins = divmod(st_ft["time_min"], 60)
 print(f"  {pname_ft:22s}: plates={st_ft['plates']} | {int(hrs)}h {mins:4.1f}m ({st_ft['time_min']:5.1f}m) | "
@@ -482,7 +493,7 @@ run_orca([
 ] + asm_stls, od_asm)
 dst_asm = os.path.join(OUT_3MF, "assembled_150mm_with_rp_train_001.3mf")
 shutil.copy2(os.path.join(od_asm, "assembled_150mm_with_rp_train_001.3mf"), dst_asm)
-patch_3mf(dst_asm, "Quick-Lock R2 - Assembled 150mm with RP-TRAIN-001 (30 deg)",
+patch_3mf(dst_asm, "Quick-Lock R3 - Assembled 150mm with RP-TRAIN-001 (30 deg)",
           "Visual assembly reference (not for printing) showing 150mm rail, face-down branding insert, removable end stops, 2x carriages, and RP-TRAIN-001 at 30 deg detent.",
           per_obj_overrides={
               "insert_logo": {"extruder": "2"},
