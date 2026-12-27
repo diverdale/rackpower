@@ -20,6 +20,9 @@ build/
 .build/
 dist/
 out/
+# Quick-Lock fixture STL/STEP exports are review deliverables
+!mechanical/fixtures/quick-lock-printed/build/
+!mechanical/fixtures/quick-lock-printed/build/**
 *.o
 *.elf
 *.hex

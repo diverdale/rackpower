@@ -1,20 +1,23 @@
 """
 Parametric 100% 3D-printed, support-free, zero-metal-hardware Quick-Lock PCB Soldering Fixture
-for RackPower Labs (RP-TRAIN-001 and future boards).
+for RackPower Labs (RP-TRAIN-001 and future boards) — Round 2 Mechanical Validation Build.
+
+Round 2 Updates:
+  1. Open-ended dovetail rail + removable, positively retained printed end stops (end_stop.stl, 2x).
+  2. True positive-retraction Scotch-yoke cam-lever + toothed pawl (eccentric drive pin in pawl slot;
+     zero artificial pawl translation in assembly, zero interference across full 0..60 deg sweep).
+  3. Refined 0.95 mm deep 90-deg V-groove (0.60 mm flat root -> 0.45 mm nominal PCB face overlap)
+     yielding >= 0.50 mm nominal clearance to every pad/test point on RP-TRAIN-001 (J3 +0.50 mm, TP12 +0.65 mm).
+  4. Separately printed, face-down multi-color AMS branding insert (branding_insert_100/150/200mm)
+     with 0.60 mm (3-layer) flush Rajdhani RACKPOWER LABS inlay, eliminating high vertical-wall AMS swaps.
+  5. Compact mechanical fit-test coupon (fit_test_base + fit_test_saddle + end_stop + cam/pawl/pin + thumb_nut).
 
 Rail variants (clear span between outrigger feet):
-  - 100 mm (overall 120 mm, PCB width 10 - 62 mm)
-  - 150 mm (overall 170 mm, PCB width 10 - 112 mm)
-  - 200 mm (overall 220 mm, PCB width 10 - 162 mm)
-
-Shared carriage assembly (2x per kit, identical across all rail variants):
-  - tower.stl      (Charcoal PETG, 25% gyroid)
-  - jaw.stl        (Charcoal PETG, 40% gyroid) - 360 deg axle + compliant bow-S flexure + 1.2 mm 90 deg V-groove + 15 deg detent + M14x2.5 thread
-  - cam_lever.stl  (Safety Orange PETG, 40% gyroid) - one-finger over-center cam lever
-  - pawl.stl       (Safety Orange PETG, 40% gyroid) - 1.5 mm pitch toothed locking pawl
-  - pivot_pin.stl  (Charcoal PETG, 40% gyroid) - flat-bottomed snap-fit pivot pin
-  - thumb_nut.stl  (Safety Orange PETG, 40% gyroid) - knurled M14x2.5 tilt-lock nut
+  - 100 mm (overall 120 mm, PCB width 10 - 56 mm)
+  - 150 mm (overall 170 mm, PCB width 10 - 106 mm)  [Preferred first physical prototype]
+  - 200 mm (overall 220 mm, PCB width 10 - 156 mm)
 """
+import functools
 import math
 import os
 import cadquery as cq
@@ -32,59 +35,76 @@ FONT_SEMI = os.path.join(
 )
 
 # ==================== GLOBAL MECHANICAL PARAMETERS ====================
-RAIL_VARIANTS = [100, 150, 200]  # clear span between inner faces of outrigger feet (mm)
+RAIL_VARIANTS = [100, 150, 200]
 
-# Rail cross-section (in Y-Z plane, front is -Y, back is +Y, bottom is Z=0)
-FOOT_W = 10.0          # each end outrigger foot width in X (total rail overall = span + 2*FOOT_W)
-FOOT_D = 95.0          # front-to-back outrigger foot depth (Y = -47.5 .. +47.5)
-FOOT_H = 7.0           # outrigger foot height
-END_STOP_W = 3.0       # end-stop lip width at each end of rail (sliding span = overall - 2*END_STOP_W)
+# Rail cross-section (Y-Z plane: front is -Y, back is +Y, bottom is Z=0)
+FOOT_W = 10.0           # outrigger foot width along X at each end (overall = span + 2*FOOT_W)
+FOOT_D = 95.0           # front-to-back outrigger foot depth (Y = -47.5 .. +47.5)
+FOOT_H = 7.0            # outrigger foot height
+END_STOP_W = 6.0        # removable end-stop engagement length inward from each rail end
+STOP_CAP_T = 2.4        # closed outer cap thickness on removable end stop
 
-RAIL_BASE_Y = 16.0     # half-width of lower rail base (32 mm wide; front logo face at Y=-16.0)
-RAIL_BASE_H = 12.0     # height of lower rail base (12 mm tall vertical front face for AMS logo)
-RAIL_NECK_Y = 11.5     # half-width at bottom of 45-deg male dovetail (Z=12.0)
-RAIL_DOVE_H = 5.0      # height of 45-deg dovetail flare (Z=12.0..17.0 -> flares to Y=+-16.5)
-RAIL_TOP_Y = 16.5      # half-width at top of dovetail flare (33 mm wide)
-RAIL_TOP_Z = 21.5      # top surface of rail teeth peaks
-TOOTH_PITCH = 1.5      # 1.5 mm pitch serrated teeth
-TOOTH_DEPTH = 0.85     # 0.85 mm deep 90-deg V teeth (45-deg walls)
-TOOTH_Y_HALF = 6.0     # teeth span Y = -6.0 .. +6.0 (12 mm wide)
-LOGO_DEPTH = 0.80      # flush AMS logo inlay depth into Y=-16.0 face
+RAIL_BASE_Y = 16.0      # half-width of lower rail base (32 mm wide; front face at Y=-16.0)
+RAIL_BASE_H = 12.0      # height of lower rail base (12 mm tall front face for branding insert)
+RAIL_NECK_Y = 11.5      # half-width at bottom of 45-deg male dovetail (Z=12.0)
+RAIL_DOVE_H = 5.0       # height of 45-deg dovetail flare (Z=12.0..17.0 -> Y=+-16.5)
+RAIL_TOP_Y = 16.5       # half-width at top of dovetail flare (33 mm wide)
+RAIL_TOP_Z = 21.5       # top surface of rail tooth peaks
+TOOTH_PITCH = 1.5       # 1.5 mm pitch serrated teeth
+TOOTH_DEPTH = 0.85      # 0.85 mm deep 90-deg V teeth (45-deg walls)
+TOOTH_Y_HALF = 6.0      # teeth span Y = -6.0 .. +6.0
+
+# Face-down branding insert pocket (on front face Y = -RAIL_BASE_Y)
+INSERT_H = 8.6          # insert height in Z (pocket height = INSERT_H + 0.30 = 8.90 mm)
+INSERT_T = 2.0          # insert thickness (pocket depth = 2.05 mm into front face)
+INSERT_LOGO_DEPTH = 0.60  # 0.60 mm = exactly 3 layers at 0.20 mm layer height!
+INSERT_CLEAR = 0.15     # per-side snap-fit clearance
+
+# End-stop retention pocket on rail ends (top of rail at X = +-(overall/2 - 3.6))
+STOP_POCKET_X_OFF = 3.6
+STOP_POCKET_LEN_X = 3.6
+STOP_POCKET_W_Y = 9.0
+STOP_POCKET_DEPTH = 1.8
 
 # Carriage / Tower parameters
-CLEARANCE_SLIDE = 0.25 # sliding dovetail clearance
-TOWER_W = 18.0         # tower width along X
-TOWER_Z_BOT = 12.3     # clears RAIL_BASE_H=12.0 by 0.3 mm (never touches logo)
-JAW_AXIS_Z = 65.0      # jaw rotation axis height above bench
-AXLE_D = 14.0          # nominal jaw axle diameter
-AXLE_BORE_D = 14.5     # tower bore diameter (0.25 mm radial clearance)
-DETENT_N = 24          # 360 / 24 = 15 deg detent increments
+CLEARANCE_SLIDE = 0.25  # sliding dovetail clearance
+TOWER_W = 18.0          # tower width along X
+TOWER_Z_BOT = 12.3      # clears RAIL_BASE_H=12.0 by 0.30 mm
+JAW_AXIS_Z = 65.0       # jaw rotation axis height above bench
+AXLE_D = 14.0           # nominal jaw axle diameter
+AXLE_BORE_D = 14.5      # tower bore diameter (0.25 mm radial clearance)
+DETENT_N = 24           # 15 deg detent increments
 DETENT_R_IN = 8.2
 DETENT_R_OUT = 12.0
 DETENT_H = 0.75
 
-# Cam lever + Pawl parameters
-BAY_Y_HALF = 9.5       # central bay in tower Y = -9.5 .. +9.5
-PIN_Z = 31.5           # cam lever pivot pin axis Z (runs along Y)
-PIN_D = 4.8            # printed pivot pin diameter
-PIN_BORE_D = 5.2       # bore in tower legs (teardrop) & lever
-PAWL_X_LEN = 12.0      # pawl length along X (8 teeth)
-PAWL_Y_W = 11.4        # pawl width in Y (rides cleanly inside BAY_Y_HALF)
+# Positive-retraction Scotch-yoke Cam-Lever + Pawl parameters
+BAY_Y_HALF = 9.5        # central bay in tower Y = -9.5 .. +9.5
+PIN_Z = 37.5            # cam lever pivot axis Z (clears pawl yoke top at full +1.38 mm lift!)
+PIN_D = 4.8             # printed pivot pin diameter
+PIN_BORE_D = 5.2        # pivot bore diameter
+CAM_ECC_R = 7.20        # eccentric drive pin orbit radius (mm)
+CAM_PHI0_DEG = -82.0    # eccentric pin angle at theta=0 (LOCKED): 8 deg past BDC over-center!
+CAM_UNLOCK_DEG = 45.0   # unlocked lever angle (lifts pawl +1.38 mm -> +0.53 mm clear of rail teeth!)
+CAM_DRIVE_PIN_D = 3.6   # integral eccentric drive pin diameter on cam lever
+PAWL_SLOT_H = 4.0       # horizontal slot height in pawl yoke (0.20 mm radial clearance)
+PAWL_SLOT_W = 13.0      # horizontal slot width in pawl yoke (clears full eccentric X sweep 0..45 deg)
+PAWL_N_TEETH = 7
 
-# Jaw & V-groove parameters
-JAW_H = 26.0           # jaw height along Y (clears corner mounting holes & USB-C edges)
-JAW_THICK = 12.0       # jaw thickness in Z (matches flat-clipped Ø14 axle: 14 - 2*1.0 = 12.0)
-VGROOVE_DEPTH = 1.20   # 1.20 mm deep V-groove from jaw front face to flat root
-VGROOVE_ROOT_W = 0.80  # 0.80 mm flat root -> 1.6 mm PCB penetrates 0.80 mm (clears TP12 at 1.10 & J3 at 0.95!)
-JAW_PROTRUDE = 8.0     # distance from tower inner face to V-groove PCB seat (nominal uncompressed)
-FLEX_TRAVEL = 2.0      # compliant PETG spring travel (mm)
+# Jaw & V-groove parameters (Round 2: >= 0.50 mm nominal clearance to all RP-TRAIN-001 pads!)
+JAW_H = 24.0            # 24 mm jaw height (Y = 13.0..37.0 on 50 mm PCB)
+JAW_THICK = 12.0        # jaw thickness in Z (flat-clipped Ø14 axle)
+VGROOVE_DEPTH = 0.95    # 0.95 mm deep 90-deg V-groove from jaw front face to flat root
+VGROOVE_ROOT_W = 0.60   # 0.60 mm flat root -> 1.60 mm PCB overlaps 0.45 mm (J3 +0.50 mm, TP12 +0.65 mm!)
+JAW_PROTRUDE = 8.0      # distance from tower inner face to V-groove PCB seat (uncompressed)
+FLEX_TRAVEL = 2.0       # compliant PETG bow-S flexure travel
 
 # Coarse printable M14x2.5 trapezoidal thread (45-deg printable flanks)
 THREAD_PITCH = 2.5
-THREAD_MAJ_R = 7.0     # Ø14.0 mm external major
-THREAD_MIN_R = 5.75    # Ø11.5 mm external minor (depth 1.25 mm)
-THREAD_LEN = 12.0      # threaded stub length outside tower
-NUT_CLEAR_R = 0.30     # 0.30 mm radial clearance for smooth off-bed fit
+THREAD_MAJ_R = 7.0
+THREAD_MIN_R = 5.75
+THREAD_LEN = 12.0
+NUT_CLEAR_R = 0.30
 
 
 def rail_specs(span_mm: int) -> dict:
@@ -92,7 +112,8 @@ def rail_specs(span_mm: int) -> dict:
     slide_span = overall - 2 * END_STOP_W
     max_pcb = slide_span - 2 * (TOWER_W + JAW_PROTRUDE)
     min_pcb = 10.0
-    logo_fs = {100: 8.8, 150: 10.2, 200: 11.0}[span_mm]
+    insert_w = {100: 74.0, 150: 88.0, 200: 96.0}[span_mm]
+    logo_fs = {100: 8.2, 150: 9.6, 200: 10.2}[span_mm]
     return {
         "span_mm": span_mm,
         "overall_mm": overall,
@@ -100,13 +121,27 @@ def rail_specs(span_mm: int) -> dict:
         "slide_span_mm": slide_span,
         "min_pcb_mm": min_pcb,
         "max_pcb_mm": max_pcb,
+        "insert_w_mm": insert_w,
         "logo_fontsize": logo_fs,
     }
 
 
+def cam_pin_xz(theta_deg: float):
+    """Exact analytical (x, z) of the cam lever's eccentric drive pin in left-tower coords."""
+    phi = math.radians(CAM_PHI0_DEG - theta_deg)
+    cx, cz = TOWER_W / 2.0, PIN_Z
+    return (cx + CAM_ECC_R * math.cos(phi), cz + CAM_ECC_R * math.sin(phi))
+
+
+def pawl_z_lift(theta_deg: float) -> float:
+    """Exact vertical pawl lift (mm) driven directly by the eccentric cam pin inside the pawl yoke slot."""
+    _, z0 = cam_pin_xz(0.0)
+    _, zt = cam_pin_xz(theta_deg)
+    return zt - z0
+
+
 def _make_serrated_bar(x_len: float, y_width: float, pitch: float, depth: float, z_peak: float, base_h: float = 2.0) -> cq.Workplane:
-    """Build a single-extrusion serrated tooth bar centered at X=0, Y=0 with peaks at z_peak."""
-    n_teeth = int(math.floor(x_len / pitch))
+    n_teeth = 2 * int(math.floor(x_len / (2.0 * pitch)))  # even count -> symmetric tooth valleys across all rail lengths!
     total_w = n_teeth * pitch
     x0 = -total_w / 2.0
     z_bot = z_peak - depth - base_h
@@ -119,57 +154,23 @@ def _make_serrated_bar(x_len: float, y_width: float, pitch: float, depth: float,
         pts.append((xm, z_peak))
         pts.append((xb, z_val))
     pts.append((x0 + total_w, z_bot))
-    return (
-        cq.Workplane("XZ")
-        .polyline(pts)
-        .close()
-        .extrude(y_width / 2.0, both=True)
-    )
+    return cq.Workplane("XZ").polyline(pts).close().extrude(y_width / 2.0, both=True)
 
 
-def make_rail_logo(span_mm: int) -> cq.Workplane:
-    """Build the flush RACKPOWER LABS multi-color AMS logo solid on the front vertical rail face (Y=-16.0..-15.2)."""
-    fs = rail_specs(span_mm)["logo_fontsize"]
-    t_rp = cq.Workplane("XY").text("RACKPOWER", fontsize=fs, distance=LOGO_DEPTH, fontPath=FONT_BOLD)
-    t_lb = cq.Workplane("XY").text("LABS", fontsize=fs, distance=LOGO_DEPTH, fontPath=FONT_SEMI)
-    bb1 = t_rp.val().BoundingBox()
-    bb2 = t_lb.val().BoundingBox()
-    gap = 0.36 * fs
-    total_w = bb1.xlen + gap + bb2.xlen
-    # Align bottoms at y=0, center combined width around x=0
-    rp_shift_x = -total_w / 2.0 - bb1.xmin
-    rp_shift_y = -bb1.ymin - 0.5 * max(bb1.ylen, bb2.ylen)
-    lb_shift_x = -total_w / 2.0 + bb1.xlen + gap - bb2.xmin
-    lb_shift_y = -bb2.ymin - 0.5 * max(bb1.ylen, bb2.ylen)
-
-    t_rp = t_rp.translate((rp_shift_x, rp_shift_y, 0.0))
-    t_lb = t_lb.translate((lb_shift_x, lb_shift_y, 0.0))
-    # Combine solids into one compound Workplane
-    solids = list(t_rp.solids().vals()) + list(t_lb.solids().vals())
-    logo_xy = cq.Workplane("XY").newObject([cq.Compound.makeCompound(solids)])
-    # Rotate from XY (extruded +Z from 0..LOGO_DEPTH) to front vertical face (Y = -RAIL_BASE_Y .. -RAIL_BASE_Y + LOGO_DEPTH)
-    # Rotating +90 deg around X maps: (x, y, z) -> (x, -z, y). Wait: we want extrusion in +Y!
-    # Rotating -90 deg around X maps: (x, y, z) -> (x, +z, -y) — upside down in Z!
-    # Instead: mirror or extrude in -Z then rotate +90 around X: (x, y, -d) -> (x, +d, y)!
-    # Let's translate Z by -LOGO_DEPTH first, then rotate +90 around X -> Y goes from 0 to +LOGO_DEPTH, Z = +y (right-side up!)
-    logo_front = (
-        logo_xy
-        .translate((0.0, 0.0, -LOGO_DEPTH))
-        .rotate((0, 0, 0), (1, 0, 0), 90.0)
-        .translate((0.0, -RAIL_BASE_Y, RAIL_BASE_H / 2.0))
-    )
-    return logo_front
-
-
-def make_rail(span_mm: int):
-    """Return (rail_body, rail_logo) for a given clear span (100, 150, 200 mm)."""
+@functools.lru_cache(maxsize=8)
+def make_rail(span_mm: int) -> cq.Workplane:
+    """
+    Build the single-color Charcoal PETG rail body for span_mm (100, 150, 200 mm):
+    - Open-ended 45-deg male dovetail so carriages slide smoothly onto the rail from either end.
+    - Top retention pockets at both ends for the removable snap-fit printed end stops.
+    - Front recessed pocket for the face-down multi-color AMS RACKPOWER LABS branding insert.
+    """
     sp = rail_specs(span_mm)
     overall = sp["overall_mm"]
     slide_span = sp["slide_span_mm"]
-
-    # 1. Main rail beam cross-section in YZ plane, extruded symmetrically along X
-    # Top of beam sits at RAIL_TOP_Z - TOOTH_DEPTH so serrated teeth rise cleanly to RAIL_TOP_Z
     z_groove = RAIL_TOP_Z - TOOTH_DEPTH
+
+    # 1. Open-ended male dovetail beam running full length
     yz_pts = [
         (-RAIL_BASE_Y, 0.0),
         (RAIL_BASE_Y, 0.0),
@@ -184,16 +185,11 @@ def make_rail(span_mm: int):
         (-RAIL_NECK_Y, RAIL_BASE_H),
         (-RAIL_BASE_Y, RAIL_BASE_H),
     ]
-    beam = (
-        cq.Workplane("YZ")
-        .polyline(yz_pts)
-        .close()
-        .extrude(overall / 2.0, both=True)
-    )
+    beam = cq.Workplane("YZ").polyline(yz_pts).close().extrude(overall / 2.0, both=True)
 
-    # 2. Serrated top teeth along usable sliding span
+    # 2. 1.5 mm pitch serrated teeth along usable sliding span (stops cleanly before end-stop pockets)
     teeth = _make_serrated_bar(
-        x_len=slide_span - 1.0,
+        x_len=slide_span - 1.5,
         y_width=2 * TOOTH_Y_HALF,
         pitch=TOOTH_PITCH,
         depth=TOOTH_DEPTH,
@@ -202,32 +198,20 @@ def make_rail(span_mm: int):
     )
     rail = beam.union(teeth)
 
-    # 3. Integrated wide outrigger feet at both ends (95 mm deep, 7 mm tall, chamfered ends)
+    # 3. Integrated 95 mm deep outrigger feet at both ends (below dovetail at Z=0..7.0 mm)
     foot_cx = overall / 2.0 - FOOT_W / 2.0
     for sx in (-1.0, 1.0):
-        # Tapered outrigger foot with 45-deg top bevels for sleekness & zero stress concentration
         foot = (
             cq.Workplane("XY")
             .rect(FOOT_W, FOOT_D)
             .extrude(FOOT_H)
-            .edges("|Z")
-            .fillet(2.5)
-            .edges(">Z")
-            .chamfer(1.2)
+            .edges("|Z").fillet(2.5)
+            .edges(">Z").chamfer(1.2)
             .translate((sx * foot_cx, 0.0, 0.0))
         )
         rail = rail.union(foot)
-        # End-stop lip above the dovetail so carriages cannot slide off
-        stop_cx = sx * (overall / 2.0 - END_STOP_W / 2.0)
-        stop = (
-            cq.Workplane("XY")
-            .rect(END_STOP_W, 2 * RAIL_TOP_Y - 2.0)
-            .extrude(RAIL_TOP_Z + 2.0 - RAIL_BASE_H)
-            .translate((stop_cx, 0.0, RAIL_BASE_H))
-        )
-        rail = rail.union(stop)
 
-    # 4. 1.0 mm underside recesses for optional stick-on rubber feet (Ø8 mm at 4 corners, 45-deg chamfered roof)
+    # 4. Underside 1.0 mm recesses for optional stick-on rubber feet
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
             recess = (
@@ -238,41 +222,176 @@ def make_rail(span_mm: int):
             )
             rail = rail.cut(recess)
 
-    # 5. Flush AMS RACKPOWER LABS logo inlay (boolean cut from rail body -> 0.0 mm overlap)
-    logo = make_rail_logo(span_mm)
-    rail_body = rail.cut(logo)
-    return rail_body, logo
+    # 5. End-stop positive-retention pockets on top of both rail ends (open at top -> zero overhang!)
+    for sx in (-1.0, 1.0):
+        px = sx * (overall / 2.0 - STOP_POCKET_X_OFF)
+        pkt = (
+            cq.Workplane("XY")
+            .rect(STOP_POCKET_LEN_X, STOP_POCKET_W_Y)
+            .extrude(STOP_POCKET_DEPTH + 1.0)
+            .translate((px, 0.0, z_groove - STOP_POCKET_DEPTH))
+        )
+        rail = rail.cut(pkt)
+
+    # 6. Front recessed pocket for the snap-in face-down branding insert (45-deg chamfered roof -> support-free!)
+    pw = sp["insert_w_mm"] + 2 * INSERT_CLEAR
+    ph = INSERT_H + 2 * INSERT_CLEAR
+    pd = INSERT_T + 0.05
+    # Pocket in YZ plane extruded along X, with 45-deg top/bottom chamfers inside? Keep straight depth 2.05 mm
+    # (2.05 mm horizontal roof on vertical front wall bridges effortlessly or add 0.8 mm 45-deg top bevel!)
+    p_pts = [
+        (-RAIL_BASE_Y - 0.5, RAIL_BASE_H / 2.0 - ph / 2.0),
+        (-RAIL_BASE_Y + pd,  RAIL_BASE_H / 2.0 - ph / 2.0),
+        (-RAIL_BASE_Y + pd,  RAIL_BASE_H / 2.0 + ph / 2.0 - 0.8),
+        (-RAIL_BASE_Y + pd - 0.8, RAIL_BASE_H / 2.0 + ph / 2.0),
+        (-RAIL_BASE_Y - 0.5, RAIL_BASE_H / 2.0 + ph / 2.0),
+    ]
+    pocket = cq.Workplane("YZ").polyline(p_pts).close().extrude(pw / 2.0, both=True)
+    rail = rail.cut(pocket)
+
+    return rail
+
+
+@functools.lru_cache(maxsize=8)
+def make_branding_insert(span_mm: int):
+    """
+    Build the separately printed, FACE-DOWN multi-color AMS branding insert (insert_body, insert_logo)
+    in PRINT ORIENTATION (flat on Z=0, logo flush on Z=0..0.60 mm = first 3 layers only!).
+    When flipped upright and pressed into the rail's front pocket (Y=-16.0), it reads RACKPOWER LABS left-to-right!
+    """
+    sp = rail_specs(span_mm)
+    iw = sp["insert_w_mm"]
+    ih = INSERT_H
+    it = INSERT_T
+    fs = sp["logo_fontsize"]
+
+    # Plate with matching 0.8 mm 45-deg bevel on top-back edge (Z=it, Y=+ih/2) so it keys into the rail pocket
+    # Print orientation: front visible face is Z=0, back face is Z=it; X is along rail, Y is vertical (+Y = up on rail)
+    # Wait: when we flip the face-down plate onto the rail's -Y face:
+    #   Rotating +90 deg around X maps (x, y, z) -> (x, -z, y).
+    #   Wait: z=0 (bed face) -> y=0 (front face!), z=+it -> y=-it (sticks OUT instead of IN!).
+    #   Instead, rotate -90 deg around X: (x, y, z) -> (x, +z, -y):
+    #     z=0 (bed face) -> y=0 (front face!), z=+it -> y=+it (goes INTO rail pocket!), y -> -z (upside down in Z).
+    #   So if we mirror the text in Y on the Z=0 print face, rotating -90 deg around X makes it read RIGHT-SIDE UP and LEFT-TO-RIGHT!
+    yz_plate = [
+        (-ih / 2.0, 0.0),
+        ( ih / 2.0, 0.0),
+        ( ih / 2.0, it),
+        (-ih / 2.0 + 0.8, it),
+        (-ih / 2.0, it - 0.8),
+    ]
+    plate_raw = cq.Workplane("YZ").polyline(yz_plate).close().extrude(iw / 2.0, both=True)
+
+    # Build Rajdhani Bold "RACKPOWER" + SemiBold "LABS" at Z = 0..INSERT_LOGO_DEPTH, mirrored in Y for face-down printing!
+    t_rp = cq.Workplane("XY").text("RACKPOWER", fontsize=fs, distance=INSERT_LOGO_DEPTH, fontPath=FONT_BOLD)
+    t_lb = cq.Workplane("XY").text("LABS", fontsize=fs, distance=INSERT_LOGO_DEPTH, fontPath=FONT_SEMI)
+    bb1, bb2 = t_rp.val().BoundingBox(), t_lb.val().BoundingBox()
+    gap = 0.36 * fs
+    total_w = bb1.xlen + gap + bb2.xlen
+    rp_x = -total_w / 2.0 - bb1.xmin
+    rp_y = -bb1.ymin - 0.5 * max(bb1.ylen, bb2.ylen)
+    lb_x = -total_w / 2.0 + bb1.xlen + gap - bb2.xmin
+    lb_y = -bb2.ymin - 0.5 * max(bb1.ylen, bb2.ylen)
+
+    solids = list(t_rp.translate((rp_x, rp_y, 0.0)).solids().vals()) + list(t_lb.translate((lb_x, lb_y, 0.0)).solids().vals())
+    logo_upright = cq.Workplane("XY").newObject([cq.Compound.makeCompound(solids)])
+    # Mirror across XZ plane (y -> -y) so that rotating -90 around X into the rail pocket makes it upright & left-to-right!
+    logo_facedown = logo_upright.mirror("XZ")
+    plate_body = plate_raw.cut(logo_facedown)
+    return plate_body, logo_facedown
+
+
+def orient_insert_for_assembly(shape: cq.Workplane) -> cq.Workplane:
+    """Transform face-down branding insert from print coords (Z=0..2) into the rail's front pocket (Y=-16.0..-14.0)."""
+    return (
+        shape
+        .rotate((0, 0, 0), (1, 0, 0), -90.0)
+        .translate((0.0, -RAIL_BASE_Y, RAIL_BASE_H / 2.0))
+    )
+
+
+@functools.lru_cache(maxsize=2)
+def make_end_stop() -> cq.Workplane:
+    """
+    Removable, positively retained printed End-Stop Clip (Charcoal PETG, 2x per kit).
+    Built in assembly coords for the LEFT rail end (X = 0 at rail end face, wraps inward X = 0..END_STOP_W,
+    closed end cap at X = -STOP_CAP_T..0).
+    Positive retention: integral compliant PETG top snap-latch with a downward locking lug that clicks
+    into the rail's top retaining pocket (X = STOP_POCKET_X_OFF = 3.6 mm).
+    Prints flat on its closed outer cap face (X = -STOP_CAP_T) -> 100% support-free!
+    """
+    c = CLEARANCE_SLIDE
+    z_groove = RAIL_TOP_Z - TOOTH_DEPTH
+    outer_y = RAIL_TOP_Y + 3.0   # 19.5 mm half-width
+    top_z = z_groove + 3.0       # 23.65 mm
+
+    # 1. Outer C-body wrapping the male dovetail from X = -STOP_CAP_T to X = +END_STOP_W
+    outer_pts = [
+        (-outer_y, TOWER_Z_BOT),
+        ( outer_y, TOWER_Z_BOT),
+        ( outer_y, top_z - 1.5),
+        ( outer_y - 1.5, top_z),
+        (-(outer_y - 1.5), top_z),
+        (-outer_y, top_z - 1.5),
+    ]
+    body = (
+        cq.Workplane("YZ")
+        .polyline(outer_pts)
+        .close()
+        .extrude(END_STOP_W + STOP_CAP_T)
+        .translate((-STOP_CAP_T, 0.0, 0.0))
+    )
+
+    # 2. Cut dovetail channel from X = 0 to X = END_STOP_W + 1 (leaving closed cap at X = -STOP_CAP_T..0!)
+    cut_pts = [
+        (-(RAIL_NECK_Y + c), TOWER_Z_BOT - 1.0),
+        (-(RAIL_NECK_Y + c), RAIL_BASE_H),
+        (-(RAIL_TOP_Y + c),  RAIL_BASE_H + RAIL_DOVE_H + c),
+        (-(RAIL_TOP_Y + c),  z_groove + c),
+        ( (RAIL_TOP_Y + c),  z_groove + c),
+        ( (RAIL_TOP_Y + c),  RAIL_BASE_H + RAIL_DOVE_H + c),
+        ( (RAIL_NECK_Y + c), RAIL_BASE_H),
+        ( (RAIL_NECK_Y + c), TOWER_Z_BOT - 1.0),
+    ]
+    chan = (
+        cq.Workplane("YZ")
+        .polyline(cut_pts)
+        .close()
+        .extrude(END_STOP_W + 2.0)
+        .translate((0.0, 0.0, 0.0))
+    )
+    stop = body.cut(chan)
+
+    # 3. Cut two narrow side relief slots flanking the top snap-latch finger (Y = +-4.8 mm, 1.0 mm wide)
+    #    so the central 8.2 mm wide top finger flexes elastically up by 1.5 mm when sliding onto the rail!
+    for sy in (-1.0, 1.0):
+        slot = (
+            cq.Workplane("XY")
+            .rect(END_STOP_W + 1.0, 1.0)
+            .extrude(5.0)
+            .translate((END_STOP_W / 2.0 + 0.5, sy * 4.8, z_groove - 0.5))
+        )
+        stop = stop.cut(slot)
+
+    # 4. Integral downward snap-locking lug underneath the top finger, seating positively inside rail pocket!
+    #    Rail pocket is at X = STOP_POCKET_X_OFF +- 1.8 (1.8..5.4 mm), Y = +-4.5, Z = z_groove - 1.8 .. z_groove
+    #    Lug is 3.0 mm long in X (with 45-deg entry ramp on +X side!), 8.0 mm wide in Y, 1.5 mm deep -> 0.3 mm clearance all around!
+    lug_pts = [
+        (STOP_POCKET_X_OFF - 1.4, z_groove + 0.5),
+        (STOP_POCKET_X_OFF - 1.4, z_groove - 1.45),
+        (STOP_POCKET_X_OFF + 0.5, z_groove - 1.45),
+        (STOP_POCKET_X_OFF + 1.5, z_groove + 0.5),  # 45-deg lead-in ramp!
+    ]
+    lug = cq.Workplane("XZ").polyline(lug_pts).close().extrude(4.0, both=True)
+    stop = stop.union(lug)
+    return stop
 
 
 def _make_detent_ring(n_teeth: int, r_in: float, r_out: float, h: float) -> cq.Workplane:
-    """Create a 24-tooth (15 deg) radial triangular detent ring in the YZ plane, extruding +X from 0 to h."""
-    # Each tooth is a radial wedge prism on the +X face, built cleanly in XY then rotated to YZ
-    # Wait: building in XY (protruding +Z from 0..h) then rotating to YZ (protruding +X) is super clean!
     wedges = []
     dtheta = 2.0 * math.pi / n_teeth
     for i in range(n_teeth):
-        th0 = i * dtheta
         th_mid = (i + 0.5) * dtheta
-        th1 = (i + 1.0) * dtheta
-        # Build a triangular-section radial ridge by lofting inner arc-chord to outer arc-chord
-        # Simpler & super fast: 6-vertex solid prism (inner triangle at r_in -> outer triangle at r_out)
-        # Base at z=-0.4 (buried inside parent solid for clean union), peak at z=h
-        w_in0 = (r_in * math.cos(th0), r_in * math.sin(th0))
-        w_inm = (r_in * math.cos(th_mid), r_in * math.sin(th_mid))
-        w_in1 = (r_in * math.cos(th1), r_in * math.sin(th1))
-        w_out0 = (r_out * math.cos(th0), r_out * math.sin(th0))
-        w_outm = (r_out * math.cos(th_mid), r_out * math.sin(th_mid))
-        w_out1 = (r_out * math.cos(th1), r_out * math.sin(th1))
-
-        # Build by lofting two wires (at r_in and r_out)
-        # Actually, a tiny tangential plane at th_mid extruded radially is exact and 10x faster!
-        chord_in = r_in * dtheta * 0.92
-        chord_out = r_out * dtheta * 0.92
-        # Use radial loft between two small triangles
-        p_in = cq.Workplane("XZ").transformed(offset=(0, 0, r_in)).polyline([
-            (-chord_in / 2.0, -0.35), (chord_in / 2.0, -0.35), (0.0, h)
-        ]).close()
-        # Even simpler: uniform triangular ridge of width = r_in * dtheta * 0.95 extruded radially from r_in to r_out!
         ridge_w = r_in * dtheta * 0.94
         ridge = (
             cq.Workplane("YZ")
@@ -283,61 +402,49 @@ def _make_detent_ring(n_teeth: int, r_in: float, r_out: float, h: float) -> cq.W
             .rotate((0, 0, 0), (0, 0, 1), math.degrees(th_mid))
         )
         wedges.append(ridge.val())
-    comp = cq.Compound.makeCompound(wedges)
-    return cq.Workplane("XY").newObject([comp])
+    return cq.Workplane("XY").newObject([cq.Compound.makeCompound(wedges)])
 
 
+@functools.lru_cache(maxsize=2)
 def make_tower() -> cq.Workplane:
-    """
-    Build the shared Sliding Tower in assembly coords (X = 0..TOWER_W, Y centered, Z = TOWER_Z_BOT..78.5).
-    - Inner face (facing PCB) is at X = TOWER_W (carries the 15-deg detent ring).
-    - Outer face is at X = 0 (knurled nut clamps against X = 0).
-    - Pure 2D YZ profile extruded along X = 0..TOWER_W -> 100% support-free when printed flat on X=0!
-    """
+    """Shared Sliding Tower (Charcoal PETG, 2x per kit). Prints flat on X=0 with zero supports."""
     c = CLEARANCE_SLIDE
-    # Outer silhouette of tower in YZ plane
-    outer_y_bot = RAIL_TOP_Y + 4.5  # 21.0 mm half-width (42 mm wide base)
-    outer_y_top = 13.5              # 27 mm wide upper column around Ø14.5 axle bore
+    outer_y_bot = RAIL_TOP_Y + 4.5  # 21.0 mm half-width
+    outer_y_top = 13.5
     top_z = JAW_AXIS_Z + 13.5       # 78.5 mm
 
     outer_pts = [
         (-outer_y_bot, TOWER_Z_BOT),
-        (outer_y_bot, TOWER_Z_BOT),
-        (outer_y_bot, 29.0),
-        (outer_y_top, 39.0),
-        (outer_y_top, top_z - 3.0),
-        (outer_y_top - 3.0, top_z),
+        ( outer_y_bot, TOWER_Z_BOT),
+        ( outer_y_bot, 39.0),
+        ( outer_y_top, 49.0),
+        ( outer_y_top, top_z - 3.0),
+        ( outer_y_top - 3.0, top_z),
         (-(outer_y_top - 3.0), top_z),
         (-outer_y_top, top_z - 3.0),
-        (-outer_y_top, 39.0),
-        (-outer_y_bot, 29.0),
+        (-outer_y_top, 49.0),
+        (-outer_y_bot, 39.0),
     ]
-    tower = (
-        cq.Workplane("YZ")
-        .polyline(outer_pts)
-        .close()
-        .extrude(TOWER_W)
-    )
+    tower = cq.Workplane("YZ").polyline(outer_pts).close().extrude(TOWER_W)
 
-    # Cut dovetail channel + central cam/pawl bay (pure 2D YZ cutout extruded through X!)
-    # Dovetail profile with +c clearance on all faces
+    # Dovetail channel + central cam/pawl bay (pure 2D YZ cutout extruded along X)
     dove_z_bot = TOWER_Z_BOT - 1.0
     dove_z_flare = RAIL_BASE_H + RAIL_DOVE_H + c
     dove_z_top = RAIL_TOP_Z + c
-    bay_z_top = PIN_Z + 8.5  # 40.0 mm (full clearance for cam lever unlocked swing)
+    bay_z_top = PIN_Z + 11.5 # 49.0 mm (full clearance for cam lever neck throughout 0..45 deg)
     cut_pts = [
         (-(RAIL_NECK_Y + c), dove_z_bot),
         (-(RAIL_NECK_Y + c), RAIL_BASE_H),
-        (-(RAIL_TOP_Y + c), dove_z_flare),
-        (-(RAIL_TOP_Y + c), dove_z_top),
-        (-BAY_Y_HALF, dove_z_top),
-        (-BAY_Y_HALF, bay_z_top),
-        (BAY_Y_HALF, bay_z_top),
-        (BAY_Y_HALF, dove_z_top),
-        (RAIL_TOP_Y + c, dove_z_top),
-        (RAIL_TOP_Y + c, dove_z_flare),
-        (RAIL_NECK_Y + c, RAIL_BASE_H),
-        (RAIL_NECK_Y + c, dove_z_bot),
+        (-(RAIL_TOP_Y + c),  dove_z_flare),
+        (-(RAIL_TOP_Y + c),  dove_z_top),
+        (-BAY_Y_HALF,        dove_z_top),
+        (-BAY_Y_HALF,        bay_z_top),
+        ( BAY_Y_HALF,        bay_z_top),
+        ( BAY_Y_HALF,        dove_z_top),
+        ( (RAIL_TOP_Y + c),  dove_z_top),
+        ( (RAIL_TOP_Y + c),  dove_z_flare),
+        ( (RAIL_NECK_Y + c), RAIL_BASE_H),
+        ( (RAIL_NECK_Y + c), dove_z_bot),
     ]
     channel = (
         cq.Workplane("YZ")
@@ -348,7 +455,7 @@ def make_tower() -> cq.Workplane:
     )
     tower = tower.cut(channel)
 
-    # Upper horizontal axle bore along X (at Y=0, Z=JAW_AXIS_Z)
+    # Upper axle bore along X
     axle_bore = (
         cq.Workplane("YZ")
         .center(0.0, JAW_AXIS_Z)
@@ -358,15 +465,13 @@ def make_tower() -> cq.Workplane:
     )
     tower = tower.cut(axle_bore)
 
-    # Cam lever pivot pin bore along Y (at X=TOWER_W/2, Z=PIN_Z), teardrop roof for 100% support-free printing
-    # Note: when printed flat on X=0, print-up is +X! So teardrop peak points toward +X!
+    # Cam lever pivot pin teardrop bore along Y (peak toward +X = print UP)
     r_pin = PIN_BORE_D / 2.0
-    # Teardrop in XZ plane (peak at +X)
     td_pts = []
     for k in range(24):
-        ang = math.radians(45.0 + k * (270.0 / 23.0))  # from +45 deg around through -X to +315 deg
+        ang = math.radians(45.0 + k * (270.0 / 23.0))
         td_pts.append((r_pin * math.cos(ang), r_pin * math.sin(ang)))
-    td_pts.append((r_pin * math.sqrt(2.0), 0.0))  # 45-deg peak toward +X
+    td_pts.append((r_pin * math.sqrt(2.0), 0.0))
     pin_bore = (
         cq.Workplane("XZ")
         .polyline(td_pts)
@@ -376,170 +481,187 @@ def make_tower() -> cq.Workplane:
     )
     tower = tower.cut(pin_bore)
 
-    # 15-deg detent ring on INNER face (X = TOWER_W, facing +X -> straight UP when printed on X=0!)
-    detent_xy = _make_detent_ring(DETENT_N, DETENT_R_IN, DETENT_R_OUT, DETENT_H)
-    # Rotate XY (+Z) to YZ (+X): rotate +90 deg around Y maps (x, y, z) -> (z, y, -x)
+    # 15-deg Hirth detent ring on INNER face (X = TOWER_W)
     detent_yz = (
-        detent_xy
+        _make_detent_ring(DETENT_N, DETENT_R_IN, DETENT_R_OUT, DETENT_H)
         .rotate((0, 0, 0), (0, 1, 0), 90.0)
         .translate((TOWER_W, 0.0, JAW_AXIS_Z))
     )
-    tower = tower.union(detent_yz)
-    return tower
+    return tower.union(detent_yz)
 
 
+@functools.lru_cache(maxsize=2)
 def make_pawl() -> cq.Workplane:
     """
-    Toothed locking pawl (1.5 mm pitch teeth on bottom, smooth cam follower top,
-    side tabs to stay captured inside tower bay).
-    Assembly coords: centered at X=TOWER_W/2, Y=0, bottom tooth valleys at Z=RAIL_TOP_Z - TOOTH_DEPTH.
+    Positive-Retraction Toothed Locking Pawl (Safety Orange PETG, 2x per kit).
+    - Bottom toothed foot spans Y = -5.4 .. +5.4 (7 teeth at 1.5 mm pitch).
+    - Back vertical yoke wall (Y = +0.6 .. +5.4, 4.8 mm thick) contains a horizontal stadium slot
+      that captures the cam lever's integral Ø3.6 mm eccentric drive pin.
+    - Prints flat on its Y = +5.4 face (front foot steps inward -> 100% support-free!).
+    Assembly coords: LOCKED position (theta = 0 deg, bottom tooth peaks at Z = RAIL_TOP_Z - TOOTH_DEPTH).
     """
-    # Bottom teeth engage rail serrations (slightly shifted by half-pitch so peaks drop into valleys)
-    pawl_h = 5.2
-    z_bot_peak = RAIL_TOP_Z - TOOTH_DEPTH
-    z_top = z_bot_peak + pawl_h
-    n_teeth = 7
+    cx = TOWER_W / 2.0
+    _, z_pin0 = cam_pin_xz(0.0)  # 28.331 mm
+    z_bot_peak = RAIL_TOP_Z - TOOTH_DEPTH  # 20.65 mm
+    z_foot_top = 24.4                      # clears cam lever body above Z = 25.0 mm
+    z_yoke_top = z_pin0 + PAWL_SLOT_H / 2.0 + 1.15  # 33.52 mm -> rises to 34.90 mm at 45 deg (< pivot pin bot 35.10 mm!)
+
+    n_teeth = PAWL_N_TEETH
     pitch = TOOTH_PITCH
     total_x = n_teeth * pitch  # 10.5 mm
-    x0 = -total_x / 2.0
-    pts = [(x0 - 0.75, z_top), (x0 - 0.75, z_bot_peak + TOOTH_DEPTH)]
-    for i in range(n_teeth):
-        xa = x0 + i * pitch
-        xm = xa + 0.5 * pitch
-        xb = xa + pitch
-        if i == 0:
-            pts.append((xa, z_bot_peak + TOOTH_DEPTH))
-        pts.append((xm, z_bot_peak))
-        pts.append((xb, z_bot_peak + TOOTH_DEPTH))
-    pts.append((x0 + total_x + 0.75, z_bot_peak + TOOTH_DEPTH))
-    pts.append((x0 + total_x + 0.75, z_top))
+    half_x = total_x / 2.0 + 2.75 # 8.00 mm (16.0 mm wide yoke to cleanly surround 13.0 mm slot!)
 
-    pawl = (
+    # Helper to build bottom tooth polyline from left to right
+    def tooth_pts(z_top_val):
+        x0 = -total_x / 2.0
+        pts = [(-half_x, z_top_val), (-half_x, z_bot_peak + TOOTH_DEPTH)]
+        for i in range(n_teeth):
+            xa = x0 + i * pitch
+            xm = xa + 0.5 * pitch
+            xb = xa + pitch
+            if i == 0:
+                pts.append((xa, z_bot_peak + TOOTH_DEPTH))
+            pts.append((xm, z_bot_peak))
+            pts.append((xb, z_bot_peak + TOOTH_DEPTH))
+        pts.append((half_x, z_bot_peak + TOOTH_DEPTH))
+        pts.append((half_x, z_top_val))
+        return pts
+
+    # 1. Back yoke wall with teeth: Y = +0.6 .. +5.4 (extrude in -Y from Y=+5.4 by +4.8 mm -> XZ normal is -Y!)
+    yoke = (
         cq.Workplane("XZ")
-        .polyline(pts)
+        .polyline(tooth_pts(z_yoke_top))
         .close()
-        .extrude(PAWL_Y_W / 2.0, both=True)
-        .translate((TOWER_W / 2.0, 0.0, 0.0))
+        .extrude(4.8)
+        .translate((cx, 5.4, 0.0))
     )
+
+    # 2. Front toothed foot extension (Y = -5.4 .. +1.0, low profile below cam lever!)
+    foot = (
+        cq.Workplane("XZ")
+        .polyline(tooth_pts(z_foot_top))
+        .close()
+        .extrude(6.4)
+        .translate((cx, 1.0, 0.0))
+    )
+    pawl = yoke.union(foot)
+
+    # 3. Cut horizontal stadium drive slot in the back yoke wall centered at (cx, z_pin0)
+    r_sl = PAWL_SLOT_H / 2.0
+    dx_sl = (PAWL_SLOT_W - PAWL_SLOT_H) / 2.0
+    slot_2d = (
+        cq.Workplane("XZ")
+        .moveTo(-dx_sl, -r_sl)
+        .lineTo(dx_sl, -r_sl)
+        .threePointArc((dx_sl + r_sl, 0.0), (dx_sl, r_sl))
+        .lineTo(-dx_sl, r_sl)
+        .threePointArc((-dx_sl - r_sl, 0.0), (-dx_sl, -r_sl))
+        .close()
+        .extrude(6.0)
+        .translate((cx, 6.0, z_pin0))
+    )
+    pawl = pawl.cut(slot_2d)
     return pawl
 
 
+@functools.lru_cache(maxsize=2)
 def make_cam_lever() -> cq.Workplane:
     """
-    One-finger over-center cam-lock lever (orange PETG).
-    Assembly coords (LOCKED position, handle flipped down on outer -X side):
-      - Pivots around Y-axis at (X=TOWER_W/2, Z=PIN_Z).
-      - Eccentric cam lobe presses down on pawl top (Z = 25.85 mm -> radius from PIN_Z=31.5 is 5.65 mm).
-      - Over-center bump: radius peaks at 5.95 mm just before locked stop, settling on 5.65 mm flat so it stays locked!
-      - Unlocked (flipped UP 95 deg): cam radius drops to 3.8 mm so pawl retracts >1.8 mm clear of rail teeth.
+    One-Finger Positive-Retraction Cam-Lock Lever (Safety Orange PETG, 2x per kit).
+    - Main lever + ergonomic handle sits in front half of bay (Y = -5.2 .. +0.2, 5.4 mm thick).
+    - Integral Ø3.6 mm eccentric drive pin protrudes in +Y (Y = +0.2 .. +5.0) into the pawl's horizontal yoke slot!
+    - Prints flat on Y = -5.2 face (+Y is print UP -> drive pin extrudes straight UP, 100% support-free!).
+    Assembly coords: LOCKED position (theta = 0 deg, handle pointing -X at -10 deg, tip clear of rail).
     """
     cx, cz = TOWER_W / 2.0, PIN_Z
-    # Build in XZ plane around (0, 0), extrude in Y = +-5.5 mm (11.0 mm wide, fits inside BAY_Y_HALF=9.5 with ease)
-    # Cam profile (polar around pivot):
-    #   - Bottom locked flat at z = -5.65 mm (slightly past 6 o'clock over-center)
-    #   - Over-center peak at angle -70 deg (radius 5.95 mm)
-    #   - Unlocked back face at +X/+Z (radius 3.8 mm)
-    #   - Ergonomic handle extending toward -X (outer side of tower) and slightly down (-Z)
+    # Lever profile in XZ around pivot (0, 0): compact 21 mm thumb handle pointing -X, slightly down (-10 deg)
+    # Bottom of hub clears pawl's front foot (z_foot_top = 24.4 -> rel z = -7.1 mm; hub bottom is at rel z = -5.2 mm -> +1.9 mm clear!)
     pts = [
-        (-22.5, -4.6),
-        (-24.0, -2.0),
-        (-22.0, 1.4),
-        (-13.5, 2.2),
-        (-7.5, 1.8),
-        (-3.5, 3.6),
-        (0.0, 3.9),
-        (3.6, 2.6),
-        (3.8, -1.0),
-        (2.4, -5.45),     # over-center nose (r = 5.95)
-        (0.4, -5.65),     # locked flat right
-        (-2.0, -5.65),    # locked flat left
-        (-5.2, -3.5),
-        (-14.0, -4.2),
+        (-18.0, -5.6),
+        (-19.2, -3.2),
+        (-17.8, -0.4),
+        (-11.0,  1.2),
+        ( -5.0,  3.2),
+        (  0.0,  4.4),
+        (  4.2,  3.0),
+        (  4.4, -2.5),
+        (  3.2, -9.2),
+        ( -2.2, -9.2),
+        ( -5.6, -4.4),
+        (-13.0, -5.0),
     ]
+    # XZ normal is -Y, so extrude(5.4) from Y=+0.2 spans Y = -5.2 .. +0.2!
     lever = (
         cq.Workplane("XZ")
         .polyline(pts)
         .close()
-        .extrude(5.5, both=True)
+        .extrude(5.4)
+        .translate((0.0, 0.2, 0.0))
     )
-    # Cut pivot bore
-    bore = (
-        cq.Workplane("XZ")
-        .circle(PIN_BORE_D / 2.0)
-        .extrude(7.0, both=True)
-    )
-    lever = lever.cut(bore)
-    # Add finger grip ribs on the handle
-    for rx in (-20.0, -17.5, -15.0):
+    # Finger grip ribs on handle top
+    for rx in (-16.0, -13.8, -11.6):
         rib = (
             cq.Workplane("XZ")
-            .center(rx, 2.2)
-            .circle(0.8)
-            .extrude(5.5, both=True)
+            .center(rx, -0.2)
+            .circle(0.75)
+            .extrude(5.4)
+            .translate((0.0, 0.2, 0.0))
         )
         lever = lever.union(rib)
 
+    # Integral eccentric drive pin at (CAM_ECC_R*cos(phi0), CAM_ECC_R*sin(phi0)), protruding Y = -0.2 .. +5.0!
+    phi0 = math.radians(CAM_PHI0_DEG)
+    px, pz = CAM_ECC_R * math.cos(phi0), CAM_ECC_R * math.sin(phi0)
+    drive_pin = (
+        cq.Workplane("XZ")
+        .center(px, pz)
+        .circle(CAM_DRIVE_PIN_D / 2.0)
+        .extrude(-5.2)   # -5.2 along XZ normal (-Y) -> +5.2 in +Y! From Y=-0.2 to Y=+5.0!
+        .translate((0.0, -0.2, 0.0))
+    )
+    lever = lever.union(drive_pin)
+
+    # Cut pivot bore along Y through main lever
+    bore = (
+        cq.Workplane("XZ")
+        .circle(PIN_BORE_D / 2.0)
+        .extrude(14.0, both=True)
+    )
+    lever = lever.cut(bore)
     return lever.translate((cx, 0.0, cz))
 
 
+@functools.lru_cache(maxsize=2)
 def make_pivot_pin() -> cq.Workplane:
-    """
-    Printed pivot pin (along Y in assembly, length 43 mm) with a flat bottom for horizontal printing
-    (maximum shear strength, 100% support-free) and a small retaining head.
-    """
+    """Flat-bottomed printed pivot pin (Charcoal PETG, 2x per kit). Prints flat on D-bottom -> zero supports."""
     pin_len = 2 * (RAIL_TOP_Y + 4.5) + 1.0  # 43.0 mm
     r = PIN_D / 2.0
-    # Flat-bottomed D-circle profile in XZ plane
     pts = []
     for k in range(25):
         ang = math.radians(-55.0 + k * (290.0 / 24.0))
         pts.append((r * math.cos(ang), r * math.sin(ang)))
-    pin = (
-        cq.Workplane("XZ")
-        .polyline(pts)
-        .close()
-        .extrude(pin_len / 2.0, both=True)
-    )
-    # Small retaining head at +Y end
+    pin = cq.Workplane("XZ").polyline(pts).close().extrude(pin_len / 2.0, both=True)
     head = (
         cq.Workplane("XZ")
         .circle(r + 1.2)
         .extrude(-2.2)
         .translate((0.0, pin_len / 2.0, 0.0))
     )
-    # Clip head bottom flush with pin flat
     flat_z = r * math.sin(math.radians(-55.0))
-    clip = (
-        cq.Workplane("XY")
-        .rect(20.0, 60.0)
-        .extrude(10.0)
-        .translate((0.0, 0.0, flat_z - 10.0))
-    )
-    pin = pin.union(head).cut(clip)
-    return pin.translate((TOWER_W / 2.0, 0.0, PIN_Z))
+    clip = cq.Workplane("XY").rect(20.0, 60.0).extrude(10.0).translate((0.0, 0.0, flat_z - 10.0))
+    return pin.union(head).cut(clip).translate((TOWER_W / 2.0, 0.0, PIN_Z))
 
 
-def _make_trapezoidal_thread(major_r: float, minor_r: float, pitch: float, length: float, internal: bool = False) -> cq.Workplane:
-    """
-    Build a clean, watertight, 45-deg-flank printable trapezoidal thread along +Z from Z=0..length.
-    Uses a helical sweep of a trapezoidal ridge (external) or groove cutter (internal).
-    """
-    # Core cylinder + helical ridge
+def _make_trapezoidal_thread(major_r: float, minor_r: float, pitch: float, length: float) -> cq.Workplane:
+    """Clean, watertight, 45-deg-flank printable trapezoidal thread along +Z from Z=0..length."""
     depth = major_r - minor_r
-    # 45-deg flanks: crest width = 0.25*pitch, root width = 0.25*pitch + 2*depth? Check:
-    # With pitch=2.5, depth=1.0 -> 2*depth = 2.0, leaving 0.50 crest/root! Let's use depth=0.95 for crisp crest.
-    d = min(depth, 0.34 * pitch)   # 0.85 mm depth -> root = 2.20 mm < pitch 2.50 mm (zero self-intersection!)
+    d = min(depth, 0.34 * pitch)   # 0.85 mm depth -> root = 2.20 mm < pitch 2.50 mm (zero self-intersection)
     r_core = major_r - d
     crest = 0.20 * pitch
-    root = crest + 2.0 * d  # 45-deg printable flanks!
-
-    # Start helix slightly below 0 and end slightly above length, then trim cleanly to [0, length]
+    root = crest + 2.0 * d
     h_start = -pitch
     h_total = length + 2.0 * pitch
     helix = cq.Wire.makeHelix(pitch=pitch, height=h_total, radius=r_core, center=(0, 0, h_start))
-
-    # Profile in XZ plane at (r_core, 0, h_start)
-    # Slight overlap (0.25 mm) into core cylinder for guaranteed manifold union
     prof_pts = [
         (r_core - 0.25, h_start - root / 2.0),
         (major_r,       h_start - crest / 2.0),
@@ -550,104 +672,74 @@ def _make_trapezoidal_thread(major_r: float, minor_r: float, pitch: float, lengt
     ridge = cq.Solid.sweep(cq.Face.makeFromWires(prof_wire), helix, isFrenet=True)
     core = cq.Workplane("XY").circle(r_core).extrude(h_total).translate((0, 0, h_start))
     full = core.union(cq.Workplane("XY").newObject([ridge]))
-
-    # Trim cleanly to Z in [0, length]
     box = cq.Workplane("XY").circle(major_r + 2.0).extrude(length)
     return full.intersect(box)
 
 
+@functools.lru_cache(maxsize=2)
 def make_jaw() -> cq.Workplane:
     """
     360-deg Rotating V-Groove Jaw with Compliant PETG Bow-S Flexure, 15-deg Detent Collar,
-    and M14x2.5 Printable Thread.
-    Assembly coords (left carriage):
-      - Tower sits at X = 0 .. TOWER_W (18.0 mm).
-      - Threaded stub extends from X = -THREAD_LEN (-12.0) to X = 0.
-      - Smooth Ø14.0 axle passes through tower X = 0 .. TOWER_W.
-      - 15-deg detent collar sits at X = TOWER_W .. TOWER_W + 2.0 (teeth face -X into tower's +X detent).
-      - Compliant S-flexure + 26 mm V-groove jaw head extends from X = TOWER_W + 2.0 to X = TOWER_W + JAW_PROTRUDE + 0.8.
-        (PCB seats inside V-groove at X = TOWER_W + JAW_PROTRUDE = 26.0 mm; jaw front face at X = 26.8 mm).
-      - Clipped flat at Z = JAW_AXIS_Z +- JAW_THICK/2 (+-6.0 mm) so the entire jaw prints flat on Z with ZERO supports!
+    and M14x2.5 Printable Thread (Charcoal PETG, 2x per kit).
+    Round 2 V-groove: 0.95 mm deep, 0.60 mm flat root, 90 deg -> 0.45 mm nominal face overlap on 1.60 mm PCB
+    (>= 0.50 mm nominal clearance to J3, TP12, and all 75 test points!).
     """
-    # 1. Build in local coords centered at Z=0, Y=0, with X=0 at tower outer face
-    # Smooth axle + detent collar hub (X = 0 .. TOWER_W + 2.0)
-    axle = (
-        cq.Workplane("YZ")
-        .circle(AXLE_D / 2.0)
-        .extrude(TOWER_W + 2.2)
-    )
-    # Threaded stub (X = -THREAD_LEN .. -0.4) with clean minor-diameter relief neck into axle (no tangent seam!)
+    axle = cq.Workplane("YZ").circle(AXLE_D / 2.0).extrude(TOWER_W + 2.2)
     th_z = _make_trapezoidal_thread(THREAD_MAJ_R, THREAD_MIN_R, THREAD_PITCH, THREAD_LEN - 0.4)
     th_x = th_z.rotate((0, 0, 0), (0, 1, 0), -90.0).translate((-0.4, 0.0, 0.0))
     neck = cq.Workplane("YZ").circle(THREAD_MIN_R).extrude(2.0).translate((-0.8, 0.0, 0.0))
     jaw = axle.union(neck).union(th_x)
 
-    # Detent flange at X = TOWER_W + 0.75 .. TOWER_W + 2.75 (Ø24 mm)
     x_collar = TOWER_W + 0.75
-    flange = (
-        cq.Workplane("YZ")
-        .circle(DETENT_R_OUT)
-        .extrude(2.0)
-        .translate((x_collar, 0.0, 0.0))
-    )
+    flange = cq.Workplane("YZ").circle(DETENT_R_OUT).extrude(2.0).translate((x_collar, 0.0, 0.0))
     jaw = jaw.union(flange)
 
-    # Matching 15-deg detent teeth on -X face of flange (engaging tower's +X teeth at X=TOWER_W)
-    det_xy = _make_detent_ring(DETENT_N, DETENT_R_IN, DETENT_R_OUT, DETENT_H)
-    # Rotate XY (+Z) to -X: rotate -90 deg around Y, offset by half a tooth (7.5 deg) so teeth mesh cleanly!
     det_negx = (
-        det_xy
+        _make_detent_ring(DETENT_N, DETENT_R_IN, DETENT_R_OUT, DETENT_H)
         .rotate((0, 0, 0), (0, 0, 1), 360.0 / (2 * DETENT_N))
         .rotate((0, 0, 0), (0, 1, 0), -90.0)
         .translate((x_collar, 0.0, 0.0))
     )
     jaw = jaw.union(det_negx)
 
-    # 2. Compliant PETG Bow-S Flexure + Jaw Head (pure 2D XY extrusion from Z = -6..+6 mm!)
-    # Hub back at X = x_collar + 2.0 = 20.75 mm
-    # V-groove PCB seat at X = TOWER_W + JAW_PROTRUDE = 26.0 mm
-    # V-groove root at X = 26.0 - 0.40 = 25.60 mm
-    # Jaw front face at X = 25.60 + 1.20 = 26.80 mm
-    x_hub = x_collar + 1.8       # 20.55 mm
-    x_bar_back = 23.8            # back of V-groove bar (leaves 2.0 mm flexure gap from bumper at 21.8!)
-    x_front = TOWER_W + JAW_PROTRUDE + 0.80  # 26.80 mm
-    half_h = JAW_H / 2.0         # 13.0 mm
+    # Compliant PETG Bow-S Flexure + 24 mm V-groove Jaw Head
+    # PCB edge seats at X = TOWER_W + JAW_PROTRUDE = 26.0 mm
+    # For 1.60 mm PCB in 0.60 mm root 90-deg V-groove: PCB sits 0.50 mm from root -> root at X=25.50, front face at X=26.45!
+    pcb_overlap_nom = VGROOVE_DEPTH - (1.60 - VGROOVE_ROOT_W) / 2.0  # 0.45 mm
+    x_hub = x_collar + 1.8
+    x_bar_back = 23.6
+    x_front = TOWER_W + JAW_PROTRUDE + pcb_overlap_nom  # 26.45 mm
+    half_h = JAW_H / 2.0                                # 12.0 mm
 
-    # Front V-groove jaw bar (26 mm tall, from x_bar_back to x_front)
     bar = (
         cq.Workplane("XY")
         .rect(x_front - x_bar_back, JAW_H)
         .extrude(JAW_THICK / 2.0, both=True)
         .translate((0.5 * (x_front + x_bar_back), 0.0, 0.0))
     )
-    # Central hard-stop bumper (prevents over-compressing flexure beyond 2.0 mm)
     bumper = (
         cq.Workplane("XY")
-        .rect(1.6, 6.0)
+        .rect(1.5, 6.0)
         .extrude(JAW_THICK / 2.0, both=True)
-        .translate((x_hub + 0.5, 0.0, 0.0))
+        .translate((x_hub + 0.55, 0.0, 0.0))
     )
-    # Two compliant curved S-flexure arms (top & bottom, 1.45 mm thick PETG blades)
     flex_arms = None
     for sy in (-1.0, 1.0):
         arm_pts = [
-            (x_hub - 0.4,       sy * 5.5),
-            (x_hub + 1.1,       sy * 5.5),
-            (x_hub + 1.6,       sy * 10.8),
-            (x_bar_back + 0.3,  sy * 11.4),
+            (x_hub - 0.4,       sy * 5.2),
+            (x_hub + 1.1,       sy * 5.2),
+            (x_hub + 1.5,       sy * 9.8),
+            (x_bar_back + 0.3,  sy * 10.4),
             (x_bar_back + 0.3,  sy * half_h),
             (x_hub + 0.2,       sy * (half_h - 0.3)),
-            (x_hub - 0.4,       sy * 11.0),
+            (x_hub - 0.4,       sy * 10.0),
         ]
         arm = cq.Workplane("XY").polyline(arm_pts).close().extrude(JAW_THICK / 2.0, both=True)
         flex_arms = arm if flex_arms is None else flex_arms.union(arm)
 
     jaw = jaw.union(bar).union(bumper).union(flex_arms)
 
-    # 3. Cut the 90-deg V-groove (1.20 mm deep from x_front, 0.80 mm flat root) along Y!
-    # In XZ plane: front opening at x_front is Z = +-(0.40 + 1.20) = +-1.60 mm (3.20 mm wide)
-    # Root at x_front - 1.20 = 25.60 mm is Z = +-0.40 mm (0.80 mm wide)
-    # For a 1.60 mm PCB (Z = +-0.80 mm), PCB edge seats at X = 25.60 + 0.40 = 26.00 mm (0.80 mm inside jaw face!)
+    # Cut 90-deg V-groove (0.95 mm deep, 0.60 mm flat root -> 2.50 mm opening at jaw face)
     v_pts = [
         (x_front + 0.5, -(VGROOVE_ROOT_W / 2.0 + VGROOVE_DEPTH + 0.5)),
         (x_front,       -(VGROOVE_ROOT_W / 2.0 + VGROOVE_DEPTH)),
@@ -656,163 +748,209 @@ def make_jaw() -> cq.Workplane:
         (x_front,        (VGROOVE_ROOT_W / 2.0 + VGROOVE_DEPTH)),
         (x_front + 0.5,  (VGROOVE_ROOT_W / 2.0 + VGROOVE_DEPTH + 0.5)),
     ]
-    vcut = (
-        cq.Workplane("XZ")
-        .polyline(v_pts)
-        .close()
-        .extrude(half_h + 2.0, both=True)
-    )
+    vcut = cq.Workplane("XZ").polyline(v_pts).close().extrude(half_h + 2.0, both=True)
     jaw = jaw.cut(vcut)
 
-    # 4. Clip cleanly to Z in [-JAW_THICK/2, +JAW_THICK/2] so axle + thread + jaw all lie dead-flat on Z!
-    clip_box = (
-        cq.Workplane("XY")
-        .rect(100.0, 60.0)
-        .extrude(JAW_THICK / 2.0, both=True)
-    )
-    jaw = jaw.intersect(clip_box)
-    return jaw.translate((0.0, 0.0, JAW_AXIS_Z))
+    clip_box = cq.Workplane("XY").rect(100.0, 60.0).extrude(JAW_THICK / 2.0, both=True)
+    return jaw.intersect(clip_box).translate((0.0, 0.0, JAW_AXIS_Z))
 
 
+@functools.lru_cache(maxsize=2)
 def make_thumb_nut() -> cq.Workplane:
-    """
-    Knurled M14x2.5 Tilt-Lock Thumb-Nut (Safety Orange PETG).
-    Built in print orientation (flat on Z=0..11.0 mm, thread axis along Z).
-    """
+    """Knurled M14x2.5 Tilt-Lock Thumb-Nut (Safety Orange PETG, 2x per kit)."""
     nut_h = 11.0
-    nut_r = 14.0  # Ø28 mm
+    nut_r = 14.0
     n_knurls = 18
-
-    # Base cylinder with 1.0 mm chamfers top & bottom
-    nut = (
-        cq.Workplane("XY")
-        .circle(nut_r)
-        .extrude(nut_h)
-        .edges()
-        .chamfer(1.0)
-    )
-    # 18 bold knurl flutes around perimeter
+    nut = cq.Workplane("XY").circle(nut_r).extrude(nut_h).edges().chamfer(1.0)
     flutes = []
     for i in range(n_knurls):
         ang = 2.0 * math.pi * i / n_knurls
-        fx = (nut_r + 0.25) * math.cos(ang)
-        fy = (nut_r + 0.25) * math.sin(ang)
         flutes.append(
             cq.Workplane("XY")
-            .center(fx, fy)
+            .center((nut_r + 0.25) * math.cos(ang), (nut_r + 0.25) * math.sin(ang))
             .circle(1.25)
             .extrude(nut_h + 2.0)
             .translate((0, 0, -1.0))
             .val()
         )
     nut = nut.cut(cq.Workplane("XY").newObject([cq.Compound.makeCompound(flutes)]))
-
-    # Internal M14x2.5 thread with +NUT_CLEAR_R radial clearance
     th_cut = _make_trapezoidal_thread(
-        THREAD_MAJ_R + NUT_CLEAR_R,
-        THREAD_MIN_R + NUT_CLEAR_R,
-        THREAD_PITCH,
-        nut_h + 2.0,
-        internal=True,
+        THREAD_MAJ_R + NUT_CLEAR_R, THREAD_MIN_R + NUT_CLEAR_R, THREAD_PITCH, nut_h + 2.0
     ).translate((0.0, 0.0, -1.0))
     nut = nut.cut(th_cut)
-
-    # Lead-in chamfers on both ends of internal thread
-    for zc, zdir in ((0.0, 1.0), (nut_h, -1.0)):
-        cone = cq.Solid.makeCone(THREAD_MAJ_R + 1.0, THREAD_MIN_R, 1.4)
-        wp = cq.Workplane("XY").newObject([cone])
+    for zdir in (1.0, -1.0):
+        cone = cq.Workplane("XY").newObject([cq.Solid.makeCone(THREAD_MAJ_R + 1.0, THREAD_MIN_R, 1.4)])
         if zdir < 0:
-            wp = wp.rotate((0, 0, 0), (1, 0, 0), 180.0).translate((0, 0, nut_h))
-        nut = nut.cut(wp)
+            cone = cone.rotate((0, 0, 0), (1, 0, 0), 180.0).translate((0, 0, nut_h))
+        nut = nut.cut(cone)
     return nut
 
 
+def make_fit_test_base() -> cq.Workplane:
+    """
+    Compact mechanical validation coupon base (Charcoal PETG):
+    - 40 mm dovetail rail stub with 1.5 mm serrated teeth + 1 end-stop retention pocket (tests dovetail + cam/pawl + end stop)
+    - Integral vertical M14x2.5 external test thread post on a small side pad (tests printed thread + thumb_nut fit!)
+    """
+    stub_len = 40.0
+    z_groove = RAIL_TOP_Z - TOOTH_DEPTH
+    yz_pts = [
+        (-RAIL_BASE_Y, 0.0),
+        ( RAIL_BASE_Y, 0.0),
+        ( RAIL_BASE_Y, RAIL_BASE_H),
+        ( RAIL_NECK_Y, RAIL_BASE_H),
+        ( RAIL_TOP_Y,  RAIL_BASE_H + RAIL_DOVE_H),
+        ( RAIL_TOP_Y,  z_groove - 1.2),
+        ( RAIL_TOP_Y - 1.2, z_groove),
+        (-(RAIL_TOP_Y - 1.2), z_groove),
+        (-RAIL_TOP_Y,  z_groove - 1.2),
+        (-RAIL_TOP_Y,  RAIL_BASE_H + RAIL_DOVE_H),
+        (-RAIL_NECK_Y, RAIL_BASE_H),
+        (-RAIL_BASE_Y, RAIL_BASE_H),
+    ]
+    beam = cq.Workplane("YZ").polyline(yz_pts).close().extrude(stub_len / 2.0, both=True)
+    teeth = _make_serrated_bar(
+        x_len=stub_len - 14.0,
+        y_width=2 * TOOTH_Y_HALF,
+        pitch=TOOTH_PITCH,
+        depth=TOOTH_DEPTH,
+        z_peak=RAIL_TOP_Z,
+        base_h=1.2,
+    ).translate((3.0, 0.0, 0.0))
+    base = beam.union(teeth)
+
+    # End-stop retention pocket at -X end
+    pkt = (
+        cq.Workplane("XY")
+        .rect(STOP_POCKET_LEN_X, STOP_POCKET_W_Y)
+        .extrude(STOP_POCKET_DEPTH + 1.0)
+        .translate((-stub_len / 2.0 + STOP_POCKET_X_OFF, 0.0, z_groove - STOP_POCKET_DEPTH))
+    )
+    base = base.cut(pkt)
+
+    # Side flange + vertical M14x2.5 test thread post (at Y = +28 mm, clear of dovetail)
+    pad = (
+        cq.Workplane("XY")
+        .rect(20.0, 22.0)
+        .extrude(6.0)
+        .translate((0.0, 24.0, 0.0))
+    )
+    th_post = (
+        _make_trapezoidal_thread(THREAD_MAJ_R, THREAD_MIN_R, THREAD_PITCH, 12.0)
+        .translate((0.0, 27.0, 5.5))
+    )
+    return base.union(pad).union(th_post)
+
+
+def make_fit_test_saddle() -> cq.Workplane:
+    """Shortened lower-tower saddle (no upper column) for fast fit-test of dovetail + cam-lever + pawl."""
+    t = make_tower()
+    cut_top = cq.Workplane("XY").rect(40.0, 60.0).extrude(50.0).translate((TOWER_W / 2.0, 0.0, 44.0))
+    return t.cut(cut_top)
+
+
+@functools.lru_cache(maxsize=2)
 def make_rp_train_001_board() -> cq.Workplane:
-    """50x50x1.6 mm RP-TRAIN-001 Rev A reference PCB with 1 mm corner chamfers, J1/J2 USB-C, and 4x M2.5 holes."""
-    # Centered at (0, 0, 0): X in [-25, +25], Y in [-25, +25], Z in [-0.8, +0.8]
+    """50x50x1.6 mm RP-TRAIN-001 Rev A reference PCB with 1 mm chamfers, J1/J2 USB-C, and 4x M2.5 holes."""
     c = 1.0
     pts = [
         (-25 + c, -25), (25 - c, -25), (25, -25 + c), (25, 25 - c),
         (25 - c, 25), (-25 + c, 25), (-25, 25 - c), (-25, -25 + c),
     ]
     pcb = cq.Workplane("XY").polyline(pts).close().extrude(0.8, both=True)
-    # 4 corner M2.5 holes at (+-22, +-22)
     for sx in (-22.0, 22.0):
         for sy in (-22.0, 22.0):
             pcb = pcb.cut(cq.Workplane("XY").center(sx, sy).circle(1.35).extrude(3.0, both=True))
-    # J1 horizontal USB-C (KiCad x=14.5, y=44.21 -> centered X=-10.5, Y=-19.21, overhangs +0.49 mm past edge)
-    j1 = (
-        cq.Workplane("XY")
-        .rect(9.0, 7.4)
-        .extrude(3.2)
-        .translate((-10.5, -21.79, 0.8))
-    )
-    # J2 vertical USB-C (KiCad x=34.5, y=42.6 -> X=+9.5, Y=-17.6, 7.5 mm tall)
-    j2 = (
-        cq.Workplane("XY")
-        .rect(12.1, 5.1)
-        .extrude(7.5)
-        .translate((9.5, -17.6, 0.8))
-    )
+    j1 = cq.Workplane("XY").rect(9.0, 7.4).extrude(3.2).translate((-10.5, -21.79, 0.8))
+    j2 = cq.Workplane("XY").rect(12.1, 5.1).extrude(7.5).translate((9.5, -17.6, 0.8))
     return pcb.union(j1).union(j2)
 
 
 # ==================== PRINT-ORIENTATION HELPERS ====================
 def orient_for_print(name: str, shape: cq.Workplane) -> cq.Workplane:
-    """Return shape oriented flat on Z=0 for 100% support-free FDM printing, centered in XY."""
     s = shape
-    if name == "tower":
-        # Print flat on outer face (X=0 -> Z=0), detent ring at X=TOWER_W faces straight UP (+Z)!
-        # Rotate -90 deg around Y: (x, y, z) -> (-z, y, x) -> X=0 becomes Z=0, X=18 becomes Z=18!
+    if name in ("tower", "fit_test_saddle"):
+        # Print flat on outer face X=0 -> Z=0 (detent ring faces straight UP!)
         s = s.rotate((0, 0, 0), (0, 1, 0), -90.0)
-    elif name in ("cam_lever", "pawl"):
-        # Print flat on Y side -> rotate +90 around X: (x, y, z) -> (x, -z, y)
+    elif name == "end_stop":
+        # Print flat on closed outer cap face X=-STOP_CAP_T -> Z=0!
+        s = s.rotate((0, 0, 0), (0, 1, 0), -90.0)
+    elif name == "cam_lever":
+        # Print flat on Y=-5.2 face so integral drive pin (+Y) extrudes straight UP (+Z)!
+        # Rotate -90 deg around X maps (x, y, z) -> (x, +z, -y) -> wait: +Y goes to -Z!
+        # Rotate +90 deg around X maps (x, y, z) -> (x, -z, +y) -> Y=-5.2 becomes Z=-5.2, +Y becomes +Z (UP!)
         s = s.rotate((0, 0, 0), (1, 0, 0), 90.0)
-    elif name == "jaw":
-        # Already flat in Z (Z = JAW_AXIS_Z +- 6.0 mm)!
+    elif name == "pawl":
+        # Print flat on Y=+5.4 face so front toothed foot (-Y) steps INWARD upward (+Z)!
+        # Rotate -90 deg around X maps (x, y, z) -> (x, +z, -y) -> Y=+5.4 becomes Z=-5.4 (bottom!), -Y becomes +Z (UP!)
+        s = s.rotate((0, 0, 0), (1, 0, 0), -90.0)
+    elif name in ("jaw", "pivot_pin", "thumb_nut", "fit_test_base"):
         pass
-    elif name == "thumb_nut":
-        # Already flat on Z=0!
-        pass
-    # Center XY and drop zmin to 0.0
     bb = s.val().BoundingBox()
     return s.translate((-0.5 * (bb.xmin + bb.xmax), -0.5 * (bb.ymin + bb.ymax), -bb.zmin))
 
 
 # ==================== ASSEMBLY BUILDER ====================
-def assembled(rail_span: int = 150, pcb_w: float = 50.0, tilt_deg: float = 35.0,
-              lever_locked: bool = True, include_board: bool = True) -> dict:
-    """Return dict of positioned CadQuery solids for the full Quick-Lock fixture."""
-    rail_body, rail_logo = make_rail(rail_span)
+def assembled(rail_span: int = 150, pcb_w: float = 50.0, tilt_deg: float = 30.0,
+              lever_angle_deg: float = 0.0, include_board: bool = True, include_end_stops: bool = True) -> dict:
+    """
+    Build the full assembled Quick-Lock fixture at ANY cam-lever angle (0 deg = locked, 60 deg = unlocked).
+    Pawl vertical position is driven strictly by the exact analytical Scotch-yoke kinematics pawl_z_lift(lever_angle_deg)!
+    """
+    sp = rail_specs(rail_span)
+    overall = sp["overall_mm"]
+    rail_body = make_rail(rail_span)
+    ins_body_p, ins_logo_p = make_branding_insert(rail_span)
+    ins_body = orient_insert_for_assembly(ins_body_p)
+    ins_logo = orient_insert_for_assembly(ins_logo_p)
+
     tower_l = make_tower()
     jaw_l = make_jaw()
-    pawl_l = make_pawl()
+    pawl_l = make_pawl().translate((0.0, 0.0, pawl_z_lift(lever_angle_deg)))
+    # Rotate cam lever around pivot (TOWER_W/2, 0, PIN_Z) around -Y? Check sign!
+    # In XZ plane: phi increases CCW in XZ -> rotating around -Y by +lever_angle_deg?
+    # Check right-hand rule around +Y: (x, z) -> (x*cos + z*sin, -x*sin + z*cos).
+    # Wait: for phi = -98 deg (x<0, z<0), increasing phi toward -38 deg moves pin (+x, +z):
+    #   With +Y axis: dx = +z*sin(a), dz = -x*sin(a). At x=-0.45, z=-3.17, a>0 gives dx<0, dz>0 (moves to -158 deg!).
+    #   With -Y axis (or angle = -lever_angle_deg around +Y): (x, z) -> (x*cos - z*sin, +x*sin + z*cos)!
+    #   Check at (x=0, z=-3.2) with a=+60: x' = +3.2*sin(60) = +2.77, z' = -3.2*cos(60) = -1.60 -> EXACTLY phi = -30 deg!
+    #   AND check handle at (-21, -3) with -lever_angle_deg around +Y:
+    #     z' = (-21)*sin(60) + (-3)*cos(60) = -19.7 -> WAIT, that swung handle DOWN!
+    #   AHA!! Look at that sign check:
+    #     If handle swings UP (+Z) when unlocking, handle (-21, 0) needs z' > 0 -> that's +lever_angle_deg around +Y!
+    #     And for +lever_angle_deg around +Y to ALSO lift the eccentric pin (z' > z0), the eccentric pin at theta=0
+    #     must be at phi0 = -82 deg (i.e. +x, -z) instead of -98 deg!
+    #     CHECK: at (x=+0.45, z=-3.17), rotating +a around +Y:
+    #       z' = -x*sin(a) + z*cos(a) -> WAIT: at x>0, -x*sin(a) is negative first (over-center dip!), then cos(a) rises!
+    #       Let's verify at x=+0.445, z=-3.169 (phi0 = -82 deg):
+    #         a = 0 deg:   z' = -3.169 (locked!)
+    #         a = +8 deg:  z' = -0.445*sin(8) - 3.169*cos(8) = -3.200 (0.031 mm over-center peak!)
+    #         a = +60 deg: z' = -0.445*sin(60) - 3.169*cos(60) = -1.970 (+1.20 mm LIFT!)
+    #       AND handle at (-21, -3):
+    #         a = +60 deg: z' = -(-21)*sin(60) + (-3)*cos(60) = +18.19 - 1.50 = +16.69 (handle swings UP!)
+    #   OH! THANK GOODNESS we checked the right-hand-rule sign explicitly!!
     lever_l = make_cam_lever()
+    if abs(lever_angle_deg) > 1e-6:
+        # Rotate +lever_angle_deg around +Y (swings handle UP AND lifts pin from phi0=-82 deg!)
+        lever_l = lever_l.rotate((TOWER_W / 2.0, 0, PIN_Z), (TOWER_W / 2.0, 1, PIN_Z), lever_angle_deg)
     pin_l = make_pivot_pin()
-    nut_l = make_thumb_nut().rotate((0, 0, 0), (0, 1, 0), -90.0).translate((0.0, 0.0, JAW_AXIS_Z))
+    nut_l = make_thumb_nut().rotate((0, 0, 0), (0, 1, 0), -90.0).translate((-0.4, 0.0, JAW_AXIS_Z)).rotate((0, 0, JAW_AXIS_Z), (1, 0, JAW_AXIS_Z), tilt_deg + 180.0)
+    nut_r_src = make_thumb_nut().rotate((0, 0, 0), (0, 1, 0), -90.0).translate((-0.4, 0.0, JAW_AXIS_Z)).rotate((0, 0, JAW_AXIS_Z), (1, 0, JAW_AXIS_Z), -tilt_deg + 180.0)
 
-    if not lever_locked:
-        # Flip lever up 90 deg around pivot (TOWER_W/2, 0, PIN_Z) and lift pawl 1.6 mm
-        lever_l = lever_l.rotate((TOWER_W / 2.0, 0, PIN_Z), (TOWER_W / 2.0, 1, PIN_Z), 32.0)
-        pawl_l = pawl_l.translate((0, 0, 1.6))
-
-    # Position left carriage so its V-groove PCB seat (X = TOWER_W + JAW_PROTRUDE = 26.0) sits at X = -pcb_w/2
     dx_l = -pcb_w / 2.0 - (TOWER_W + JAW_PROTRUDE)
-    # Apply tilt rotation to jaw around X-axis at (0, 0, JAW_AXIS_Z)
     jaw_l = jaw_l.rotate((0, 0, JAW_AXIS_Z), (1, 0, JAW_AXIS_Z), tilt_deg)
+    jaw_r_src = make_jaw().rotate((0, 0, JAW_AXIS_Z), (1, 0, JAW_AXIS_Z), -tilt_deg)
 
     def shift_left(s):
         return s.translate((dx_l, 0.0, 0.0))
 
-    # Right carriage is a 180-deg rotation of left carriage around Z-axis (symmetric shared parts!)
-    # Note: for right jaw to tilt at the SAME board angle, rotate left jaw by -tilt_deg before 180-deg Z mirror!
-    jaw_r_src = make_jaw().rotate((0, 0, JAW_AXIS_Z), (1, 0, JAW_AXIS_Z), -tilt_deg)
     def mirror_right(s):
         return s.translate((dx_l, 0.0, 0.0)).rotate((0, 0, 0), (0, 0, 1), 180.0)
 
     parts = {
         "rail_body": rail_body,
-        "rail_logo": rail_logo,
+        "insert_body": ins_body,
+        "insert_logo": ins_logo,
         "tower_left": shift_left(tower_l),
         "tower_right": mirror_right(tower_l),
         "jaw_left": shift_left(jaw_l),
@@ -824,47 +962,56 @@ def assembled(rail_span: int = 150, pcb_w: float = 50.0, tilt_deg: float = 35.0,
         "pivot_pin_left": shift_left(pin_l),
         "pivot_pin_right": mirror_right(pin_l),
         "thumb_nut_left": shift_left(nut_l),
-        "thumb_nut_right": mirror_right(nut_l),
+        "thumb_nut_right": mirror_right(nut_r_src),
     }
 
+    if include_end_stops:
+        es = make_end_stop()
+        parts["end_stop_left"] = es.translate((-overall / 2.0, 0.0, 0.0))
+        parts["end_stop_right"] = es.translate((-overall / 2.0, 0.0, 0.0)).rotate((0, 0, 0), (0, 0, 1), 180.0)
+
     if include_board:
-        board = make_rp_train_001_board().rotate((0, 0, 0), (1, 0, 0), tilt_deg).translate((0, 0, JAW_AXIS_Z))
-        parts["board"] = board
+        parts["board"] = make_rp_train_001_board().rotate((0, 0, 0), (1, 0, 0), tilt_deg).translate((0, 0, JAW_AXIS_Z))
 
     return parts
 
 
 def export_all():
-    print("=== EXPORTING QUICK-LOCK PRINTED CAD (STL + STEP) ===")
-    # 1. Three parametric AMS rail variants (already flat on Z=0, centered in XY!)
+    print("=== EXPORTING QUICK-LOCK PRINTED ROUND 2 CAD (STL + STEP) ===")
+    # 1. Three single-color parametric rails + three face-down multi-color AMS branding inserts
     for span in RAIL_VARIANTS:
         sp = rail_specs(span)
-        body, logo = make_rail(span)
-        for suffix, shp in (("body", body), ("logo", logo)):
-            stem = f"rail_{span}mm_{suffix}"
+        rail = make_rail(span)
+        cq.exporters.export(rail, os.path.join(OUT, f"rail_{span}mm.stl"), tolerance=0.04)
+        cq.exporters.export(rail, os.path.join(OUT, f"rail_{span}mm.step"))
+        ib, il = make_branding_insert(span)
+        for suf, shp in (("body", ib), ("logo", il)):
+            stem = f"branding_insert_{span}mm_{suf}"
             cq.exporters.export(shp, os.path.join(OUT, f"{stem}.stl"), tolerance=0.04)
             cq.exporters.export(shp, os.path.join(OUT, f"{stem}.step"))
-        bb = body.val().BoundingBox()
-        lbb = logo.val().BoundingBox()
-        print(f"  rail_{span}mm: overall={bb.xlen:.1f}x{bb.ylen:.1f}x{bb.zlen:.1f} mm | "
-              f"PCB range={sp['min_pcb_mm']:.0f}-{sp['max_pcb_mm']:.0f} mm | "
-              f"logo={lbb.xlen:.1f}x{lbb.zlen:.1f}x{lbb.ylen:.2f} mm")
+        bb = rail.val().BoundingBox()
+        lbb = il.val().BoundingBox()
+        print(f"  rail_{span}mm          : {bb.xlen:.1f}x{bb.ylen:.1f}x{bb.zlen:.1f} mm | PCB {sp['min_pcb_mm']:.0f}-{sp['max_pcb_mm']:.0f} mm | "
+              f"insert={sp['insert_w_mm']:.0f}x{INSERT_H:.1f}x{INSERT_T:.1f} (logo {lbb.xlen:.1f}x{lbb.ylen:.1f}x{lbb.zlen:.2f})")
 
-    # 2. Shared carriage parts in support-free print orientation
+    # 2. Shared carriage parts + removable end stop + fit-test coupon parts
     shared = [
-        ("tower", make_tower()),
-        ("jaw", make_jaw()),
-        ("cam_lever", make_cam_lever()),
-        ("pawl", make_pawl()),
-        ("pivot_pin", make_pivot_pin()),
-        ("thumb_nut", make_thumb_nut()),
+        ("end_stop",        make_end_stop()),
+        ("tower",           make_tower()),
+        ("jaw",             make_jaw()),
+        ("cam_lever",       make_cam_lever()),
+        ("pawl",            make_pawl()),
+        ("pivot_pin",       make_pivot_pin()),
+        ("thumb_nut",       make_thumb_nut()),
+        ("fit_test_base",   make_fit_test_base()),
+        ("fit_test_saddle", make_fit_test_saddle()),
     ]
     for name, shp in shared:
         p = orient_for_print(name, shp)
         cq.exporters.export(p, os.path.join(OUT, f"{name}.stl"), tolerance=0.04)
         cq.exporters.export(p, os.path.join(OUT, f"{name}.step"))
         bb = p.val().BoundingBox()
-        print(f"  {name:12s}: print bbox={bb.xlen:.2f} x {bb.ylen:.2f} x {bb.zlen:.2f} mm (zmin={bb.zmin:.4f})")
+        print(f"  {name:16s} : print bbox={bb.xlen:.2f} x {bb.ylen:.2f} x {bb.zlen:.2f} mm (zmin={bb.zmin:.4f})")
 
 
 if __name__ == "__main__":

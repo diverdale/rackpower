@@ -1,14 +1,10 @@
 """
-Generate genuine OrcaSlicer 2.5.4 P1S + AMS project 3MF files for Quick-Lock Printed PCB Fixture.
-- 3 AMS slots:
-    Slot 1: Generic PETG Charcoal (#2B2E34) - Rail body, Towers, Jaws, Pivot Pins
-    Slot 2: Generic PETG White    (#F5F6F8) - Flush RACKPOWER LABS Rail Logo
-    Slot 3: Generic PETG Safety Orange (#FF6A1A) - Cam Levers, Toothed Pawls, Knurled Thumb-Nuts
-- 0.20 mm layers, 3 walls, gyroid infill (25% rail/towers, 40% levers/pawls/jaws/pins/nuts), supports OFF.
-- Exports:
-    3mf/parts/  (9 per-part 3MFs, incl. multi-part AMS rail_100mm/150mm/200mm)
-    3mf/plates/ (plate_100mm_kit.3mf, plate_150mm_kit.3mf, plate_200mm_kit.3mf - each 1 plate on P1S 256x256!)
-    3mf/assembled_150mm_with_rp_train_001.3mf
+Round 2 OrcaSlicer 2.5.4 P1S + AMS project 3MF builder for Quick-Lock Printed PCB Fixture.
+- Separately printed FACE-DOWN multi-color AMS branding insert (White PETG on layers 1-3 only!).
+- Single-color Charcoal PETG rail bodies (0 AMS swaps on the rail itself!).
+- Removable snap-fit printed end stops (2x per kit).
+- Compact mechanical fit-test coupon plate (plate_fit_test_coupon.3mf).
+- Single-plate P1S kits for 100 / 150 / 200 mm variants (150 mm = preferred first prototype).
 """
 import json
 import os
@@ -30,9 +26,11 @@ OUT_3MF = os.path.join(HERE, "3mf")
 OUT_PARTS = os.path.join(OUT_3MF, "parts")
 OUT_PLATES = os.path.join(OUT_3MF, "plates")
 ORCA = "/workspace/rackpower-rp-train-001/fixture/.slicers/squashfs-root/AppRun"
-WORK = "/tmp/orca_quick_lock"
+WORK = "/tmp/orca_quick_lock_r2"
 
 shutil.rmtree(WORK, ignore_errors=True)
+shutil.rmtree(OUT_PARTS, ignore_errors=True)
+shutil.rmtree(OUT_PLATES, ignore_errors=True)
 for d in (OUT_3MF, OUT_PARTS, OUT_PLATES, WORK):
     os.makedirs(d, exist_ok=True)
 
@@ -110,7 +108,7 @@ def make_proc_cfg(infill="25%", brim="no_brim", brim_width="4", prime_tower="1")
         "sparse_infill_pattern": "gyroid",
         "enable_support": "0",
         "enable_prime_tower": prime_tower,
-        "prime_tower_width": "35",
+        "prime_tower_width": "25",
         "brim_type": brim,
         "brim_width": brim_width,
         "outer_wall_speed": "200",
@@ -147,7 +145,6 @@ for k, cfg in [
 
 
 def make_multipart_3mf(path_3mf, obj_name, parts_list):
-    """Build a 3MF containing ONE multi-part object (e.g. rail_body + rail_logo) with per-part extruder metadata."""
     objs_xml, comps_xml, parts_meta = [], [], []
     next_id = 1
     for pname, stl_path, ext in parts_list:
@@ -261,7 +258,7 @@ def patch_3mf(path_3mf, title, description, per_obj_overrides=None):
 
 def parse_slice_stats(outdir):
     sfiles = sorted(f for f in os.listdir(outdir) if f.endswith(".statistics.json"))
-    res = {"plates": len(sfiles), "time_min": 0.0, "total_g": 0.0, "per_slot_g": [0.0, 0.0, 0.0], "prime_tower_g": 0.0, "support_g": 0.0, "layers": 0, "ams_swaps": 0, "enable_support": 0}
+    res = {"plates": len(sfiles), "time_min": 0.0, "total_g": 0.0, "per_slot_g": [0.0, 0.0, 0.0], "prime_tower_g": 0.0, "support_g": 0.0, "layers": 0, "ams_swaps": 0}
     for sf in sfiles:
         s = json.load(open(os.path.join(outdir, sf)))["summary"]
         res["time_min"] += float(s.get("time", 0.0)) / 60.0
@@ -284,41 +281,60 @@ def parse_slice_stats(outdir):
 report = {"parts": {}, "plates": {}}
 
 # ============================== 1. PER-PART 3MFs ==============================
-print("=== 1. EXPORTING PER-PART 3MFs (3 AMS RAILS + 6 SHARED PARTS) ===")
-RAIL_INPUT_3MFS = {}
+print("=== 1. EXPORTING PER-PART 3MFs (3 RAILS + 3 FACE-DOWN AMS INSERTS + 9 SHARED/COUPON PARTS) ===")
+INSERT_INPUT_3MFS = {}
 for span in Q.RAIL_VARIANTS:
-    in_3mf = os.path.join(WORK, f"rail_{span}mm_in.3mf")
-    make_multipart_3mf(in_3mf, f"rail_{span}mm", [
-        (f"rail_{span}mm_body", os.path.join(BUILD, f"rail_{span}mm_body.stl"), 1),
-        (f"rail_{span}mm_logo", os.path.join(BUILD, f"rail_{span}mm_logo.stl"), 2),
+    sp = Q.rail_specs(span)
+    # 1a. Single-color Charcoal PETG rail (0 AMS swaps!)
+    od_r = os.path.join(WORK, f"part_rail_{span}mm")
+    run_orca([
+        "--load-settings", f"{MACHINE_PATH};{PROC_PATHS['25_single']}",
+        "--load-filaments", FIL_ARG,
+        "--arrange", "1", "--slice", "0", "--export-statistics",
+        "--export-3mf", f"rail_{span}mm.3mf",
+        os.path.join(BUILD, f"rail_{span}mm.stl"),
+    ], od_r)
+    dst_r = os.path.join(OUT_PARTS, f"rail_{span}mm.3mf")
+    shutil.copy2(os.path.join(od_r, f"rail_{span}mm.3mf"), dst_r)
+    patch_3mf(dst_r, f"Quick-Lock R2 - {span}mm Rail",
+              f"Open-ended {span}mm span ({sp['overall_mm']:.0f}mm overall) dovetail rail with end-stop pockets & front branding pocket.")
+    st_r = parse_slice_stats(od_r)
+    report["parts"][f"rail_{span}mm"] = st_r
+    print(f"  rail_{span}mm            : {st_r['time_min']:5.1f} min | {st_r['total_g']:6.2f} g | swaps={st_r['ams_swaps']} | sup={st_r['support_g']}")
+
+    # 1b. Face-down multi-part AMS branding insert (White on layers 1-3 only!)
+    in_ins = os.path.join(WORK, f"branding_insert_{span}mm_in.3mf")
+    make_multipart_3mf(in_ins, f"branding_insert_{span}mm", [
+        (f"branding_insert_{span}mm_body", os.path.join(BUILD, f"branding_insert_{span}mm_body.stl"), 1),
+        (f"branding_insert_{span}mm_logo", os.path.join(BUILD, f"branding_insert_{span}mm_logo.stl"), 2),
     ])
-    RAIL_INPUT_3MFS[span] = in_3mf
-    od = os.path.join(WORK, f"part_rail_{span}mm")
+    INSERT_INPUT_3MFS[span] = in_ins
+    od_i = os.path.join(WORK, f"part_insert_{span}mm")
     run_orca([
         "--load-settings", f"{MACHINE_PATH};{PROC_PATHS['25_ams']}",
         "--load-filaments", FIL_ARG,
-        "--arrange", "1",
-        "--slice", "0",
-        "--export-statistics",
-        "--export-3mf", f"rail_{span}mm.3mf",
-        in_3mf,
-    ], od)
-    dst = os.path.join(OUT_PARTS, f"rail_{span}mm.3mf")
-    shutil.copy2(os.path.join(od, f"rail_{span}mm.3mf"), dst)
-    sp = Q.rail_specs(span)
-    patch_3mf(dst, f"Quick-Lock Printed - {span}mm AMS Rail",
-              f"Parametric {span}mm span ({sp['overall_mm']:.0f}mm overall) serrated dovetail rail with flush RACKPOWER LABS AMS inlay.")
-    st = parse_slice_stats(od)
-    report["parts"][f"rail_{span}mm"] = st
-    print(f"  rail_{span}mm : {st['time_min']:5.1f} min | {st['total_g']:6.2f} g {st['per_slot_g']} | swaps={st['ams_swaps']} | sup={st['enable_support']}")
+        "--arrange", "1", "--slice", "0", "--export-statistics",
+        "--export-3mf", f"branding_insert_{span}mm.3mf",
+        in_ins,
+    ], od_i)
+    dst_i = os.path.join(OUT_PARTS, f"branding_insert_{span}mm.3mf")
+    shutil.copy2(os.path.join(od_i, f"branding_insert_{span}mm.3mf"), dst_i)
+    patch_3mf(dst_i, f"Quick-Lock R2 - {span}mm Face-Down Branding Insert",
+              f"Face-down 2-color AMS RACKPOWER LABS insert (3 layers white inlay) for {span}mm rail.")
+    st_i = parse_slice_stats(od_i)
+    report["parts"][f"branding_insert_{span}mm"] = st_i
+    print(f"  branding_insert_{span}mm : {st_i['time_min']:5.1f} min | {st_i['total_g']:6.2f} g {st_i['per_slot_g']} | swaps={st_i['ams_swaps']}")
 
 SHARED_PARTS = [
-    ("tower",     "25_single", 1, "Sliding Tower (25% gyroid, Charcoal PETG)"),
-    ("jaw",       "40_single", 1, "360-deg Rotating V-Groove Jaw with Compliant S-Flexure (40% gyroid, Charcoal PETG)"),
-    ("cam_lever", "40_single", 3, "One-Finger Over-Center Cam-Lock Lever (40% gyroid, Safety Orange PETG)"),
-    ("pawl",      "40_single", 3, "1.5mm-Pitch Toothed Locking Pawl (40% gyroid, Safety Orange PETG)"),
-    ("pivot_pin", "40_brim4",  1, "Flat-Bottom Snap-Fit Pivot Pin (40% gyroid, 4mm brim, Charcoal PETG)"),
-    ("thumb_nut", "40_single", 3, "Knurled M14x2.5 Tilt-Lock Thumb-Nut (40% gyroid, Safety Orange PETG)"),
+    ("end_stop",        "40_single", 1, "Removable Positively-Retained Printed End Stop (40% gyroid, Charcoal PETG)"),
+    ("tower",           "25_single", 1, "Sliding Tower (25% gyroid, Charcoal PETG)"),
+    ("jaw",             "40_single", 1, "360-deg Rotating V-Groove Jaw with Compliant S-Flexure (40% gyroid, Charcoal PETG)"),
+    ("cam_lever",       "40_single", 3, "Positive-Retraction Cam-Lock Lever (40% gyroid, Safety Orange PETG)"),
+    ("pawl",            "40_single", 3, "Positive-Retraction Toothed Locking Pawl (40% gyroid, Safety Orange PETG)"),
+    ("pivot_pin",       "40_brim4",  1, "Flat-Bottom Snap-Fit Pivot Pin (40% gyroid, 4mm brim, Charcoal PETG)"),
+    ("thumb_nut",       "40_single", 3, "Knurled M14x2.5 Tilt-Lock Thumb-Nut (40% gyroid, Safety Orange PETG)"),
+    ("fit_test_base",   "25_single", 1, "Fit-Test Coupon Base: 40mm Dovetail Stub + End-Stop Pocket + M14x2.5 Thread Post"),
+    ("fit_test_saddle", "25_single", 1, "Fit-Test Coupon Saddle: Lower Tower Dovetail + Cam/Pawl Bay"),
 ]
 for name, proc_key, ext, desc in SHARED_PARTS:
     od1 = os.path.join(WORK, f"part_{name}_p1")
@@ -327,29 +343,30 @@ for name, proc_key, ext, desc in SHARED_PARTS:
     run_orca([
         "--load-settings", f"{MACHINE_PATH};{PROC_PATHS[proc_key]}",
         "--load-filaments", FIL_ARG,
-        "--arrange", "1",
-        "--slice", "0",
+        "--arrange", "1", "--slice", "0",
         "--export-3mf", f"{name}.3mf",
         stl,
     ], od1)
     p1 = os.path.join(od1, f"{name}.3mf")
-    patch_3mf(p1, f"Quick-Lock Printed - {name}", desc, per_obj_overrides={name: {"extruder": str(ext)}})
+    patch_3mf(p1, f"Quick-Lock R2 - {name}", desc, per_obj_overrides={name: {"extruder": str(ext)}})
     run_orca(["--slice", "0", "--export-statistics", "--export-3mf", f"{name}.3mf", p1], od2)
     dst = os.path.join(OUT_PARTS, f"{name}.3mf")
     shutil.copy2(os.path.join(od2, f"{name}.3mf"), dst)
-    patch_3mf(dst, f"Quick-Lock Printed - {name}", desc)
+    patch_3mf(dst, f"Quick-Lock R2 - {name}", desc)
     st = parse_slice_stats(od2)
     report["parts"][name] = st
-    print(f"  {name:10s}: {st['time_min']:5.1f} min | {st['total_g']:6.2f} g {st['per_slot_g']} | sup={st['enable_support']}")
+    print(f"  {name:20s}: {st['time_min']:5.1f} min | {st['total_g']:6.2f} g {st['per_slot_g']} | sup={st['support_g']}")
 
-# ============================== 2. SINGLE-PLATE P1S + AMS KITS ==============================
-print("\n=== 2. BUILDING & SLICING 3 SINGLE-PLATE P1S + AMS KITS ===")
+# ============================== 2. SINGLE-PLATE P1S + AMS KITS + FIT-TEST COUPON ==============================
+print("\n=== 2. BUILDING & SLICING 3 SINGLE-PLATE KITS + FIT-TEST COUPON PLATE ===")
 def dup_stl(src, dst_stem):
     p = os.path.join(WORK, f"{dst_stem}.stl")
     shutil.copy2(os.path.join(BUILD, f"{src}.stl"), p)
     return p
 
-CARRIAGE_STLS = [
+CARRIAGE_AND_STOPS_STLS = [
+    dup_stl("end_stop",  "end_stop_1"),
+    dup_stl("end_stop",  "end_stop_2"),
     dup_stl("tower",     "tower_1"),
     dup_stl("tower",     "tower_2"),
     dup_stl("jaw",       "jaw_1"),
@@ -365,12 +382,16 @@ CARRIAGE_STLS = [
 ]
 
 PLATE_OVERRIDES = {
-    "tower":     {"sparse_infill_density": "25%", "extruder": "1"},
-    "jaw":       {"sparse_infill_density": "40%", "extruder": "1"},
-    "pivot_pin": {"sparse_infill_density": "40%", "extruder": "1", "brim_type": "outer_only", "brim_width": "4"},
-    "cam_lever": {"sparse_infill_density": "40%", "extruder": "3"},
-    "pawl":      {"sparse_infill_density": "40%", "extruder": "3"},
-    "thumb_nut": {"sparse_infill_density": "40%", "extruder": "3"},
+    "rail_":           {"sparse_infill_density": "25%", "extruder": "1"},
+    "end_stop":        {"sparse_infill_density": "40%", "extruder": "1"},
+    "tower":           {"sparse_infill_density": "25%", "extruder": "1"},
+    "jaw":             {"sparse_infill_density": "40%", "extruder": "1"},
+    "pivot_pin":       {"sparse_infill_density": "40%", "extruder": "1", "brim_type": "outer_only", "brim_width": "4"},
+    "cam_lever":       {"sparse_infill_density": "40%", "extruder": "3"},
+    "pawl":            {"sparse_infill_density": "40%", "extruder": "3"},
+    "thumb_nut":       {"sparse_infill_density": "40%", "extruder": "3"},
+    "fit_test_base":   {"sparse_infill_density": "25%", "extruder": "1"},
+    "fit_test_saddle": {"sparse_infill_density": "25%", "extruder": "1"},
 }
 
 for span in Q.RAIL_VARIANTS:
@@ -378,52 +399,75 @@ for span in Q.RAIL_VARIANTS:
     od1 = os.path.join(WORK, f"{pname}_p1")
     od2 = os.path.join(WORK, f"{pname}_p2")
     sp = Q.rail_specs(span)
-    desc = (f"Complete single-plate Bambu P1S + AMS kit: {span}mm rail ({sp['overall_mm']:.0f}mm overall, "
-            f"PCB {sp['min_pcb_mm']:.0f}-{sp['max_pcb_mm']:.0f}mm) + 2x carriages. 3-color PETG, zero supports.")
-    # Pass 1: arrange rail + 2x carriages on 1 P1S plate
+    desc = (f"Round 2 single-plate P1S + AMS kit: {span}mm open-ended rail + face-down AMS branding insert + "
+            f"2x removable end stops + 2x positive-retraction carriages (PCB {sp['min_pcb_mm']:.0f}-{sp['max_pcb_mm']:.0f}mm). 0 supports.")
     run_orca([
         "--load-settings", f"{MACHINE_PATH};{PROC_PATHS['25_ams']}",
         "--load-filaments", FIL_ARG,
         "--arrange", "1",
-        "--slice", "0",
         "--export-3mf", f"{pname}.3mf",
-        RAIL_INPUT_3MFS[span],
-    ] + CARRIAGE_STLS, od1)
+        os.path.join(BUILD, f"rail_{span}mm.stl"),
+        INSERT_INPUT_3MFS[span],
+    ] + CARRIAGE_AND_STOPS_STLS, od1)
     p1 = os.path.join(od1, f"{pname}.3mf")
-    # Inject per-object 40% infill + AMS extruder slot overrides
-    patch_3mf(p1, f"Quick-Lock Printed - {span}mm Complete P1S Kit", desc, per_obj_overrides=PLATE_OVERRIDES)
-    # Pass 2: re-arrange (so prime tower clears all parts) & re-slice the patched 3MF directly!
+    patch_3mf(p1, f"Quick-Lock R2 - {span}mm Complete P1S Kit", desc, per_obj_overrides=PLATE_OVERRIDES)
     run_orca([
-        "--arrange", "1",
-        "--slice", "0",
-        "--export-statistics",
+        "--arrange", "1", "--slice", "0", "--export-statistics",
         "--export-3mf", f"{pname}.3mf",
         p1,
     ], od2)
     dst = os.path.join(OUT_PLATES, f"{pname}.3mf")
     shutil.copy2(os.path.join(od2, f"{pname}.3mf"), dst)
-    patch_3mf(dst, f"Quick-Lock Printed - {span}mm Complete P1S Kit", desc)
+    patch_3mf(dst, f"Quick-Lock R2 - {span}mm Complete P1S Kit", desc)
     st = parse_slice_stats(od2)
-    # Verify multi-part rail extruders survived
     with zipfile.ZipFile(dst) as zf:
         ms = zf.read("Metadata/model_settings.config").decode("utf-8")
-        has_e1 = 'key="extruder" value="1"' in ms
-        has_e2 = 'key="extruder" value="2"' in ms
-        has_e3 = 'key="extruder" value="3"' in ms
-        has_40 = 'key="sparse_infill_density" value="40%"' in ms
-    st["ams_slots_verified"] = [has_e1, has_e2, has_e3]
-    st["has_40_override"] = has_40
+        st["ams_slots_verified"] = [f'key="extruder" value="{i}"' in ms for i in (1, 2, 3)]
+        st["has_40_override"] = 'key="sparse_infill_density" value="40%"' in ms
     report["plates"][pname] = st
     hrs, mins = divmod(st["time_min"], 60)
-    print(f"  {pname:18s}: plates={st['plates']} | {int(hrs)}h {mins:4.1f}m ({st['time_min']:5.1f} min) | "
-          f"total={st['total_g']:6.2f} g (C={st['per_slot_g'][0]:.1f}g, W={st['per_slot_g'][1]:.1f}g, O={st['per_slot_g'][2]:.1f}g) | "
-          f"swaps={st['ams_swaps']} | sup={st['enable_support']} | slots={st['ams_slots_verified']} 40%={has_40}")
+    print(f"  {pname:22s}: plates={st['plates']} | {int(hrs)}h {mins:4.1f}m ({st['time_min']:5.1f}m) | "
+          f"total={st['total_g']:6.2f}g (C={st['per_slot_g'][0]:.1f}, W={st['per_slot_g'][1]:.1f}, O={st['per_slot_g'][2]:.1f}) | "
+          f"swaps={st['ams_swaps']} | sup={st['support_g']}g")
+
+# Fit-Test Mechanical Validation Coupon Plate!
+pname_ft = "plate_fit_test_coupon"
+od_ft1 = os.path.join(WORK, f"{pname_ft}_p1")
+od_ft2 = os.path.join(WORK, f"{pname_ft}_p2")
+ft_stls = [
+    os.path.join(BUILD, "fit_test_base.stl"),
+    os.path.join(BUILD, "fit_test_saddle.stl"),
+    dup_stl("end_stop",  "ft_end_stop"),
+    dup_stl("cam_lever", "ft_cam_lever"),
+    dup_stl("pawl",      "ft_pawl"),
+    dup_stl("pivot_pin", "ft_pivot_pin"),
+    dup_stl("thumb_nut", "ft_thumb_nut"),
+]
+desc_ft = "Fast mechanical validation coupon: tests dovetail sliding fit, removable end-stop snap, positive cam-pawl lock, and M14x2.5 thread/nut."
+run_orca([
+    "--load-settings", f"{MACHINE_PATH};{PROC_PATHS['25_ams']}",
+    "--load-filaments", FIL_ARG,
+    "--arrange", "1",
+    "--export-3mf", f"{pname_ft}.3mf",
+] + ft_stls, od_ft1)
+p1_ft = os.path.join(od_ft1, f"{pname_ft}.3mf")
+patch_3mf(p1_ft, "Quick-Lock R2 - Fit-Test Mechanical Validation Coupon", desc_ft, per_obj_overrides=PLATE_OVERRIDES)
+run_orca(["--arrange", "1", "--slice", "0", "--export-statistics", "--export-3mf", f"{pname_ft}.3mf", p1_ft], od_ft2)
+dst_ft = os.path.join(OUT_PLATES, f"{pname_ft}.3mf")
+shutil.copy2(os.path.join(od_ft2, f"{pname_ft}.3mf"), dst_ft)
+patch_3mf(dst_ft, "Quick-Lock R2 - Fit-Test Mechanical Validation Coupon", desc_ft)
+st_ft = parse_slice_stats(od_ft2)
+report["plates"][pname_ft] = st_ft
+hrs, mins = divmod(st_ft["time_min"], 60)
+print(f"  {pname_ft:22s}: plates={st_ft['plates']} | {int(hrs)}h {mins:4.1f}m ({st_ft['time_min']:5.1f}m) | "
+      f"total={st_ft['total_g']:6.2f}g (C={st_ft['per_slot_g'][0]:.1f}, W={st_ft['per_slot_g'][1]:.1f}, O={st_ft['per_slot_g'][2]:.1f}) | "
+      f"swaps={st_ft['ams_swaps']} | sup={st_ft['support_g']}g")
 
 # ============================== 3. ASSEMBLED VISUAL REFERENCE 3MF ==============================
-print("\n=== 3. EXPORTING ASSEMBLED VISUAL REFERENCE 3MF (150mm + RP-TRAIN-001 @ 35 DEG) ===")
+print("\n=== 3. EXPORTING ASSEMBLED VISUAL REFERENCE 3MF (150mm + RP-TRAIN-001 @ 30 DEG) ===")
 asm_dir = os.path.join(WORK, "assembled_stls")
 os.makedirs(asm_dir, exist_ok=True)
-P_asm = Q.assembled(rail_span=150, pcb_w=50.0, tilt_deg=35.0, lever_locked=True, include_board=True)
+P_asm = Q.assembled(rail_span=150, pcb_w=50.0, tilt_deg=30.0, lever_angle_deg=0.0, include_board=True, include_end_stops=True)
 asm_stls = []
 for n, s in P_asm.items():
     p = os.path.join(asm_dir, f"{n}.stl")
@@ -438,10 +482,10 @@ run_orca([
 ] + asm_stls, od_asm)
 dst_asm = os.path.join(OUT_3MF, "assembled_150mm_with_rp_train_001.3mf")
 shutil.copy2(os.path.join(od_asm, "assembled_150mm_with_rp_train_001.3mf"), dst_asm)
-patch_3mf(dst_asm, "Quick-Lock Printed - Assembled 150mm with RP-TRAIN-001 (35 deg)",
-          "Visual assembly reference (not for printing) showing 150mm rail, 2x carriages, and RP-TRAIN-001 at 35 deg tilt.",
+patch_3mf(dst_asm, "Quick-Lock R2 - Assembled 150mm with RP-TRAIN-001 (30 deg)",
+          "Visual assembly reference (not for printing) showing 150mm rail, face-down branding insert, removable end stops, 2x carriages, and RP-TRAIN-001 at 30 deg detent.",
           per_obj_overrides={
-              "rail_logo": {"extruder": "2"},
+              "insert_logo": {"extruder": "2"},
               "cam_lever": {"extruder": "3"},
               "pawl": {"extruder": "3"},
               "thumb_nut": {"extruder": "3"},
