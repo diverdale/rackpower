@@ -49,3 +49,4 @@
 *.step binary
 *.stp binary
 *.stl binary
+*.3mf binary

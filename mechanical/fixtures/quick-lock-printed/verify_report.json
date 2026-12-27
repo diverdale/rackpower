@@ -1,0 +1,713 @@
+{
+  "meshes": {
+    "rail_100mm": {
+      "watertight": true,
+      "volume_cm3": 84.571,
+      "bbox_mm": [
+        120.0,
+        95.0,
+        21.5
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "branding_insert_100mm_body": {
+      "watertight": true,
+      "volume_cm3": 1.159,
+      "bbox_mm": [
+        74.0,
+        8.6,
+        2.0
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "branding_insert_100mm_logo": {
+      "watertight": true,
+      "volume_cm3": 0.09,
+      "bbox_mm": [
+        60.16,
+        5.27,
+        0.6
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "rail_150mm": {
+      "watertight": true,
+      "volume_cm3": 116.731,
+      "bbox_mm": [
+        170.0,
+        95.0,
+        21.5
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "branding_insert_150mm_body": {
+      "watertight": true,
+      "volume_cm3": 1.362,
+      "bbox_mm": [
+        88.0,
+        8.6,
+        2.0
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "branding_insert_150mm_logo": {
+      "watertight": true,
+      "volume_cm3": 0.124,
+      "bbox_mm": [
+        70.43,
+        6.17,
+        0.6
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "rail_200mm": {
+      "watertight": true,
+      "volume_cm3": 148.983,
+      "bbox_mm": [
+        220.0,
+        95.0,
+        21.5
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "branding_insert_200mm_body": {
+      "watertight": true,
+      "volume_cm3": 1.481,
+      "bbox_mm": [
+        96.0,
+        8.6,
+        2.0
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "branding_insert_200mm_logo": {
+      "watertight": true,
+      "volume_cm3": 0.14,
+      "bbox_mm": [
+        74.83,
+        6.56,
+        0.6
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "end_stop": {
+      "watertight": true,
+      "volume_cm3": 2.11,
+      "bbox_mm": [
+        11.35,
+        39.0,
+        8.4
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "tower": {
+      "watertight": true,
+      "volume_cm3": 22.392,
+      "bbox_mm": [
+        66.2,
+        42.0,
+        18.75
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "jaw": {
+      "watertight": true,
+      "volume_cm3": 5.969,
+      "bbox_mm": [
+        38.45,
+        24.0,
+        12.0
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "cam_lever": {
+      "watertight": true,
+      "volume_cm3": 0.987,
+      "bbox_mm": [
+        23.6,
+        13.6,
+        10.2
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "pawl": {
+      "watertight": true,
+      "volume_cm3": 1.186,
+      "bbox_mm": [
+        16.0,
+        12.87,
+        16.0
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "pivot_pin": {
+      "watertight": true,
+      "volume_cm3": 0.813,
+      "bbox_mm": [
+        7.2,
+        45.2,
+        5.57
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "thumb_nut": {
+      "watertight": true,
+      "volume_cm3": 4.707,
+      "bbox_mm": [
+        27.89,
+        28.0,
+        11.0
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "fit_test_base": {
+      "watertight": true,
+      "volume_cm3": 29.615,
+      "bbox_mm": [
+        40.0,
+        51.5,
+        21.5
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    },
+    "fit_test_saddle": {
+      "watertight": true,
+      "volume_cm3": 14.062,
+      "bbox_mm": [
+        42.7,
+        42.0,
+        18.75
+      ],
+      "zmin_mm": 0.0,
+      "fits_p1s": true
+    }
+  },
+  "ams_overlap": {
+    "branding_insert_100mm": 0.0,
+    "branding_insert_150mm": 0.0,
+    "branding_insert_200mm": 0.0
+  },
+  "assembly_sequence": {
+    "rail_100mm": {
+      "carriage_slide_on_vols_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "end_stop_left_collision_mm3": 0.0,
+      "end_stop_right_collision_mm3": 0.0,
+      "end_stop_lug_pocket_engagement_mm3": 26.35,
+      "branding_insert_collision_mm3": 0.0
+    },
+    "rail_150mm": {
+      "carriage_slide_on_vols_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "end_stop_left_collision_mm3": 0.0,
+      "end_stop_right_collision_mm3": 0.0,
+      "end_stop_lug_pocket_engagement_mm3": 26.35,
+      "branding_insert_collision_mm3": 0.0
+    },
+    "rail_200mm": {
+      "carriage_slide_on_vols_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "end_stop_left_collision_mm3": 0.0,
+      "end_stop_right_collision_mm3": 0.0,
+      "end_stop_lug_pocket_engagement_mm3": 26.35,
+      "branding_insert_collision_mm3": 0.0
+    }
+  },
+  "cam_pawl_kinematics": {
+    "0deg": {
+      "pawl_lift_mm": 0.0,
+      "pawl_zmin_mm": 20.65,
+      "clearance_vs_rail_teeth_mm": -0.85,
+      "cam_vs_pawl_mm3": 0.0,
+      "cam_vs_tower_mm3": 0.0,
+      "cam_vs_nut_mm3": 0.0,
+      "cam_vs_rail_mm3": 0.0,
+      "pawl_vs_tower_mm3": 0.0,
+      "pawl_vs_rail_mm3": 0.0,
+      "pin_vs_cam_mm3": 0.0,
+      "pin_vs_tower_mm3": 0.0
+    },
+    "8deg": {
+      "pawl_lift_mm": -0.07,
+      "pawl_zmin_mm": 20.58,
+      "clearance_vs_rail_teeth_mm": -0.92,
+      "cam_vs_pawl_mm3": 0.0,
+      "cam_vs_tower_mm3": 0.0,
+      "cam_vs_nut_mm3": 0.0,
+      "cam_vs_rail_mm3": 0.0,
+      "pawl_vs_tower_mm3": 0.0,
+      "pawl_vs_rail_mm3": 8.0863,
+      "pin_vs_cam_mm3": 0.0,
+      "pin_vs_tower_mm3": 0.0
+    },
+    "20deg": {
+      "pawl_lift_mm": 0.087,
+      "pawl_zmin_mm": 20.737,
+      "clearance_vs_rail_teeth_mm": -0.763,
+      "cam_vs_pawl_mm3": 0.0,
+      "cam_vs_tower_mm3": 0.0,
+      "cam_vs_nut_mm3": 0.0,
+      "cam_vs_rail_mm3": 0.0,
+      "pawl_vs_tower_mm3": 0.0,
+      "pawl_vs_rail_mm3": 0.0,
+      "pin_vs_cam_mm3": 0.0,
+      "pin_vs_tower_mm3": 0.0
+    },
+    "32deg": {
+      "pawl_lift_mm": 0.552,
+      "pawl_zmin_mm": 21.202,
+      "clearance_vs_rail_teeth_mm": -0.298,
+      "cam_vs_pawl_mm3": 0.0,
+      "cam_vs_tower_mm3": 0.0,
+      "cam_vs_nut_mm3": 0.0,
+      "cam_vs_rail_mm3": 0.0,
+      "pawl_vs_tower_mm3": 0.0,
+      "pawl_vs_rail_mm3": 0.0,
+      "pin_vs_cam_mm3": 0.0,
+      "pin_vs_tower_mm3": 0.0
+    },
+    "45deg": {
+      "pawl_lift_mm": 1.38,
+      "pawl_zmin_mm": 22.03,
+      "clearance_vs_rail_teeth_mm": 0.53,
+      "cam_vs_pawl_mm3": 0.0,
+      "cam_vs_tower_mm3": 0.0,
+      "cam_vs_nut_mm3": 0.0,
+      "cam_vs_rail_mm3": 0.0,
+      "pawl_vs_tower_mm3": 0.0,
+      "pawl_vs_rail_mm3": 0.0,
+      "pin_vs_cam_mm3": 0.0,
+      "pin_vs_tower_mm3": 0.0
+    }
+  },
+  "variant_collisions": {
+    "rail_100mm": {
+      "0deg_locked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      },
+      "30deg_locked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      },
+      "90deg_locked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      },
+      "180deg_locked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      },
+      "0deg_unlocked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      }
+    },
+    "rail_150mm": {
+      "0deg_locked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      },
+      "30deg_locked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      },
+      "90deg_locked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      },
+      "180deg_locked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      },
+      "0deg_unlocked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      }
+    },
+    "rail_200mm": {
+      "0deg_locked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      },
+      "30deg_locked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      },
+      "90deg_locked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      },
+      "180deg_locked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      },
+      "0deg_unlocked": {
+        "violations": [],
+        "quantified_mating_contacts": [
+          [
+            "jaw_left",
+            "thumb_nut_left",
+            1.118
+          ],
+          [
+            "jaw_right",
+            "thumb_nut_right",
+            1.118
+          ]
+        ]
+      }
+    }
+  },
+  "pcb_clearance": {
+    "jaw_overlap_nominal_mm": 0.45,
+    "jaw_overlap_worst_case_mm": 0.73,
+    "thick_pcb_1_76mm_engagement_mm": 0.37,
+    "jaw_y_span_mm": [
+      13.0,
+      37.0
+    ],
+    "test_points_count": 75,
+    "worst_tp_nominal": {
+      "ref": "TP12",
+      "clearance_mm": 0.65
+    },
+    "worst_tp_worst_case": {
+      "ref": "TP12",
+      "clearance_mm": 0.37
+    },
+    "holes_nominal_mm": {
+      "H2": 8.73,
+      "H4": 8.73,
+      "H3": 8.73,
+      "H1": 8.73
+    },
+    "features_nominal_mm": {
+      "J5": 9.96,
+      "J1": 10.82,
+      "J4": 7.52,
+      "J2": 9.79,
+      "J3": 0.5,
+      "U4": 3.27
+    },
+    "features_worst_case_mm": {
+      "J5": 9.68,
+      "J1": 10.58,
+      "J4": 7.24,
+      "J2": 9.52,
+      "J3": 0.22,
+      "U4": 3.0
+    }
+  },
+  "flip_360": {
+    "min_z_mm": 39.34,
+    "worst_angle_deg": 105,
+    "clearance_above_rail_mm": 17.84
+  },
+  "stability": {
+    "rail_100mm": {
+      "cog_y_mm": -0.35,
+      "cog_z_mm": 33.13,
+      "tip_angle_deg": 54.9
+    },
+    "rail_150mm": {
+      "cog_y_mm": -0.3,
+      "cog_z_mm": 29.76,
+      "tip_angle_deg": 57.8
+    },
+    "rail_200mm": {
+      "cog_y_mm": -0.26,
+      "cog_z_mm": 27.27,
+      "tip_angle_deg": 60.0
+    }
+  },
+  "passed": true,
+  "connected_solids": {
+    "rail_100mm": 1,
+    "branding_insert_100mm_body": 1,
+    "rail_150mm": 1,
+    "branding_insert_150mm_body": 1,
+    "rail_200mm": 1,
+    "branding_insert_200mm_body": 1,
+    "end_stop": 1,
+    "tower": 1,
+    "jaw": 1,
+    "cam_lever": 1,
+    "pawl": 1,
+    "pivot_pin": 1,
+    "thumb_nut": 1,
+    "fit_test_base": 1,
+    "fit_test_saddle": 1,
+    "tower_cadquery_solids": 1,
+    "pawl_cadquery_solids": 1,
+    "fit_test_saddle_cadquery_solids": 1,
+    "cam_lever_cadquery_solids": 1,
+    "fit_test_base_cadquery_solids": 1
+  },
+  "fit_test_saddle_bridge": {
+    "saddle_top_z_mm": 55.0,
+    "cam_bay_roof_z_mm": 49.0,
+    "bridge_thickness_mm": 6.0,
+    "bridge_fill_ratio": 1.0
+  },
+  "pawl_guidance": {
+    "tower": {
+      "x_clearance_plus_mm": 0.2,
+      "x_clearance_minus_mm": 0.2,
+      "locked_longitudinal_backlash_total_mm": 0.4,
+      "bottom_insertion_interference_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guided_vertical_travel_interference_mm3": {
+        "0deg": 0.0,
+        "8deg": 0.0,
+        "20deg": 0.0,
+        "32deg": 0.0,
+        "45deg": 0.0
+      }
+    },
+    "fit_test_saddle": {
+      "x_clearance_plus_mm": 0.2,
+      "x_clearance_minus_mm": 0.2,
+      "locked_longitudinal_backlash_total_mm": 0.4,
+      "bottom_insertion_interference_mm3": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guided_vertical_travel_interference_mm3": {
+        "0deg": 0.0,
+        "8deg": 0.0,
+        "20deg": 0.0,
+        "32deg": 0.0,
+        "45deg": 0.0
+      }
+    }
+  },
+  "scotch_yoke_slot": {
+    "0deg": {
+      "pin_rel_x_mm": 1.002,
+      "pin_rel_z_mm": 0.0,
+      "pin_to_slot_wall_clearance_mm": 0.2,
+      "cam_vs_pawl_mm3": 0.0
+    },
+    "8deg": {
+      "pin_rel_x_mm": 0.0,
+      "pin_rel_z_mm": 0.0,
+      "pin_to_slot_wall_clearance_mm": 0.2,
+      "cam_vs_pawl_mm3": 0.0
+    },
+    "20deg": {
+      "pin_rel_x_mm": -1.497,
+      "pin_rel_z_mm": 0.0,
+      "pin_to_slot_wall_clearance_mm": 0.2,
+      "cam_vs_pawl_mm3": 0.0
+    },
+    "32deg": {
+      "pin_rel_x_mm": -2.929,
+      "pin_rel_z_mm": 0.0,
+      "pin_to_slot_wall_clearance_mm": 0.2,
+      "cam_vs_pawl_mm3": 0.0
+    },
+    "45deg": {
+      "pin_rel_x_mm": -4.333,
+      "pin_rel_z_mm": 0.0,
+      "pin_to_slot_wall_clearance_mm": 0.2,
+      "cam_vs_pawl_mm3": 0.0
+    }
+  },
+  "failures": []
+}
